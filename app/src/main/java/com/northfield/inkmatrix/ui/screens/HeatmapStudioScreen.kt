@@ -197,68 +197,89 @@ private fun StationEditorCard(
             }
 
             stations.forEach { station ->
-                val isSelected = station.id == selectedStationId
-                Row(
+                StationEditorRow(
+                    station = station,
+                    isSelected = station.id == selectedStationId,
+                    canRemove = stations.size > 1,
+                    onSelect = { onSelectStation(station.id) },
+                    onCycleMesh = { onCycleMesh(station.id) },
+                    onToggleFlash = { onToggleFlash(station.id) },
+                    onRemove = { onRemoveStation(station.id) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun StationEditorRow(
+    station: ColorStation,
+    isSelected: Boolean,
+    canRemove: Boolean,
+    onSelect: () -> Unit,
+    onCycleMesh: () -> Unit,
+    onToggleFlash: () -> Unit,
+    onRemove: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .background(if (isSelected) colors.surfaceContainerHigh else colors.surface)
+                .border(
+                    1.dp,
+                    if (isSelected) colors.primary else colors.outlineVariant,
+                    RoundedCornerShape(12.dp),
+                )
+                .clickable(onClick = onSelect)
+                .padding(horizontal = 10.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(
+            modifier =
+                Modifier
+                    .size(24.dp)
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(Color(station.hexColor)),
+        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(station.pantoneName, style = MaterialTheme.typography.titleSmall)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.canvas_mesh_count, station.meshCount),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colors.primary,
                     modifier =
                         Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(if (isSelected) colors.surfaceContainerHigh else colors.surface)
-                            .border(
-                                1.dp,
-                                if (isSelected) colors.primary else colors.outlineVariant,
-                                RoundedCornerShape(12.dp),
-                            )
-                            .clickable { onSelectStation(station.id) }
-                            .padding(horizontal = 10.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Box(
-                        modifier =
-                            Modifier
-                                .size(24.dp)
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(Color(station.hexColor)),
-                    )
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(station.pantoneName, style = MaterialTheme.typography.titleSmall)
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = stringResource(R.string.canvas_mesh_count, station.meshCount),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = colors.primary,
-                                modifier =
-                                    Modifier
-                                        .clickable { onCycleMesh(station.id) }
-                                        .padding(vertical = 4.dp),
-                            )
-                            Text(
-                                text = stringResource(R.string.canvas_flash_cure),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = colors.onSurfaceVariant,
-                            )
-                        }
-                    }
-                    Switch(
-                        checked = station.flashRequired,
-                        onCheckedChange = { onToggleFlash(station.id) },
-                    )
-                    IconButton(
-                        onClick = { onRemoveStation(station.id) },
-                        enabled = stations.size > 1,
-                        modifier = Modifier.size(48.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.DeleteOutline,
-                            contentDescription = stringResource(R.string.canvas_remove_station),
-                        )
-                    }
-                }
+                            .clickable(onClick = onCycleMesh)
+                            .padding(vertical = 4.dp),
+                )
+                Text(
+                    text = stringResource(R.string.canvas_flash_cure),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = colors.onSurfaceVariant,
+                )
             }
+        }
+        Switch(
+            checked = station.flashRequired,
+            onCheckedChange = { onToggleFlash() },
+        )
+        IconButton(
+            onClick = onRemove,
+            enabled = canRemove,
+            modifier = Modifier.size(48.dp),
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.DeleteOutline,
+                contentDescription = stringResource(R.string.canvas_remove_station),
+            )
         }
     }
 }

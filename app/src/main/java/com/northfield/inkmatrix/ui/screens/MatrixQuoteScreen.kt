@@ -254,81 +254,7 @@ private fun LiveQuoteBreakdownCard(
                     color = colors.onSurfaceVariant,
                 )
             } else {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    MetricPill(
-                        label = stringResource(R.string.metric_per_piece),
-                        value = MatrixCostEngine.formatCurrency(breakdown.effectiveUnitPriceCents),
-                        tag = "tag_metric_unit_price",
-                        modifier = Modifier.weight(1f),
-                    )
-                    MetricPill(
-                        label = stringResource(R.string.metric_break_even),
-                        value = MatrixCostEngine.formatCurrency(breakdown.breakEvenUnitCents),
-                        tag = "tag_metric_break_even",
-                        modifier = Modifier.weight(1f),
-                    )
-                    MetricPill(
-                        label = stringResource(R.string.metric_runtime),
-                        value = "${breakdown.productionMinutesTotal}m",
-                        tag = "tag_metric_runtime",
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-
-                breakdown.nextTierNudge?.let { nudge ->
-                    Box(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(colors.primaryContainer)
-                                .padding(horizontal = 10.dp, vertical = 6.dp),
-                    ) {
-                        Text(
-                            text =
-                                stringResource(
-                                    R.string.metric_next_tier_nudge,
-                                    nudge.piecesNeeded,
-                                    nudge.nextMinQuantity,
-                                    MatrixCostEngine.formatCurrency(nudge.projectedUnitPriceCents),
-                                ),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = colors.onPrimaryContainer,
-                        )
-                    }
-                }
-
-                HorizontalDivider(color = colors.outlineVariant)
-                CostDetailRow(
-                    label = stringResource(R.string.metric_blank_cost),
-                    value =
-                        MatrixCostEngine.formatCurrency(
-                            breakdown.blankSubtotalCents + breakdown.extendedUpchargeTotalCents,
-                        ),
-                )
-                CostDetailRow(
-                    label = stringResource(R.string.metric_setup_fees),
-                    value =
-                        MatrixCostEngine.formatCurrency(
-                            breakdown.setupAndReclaimCents + breakdown.digitizingTotalCents,
-                        ),
-                )
-                CostDetailRow(
-                    label = stringResource(R.string.metric_process_fees),
-                    value =
-                        MatrixCostEngine.formatCurrency(
-                            breakdown.inkOrStitchProcessCents + breakdown.flashCureTotalCents,
-                        ),
-                )
-                CostDetailRow(
-                    label = stringResource(R.string.metric_profit),
-                    value =
-                        "${MatrixCostEngine.formatCurrency(breakdown.profitTotalCents)} " +
-                            "(${MatrixCostEngine.formatPercent(breakdown.realizedMarginPercent)})",
-                )
+                BreakdownPopulatedMetrics(breakdown = breakdown)
             }
 
             Row(
@@ -360,6 +286,77 @@ private fun LiveQuoteBreakdownCard(
             }
         }
     }
+}
+
+@Composable
+private fun BreakdownPopulatedMetrics(breakdown: QuoteBreakdown) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        MetricPill(
+            label = stringResource(R.string.metric_per_piece),
+            value = MatrixCostEngine.formatCurrency(breakdown.effectiveUnitPriceCents),
+            tag = "tag_metric_unit_price",
+            modifier = Modifier.weight(1f),
+        )
+        MetricPill(
+            label = stringResource(R.string.metric_break_even),
+            value = MatrixCostEngine.formatCurrency(breakdown.breakEvenUnitCents),
+            tag = "tag_metric_break_even",
+            modifier = Modifier.weight(1f),
+        )
+        MetricPill(
+            label = stringResource(R.string.metric_runtime),
+            value = "${breakdown.productionMinutesTotal}m",
+            tag = "tag_metric_runtime",
+            modifier = Modifier.weight(1f),
+        )
+    }
+
+    breakdown.nextTierNudge?.let { nudge ->
+        Box(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(colors.primaryContainer)
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
+        ) {
+            Text(
+                text =
+                    stringResource(
+                        R.string.metric_next_tier_nudge,
+                        nudge.piecesNeeded,
+                        nudge.nextMinQuantity,
+                        MatrixCostEngine.formatCurrency(nudge.projectedUnitPriceCents),
+                    ),
+                style = MaterialTheme.typography.labelLarge,
+                color = colors.onPrimaryContainer,
+            )
+        }
+    }
+
+    HorizontalDivider(color = colors.outlineVariant)
+    CostDetailRow(
+        label = stringResource(R.string.metric_blank_cost),
+        value = MatrixCostEngine.formatCurrency(breakdown.blankSubtotalCents + breakdown.extendedUpchargeTotalCents),
+    )
+    CostDetailRow(
+        label = stringResource(R.string.metric_setup_fees),
+        value = MatrixCostEngine.formatCurrency(breakdown.setupAndReclaimCents + breakdown.digitizingTotalCents),
+    )
+    CostDetailRow(
+        label = stringResource(R.string.metric_process_fees),
+        value = MatrixCostEngine.formatCurrency(breakdown.inkOrStitchProcessCents + breakdown.flashCureTotalCents),
+    )
+    CostDetailRow(
+        label = stringResource(R.string.metric_profit),
+        value =
+            "${MatrixCostEngine.formatCurrency(breakdown.profitTotalCents)} " +
+                "(${MatrixCostEngine.formatPercent(breakdown.realizedMarginPercent)})",
+    )
 }
 
 @Composable
@@ -674,37 +671,54 @@ private fun JobAndProcessParametersCard(
                     tagPrefix = "setup_screen",
                 )
             } else {
-                StepperParamRow(
-                    label = stringResource(R.string.label_stitch_count),
-                    valueText = "${input.stitchCount}",
-                    onDec = { onAdjustStitchCount(-1000) },
-                    onInc = { onAdjustStitchCount(1000) },
-                    tagPrefix = "stitch_count",
-                )
-                StepperParamRow(
-                    label = stringResource(R.string.label_machine_spm),
-                    valueText = "${input.machineSpm}",
-                    onDec = { onAdjustMachineSpm(-50) },
-                    onInc = { onAdjustMachineSpm(50) },
-                    tagPrefix = "machine_spm",
-                )
-                StepperParamRow(
-                    label = stringResource(R.string.label_hooping_min),
-                    valueText = "${input.hoopingMinutesPerPiece}",
-                    onDec = { onAdjustHoopingMin(-0.5) },
-                    onInc = { onAdjustHoopingMin(0.5) },
-                    tagPrefix = "hooping",
-                )
-                StepperParamRow(
-                    label = stringResource(R.string.label_digitizing_fee),
-                    valueText = MatrixCostEngine.formatCurrency(input.digitizingFeeCents),
-                    onDec = { onAdjustDigitizingFee(-500L) },
-                    onInc = { onAdjustDigitizingFee(500L) },
-                    tagPrefix = "digitizing",
+                EmbroideryProcessParams(
+                    input = input,
+                    onAdjustStitchCount = onAdjustStitchCount,
+                    onAdjustMachineSpm = onAdjustMachineSpm,
+                    onAdjustHoopingMin = onAdjustHoopingMin,
+                    onAdjustDigitizingFee = onAdjustDigitizingFee,
                 )
             }
         }
     }
+}
+
+@Composable
+private fun EmbroideryProcessParams(
+    input: QuoteInput,
+    onAdjustStitchCount: (Int) -> Unit,
+    onAdjustMachineSpm: (Int) -> Unit,
+    onAdjustHoopingMin: (Double) -> Unit,
+    onAdjustDigitizingFee: (Long) -> Unit,
+) {
+    StepperParamRow(
+        label = stringResource(R.string.label_stitch_count),
+        valueText = "${input.stitchCount}",
+        onDec = { onAdjustStitchCount(-1000) },
+        onInc = { onAdjustStitchCount(1000) },
+        tagPrefix = "stitch_count",
+    )
+    StepperParamRow(
+        label = stringResource(R.string.label_machine_spm),
+        valueText = "${input.machineSpm}",
+        onDec = { onAdjustMachineSpm(-50) },
+        onInc = { onAdjustMachineSpm(50) },
+        tagPrefix = "machine_spm",
+    )
+    StepperParamRow(
+        label = stringResource(R.string.label_hooping_min),
+        valueText = "${input.hoopingMinutesPerPiece}",
+        onDec = { onAdjustHoopingMin(-0.5) },
+        onInc = { onAdjustHoopingMin(0.5) },
+        tagPrefix = "hooping",
+    )
+    StepperParamRow(
+        label = stringResource(R.string.label_digitizing_fee),
+        valueText = MatrixCostEngine.formatCurrency(input.digitizingFeeCents),
+        onDec = { onAdjustDigitizingFee(-500L) },
+        onInc = { onAdjustDigitizingFee(500L) },
+        tagPrefix = "digitizing",
+    )
 }
 
 @Composable

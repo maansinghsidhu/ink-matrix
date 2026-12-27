@@ -46,12 +46,13 @@ android {
             val envAlias = System.getenv("PLAY_KEY_ALIAS")
             val envKeyPass = System.getenv("PLAY_KEY_PASSWORD")
 
-            val resolvedFile = when {
-                !envPath.isNullOrBlank() -> file(envPath)
-                keystoreProps.getProperty("storeFile") != null ->
-                    rootProject.file(keystoreProps.getProperty("storeFile"))
-                else -> null
-            }
+            val resolvedFile =
+                when {
+                    !envPath.isNullOrBlank() -> file(envPath)
+                    keystoreProps.getProperty("storeFile") != null ->
+                        rootProject.file(keystoreProps.getProperty("storeFile"))
+                    else -> null
+                }
             if (resolvedFile != null && resolvedFile.exists()) {
                 storeFile = resolvedFile
                 storePassword = envStorePass ?: keystoreProps.getProperty("storePassword")

@@ -238,62 +238,71 @@ private fun ArtworkAiCard(
             }
 
             analysis?.let { spec ->
-                Column(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(colors.surfaceContainerHigh)
-                            .padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Box(
-                        modifier =
-                            Modifier
-                                .clip(RoundedCornerShape(50))
-                                .background(colors.primaryContainer)
-                                .padding(horizontal = 8.dp, vertical = 3.dp),
-                    ) {
-                        Text(
-                            text =
-                                if (spec.isOfflineFallback) {
-                                    stringResource(R.string.ai_offline_badge)
-                                } else {
-                                    stringResource(R.string.ai_live_badge)
-                                },
-                            style = MaterialTheme.typography.labelMedium,
-                            color = colors.onPrimaryContainer,
-                        )
-                    }
-                    Text(
-                        text =
-                            stringResource(R.string.ai_result_colors, spec.colorCount) + " · " +
-                                stringResource(R.string.ai_result_stitches, spec.estimatedStitches) + " · " +
-                                stringResource(R.string.ai_result_size, spec.printWidthInches, spec.printHeightInches),
-                        style = TabularNumericStyle.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize),
-                        color = colors.onSurface,
-                    )
-                    Text(
-                        text = spec.recommendedMeshOrStabilizer,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.primary,
-                    )
-                    Text(
-                        text = spec.placementNotes,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant,
-                    )
-                    Button(
-                        onClick = onApplyAiSpecs,
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .testTag("tag_btn_apply_ai_specs"),
-                    ) {
-                        Text(stringResource(R.string.action_apply_ai_to_quote))
-                    }
-                }
+                AiAnalysisResultBox(spec = spec, onApplyAiSpecs = onApplyAiSpecs)
             }
+        }
+    }
+}
+
+@Composable
+private fun AiAnalysisResultBox(
+    spec: ArtworkSpecAnalysis,
+    onApplyAiSpecs: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .background(colors.surfaceContainerHigh)
+                .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Box(
+            modifier =
+                Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(colors.primaryContainer)
+                    .padding(horizontal = 8.dp, vertical = 3.dp),
+        ) {
+            Text(
+                text =
+                    if (spec.isOfflineFallback) {
+                        stringResource(R.string.ai_offline_badge)
+                    } else {
+                        stringResource(R.string.ai_live_badge)
+                    },
+                style = MaterialTheme.typography.labelMedium,
+                color = colors.onPrimaryContainer,
+            )
+        }
+        Text(
+            text =
+                stringResource(R.string.ai_result_colors, spec.colorCount) + " · " +
+                    stringResource(R.string.ai_result_stitches, spec.estimatedStitches) + " · " +
+                    stringResource(R.string.ai_result_size, spec.printWidthInches, spec.printHeightInches),
+            style = TabularNumericStyle.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize),
+            color = colors.onSurface,
+        )
+        Text(
+            text = spec.recommendedMeshOrStabilizer,
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.primary,
+        )
+        Text(
+            text = spec.placementNotes,
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.onSurfaceVariant,
+        )
+        Button(
+            onClick = onApplyAiSpecs,
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .testTag("tag_btn_apply_ai_specs"),
+        ) {
+            Text(stringResource(R.string.action_apply_ai_to_quote))
         }
     }
 }

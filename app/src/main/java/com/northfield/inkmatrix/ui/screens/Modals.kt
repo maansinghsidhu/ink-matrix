@@ -238,44 +238,12 @@ fun SettingsModalSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineSmall)
-
-            Text(stringResource(R.string.settings_cloud_title), style = MaterialTheme.typography.titleMedium)
-            if (cloudSync.signedInEmail != null) {
-                Text(
-                    text = stringResource(R.string.settings_cloud_signed_in, cloudSync.signedInEmail),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.primary,
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(
-                        onClick = onSyncNow,
-                        enabled = !cloudSync.isSyncing,
-                        modifier = Modifier.weight(1f).testTag("tag_btn_sync_now"),
-                    ) {
-                        Icon(Icons.Outlined.CloudSync, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.size(4.dp))
-                        Text(stringResource(R.string.action_sync_now))
-                    }
-                    OutlinedButton(onClick = onSignOut) {
-                        Text(stringResource(R.string.action_google_sign_out))
-                    }
-                }
-            } else {
-                Text(
-                    text = stringResource(R.string.settings_cloud_signed_out),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.onSurfaceVariant,
-                )
-                OutlinedButton(
-                    onClick = onSignInGoogle,
-                    modifier = Modifier.fillMaxWidth().testTag("tag_btn_google_signin"),
-                ) {
-                    Text(stringResource(R.string.action_google_sign_in))
-                }
-            }
-            cloudSync.statusMessage?.let { msg ->
-                Text(msg, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-            }
+            SettingsCloudSyncSection(
+                cloudSync = cloudSync,
+                onSignInGoogle = onSignInGoogle,
+                onSyncNow = onSyncNow,
+                onSignOut = onSignOut,
+            )
 
             HorizontalDivider(color = colors.outlineVariant)
             Text(stringResource(R.string.settings_appearance_title), style = MaterialTheme.typography.titleMedium)
@@ -337,6 +305,53 @@ fun SettingsModalSheet(
                 Text(stringResource(R.string.action_close))
             }
         }
+    }
+}
+
+@Composable
+private fun SettingsCloudSyncSection(
+    cloudSync: CloudSyncState,
+    onSignInGoogle: () -> Unit,
+    onSyncNow: () -> Unit,
+    onSignOut: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Text(stringResource(R.string.settings_cloud_title), style = MaterialTheme.typography.titleMedium)
+    if (cloudSync.signedInEmail != null) {
+        Text(
+            text = stringResource(R.string.settings_cloud_signed_in, cloudSync.signedInEmail),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.primary,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(
+                onClick = onSyncNow,
+                enabled = !cloudSync.isSyncing,
+                modifier = Modifier.weight(1f).testTag("tag_btn_sync_now"),
+            ) {
+                Icon(Icons.Outlined.CloudSync, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.size(4.dp))
+                Text(stringResource(R.string.action_sync_now))
+            }
+            OutlinedButton(onClick = onSignOut) {
+                Text(stringResource(R.string.action_google_sign_out))
+            }
+        }
+    } else {
+        Text(
+            text = stringResource(R.string.settings_cloud_signed_out),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.onSurfaceVariant,
+        )
+        OutlinedButton(
+            onClick = onSignInGoogle,
+            modifier = Modifier.fillMaxWidth().testTag("tag_btn_google_signin"),
+        ) {
+            Text(stringResource(R.string.action_google_sign_in))
+        }
+    }
+    cloudSync.statusMessage?.let { msg ->
+        Text(msg, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
     }
 }
 

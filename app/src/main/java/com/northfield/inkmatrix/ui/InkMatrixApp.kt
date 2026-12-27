@@ -1,6 +1,7 @@
 package com.northfield.inkmatrix.ui
 
 import android.app.Activity
+import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,11 +36,10 @@ import com.northfield.inkmatrix.ui.theme.InkMatrixTheme
 fun InkMatrixApp(
     viewModel: InkMatrixViewModel,
     onSharePlainText: (subject: String, body: String) -> Unit,
-    onShareFileUri: (uri: android.net.Uri, mimeType: String, title: String) -> Unit,
+    onShareFileUri: (uri: Uri, mimeType: String, title: String) -> Unit,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
-    val activity = LocalContext.current as? Activity
 
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
@@ -87,119 +87,137 @@ fun InkMatrixApp(
                         .fillMaxSize()
                         .padding(innerPadding),
             ) {
-                when (state.activeTab) {
-                    WorkspaceTab.MATRIX ->
-                        MatrixQuoteScreen(
-                            input = state.quoteInput,
-                            breakdown = state.breakdown,
-                            onSelectProcess = viewModel::setDecorationProcess,
-                            onSelectPricingMode = viewModel::setPricingMode,
-                            onUpdateJobTitle = viewModel::updateJobTitle,
-                            onUpdateClientName = viewModel::updateClientName,
-                            onAdjustSize = viewModel::adjustSizeQuantity,
-                            onPresetRun = viewModel::applyPresetRun,
-                            onZeroAllSizes = viewModel::zeroAllSizes,
-                            onSaveQuote = viewModel::saveActiveQuote,
-                            onNewRushQuote = viewModel::startNewRushQuote,
-                            onSelectInkType = viewModel::setInkType,
-                            onSelectPlacement = viewModel::setPlacement,
-                            onAdjustBlankCost = viewModel::adjustBlankCostCents,
-                            onAdjustExtendedUpcharge = viewModel::adjustExtendedUpchargeCents,
-                            onAdjustTargetMargin = viewModel::adjustTargetMargin,
-                            onAdjustSetupFee = viewModel::adjustSetupFeePerScreen,
-                            onAdjustStitchCount = viewModel::adjustStitchCount,
-                            onAdjustMachineSpm = viewModel::adjustMachineSpm,
-                            onAdjustHoopingMin = viewModel::adjustHoopingMinutes,
-                            onAdjustDigitizingFee = viewModel::adjustDigitizingFee,
-                        )
-
-                    WorkspaceTab.HEATMAP ->
-                        HeatmapStudioScreen(
-                            input = state.quoteInput,
-                            breakdown = state.breakdown,
-                            selectedStationId = state.selectedStationId,
-                            onSelectStation = viewModel::selectStation,
-                            onDragTierBreak = viewModel::updateTierBreakThreshold,
-                            onAddStation = { name, hex -> viewModel.addPantoneStation(name, hex) },
-                            onRemoveStation = viewModel::removePantoneStation,
-                            onToggleFlash = viewModel::toggleStationFlash,
-                            onCycleMesh = viewModel::cycleStationMesh,
-                        )
-
-                    WorkspaceTab.CATALOG_AI ->
-                        CatalogAiScreen(
-                            blanks = state.garmentBlanks,
-                            savedQuotes = state.savedQuotes,
-                            aiAnalysis = state.aiAnalysis,
-                            isAnalyzing = state.isAnalyzingArtwork,
-                            onPickImageUri = viewModel::analyzeArtworkUri,
-                            onRunSampleScan = viewModel::runSampleArtworkScan,
-                            onApplyAiSpecs = viewModel::applyAiSpecsToQuote,
-                            onSelectBlank = viewModel::selectBlank,
-                            onOpenAddBlank = { viewModel.setShowAddBlankSheet(true) },
-                            onLoadQuote = viewModel::loadSavedQuote,
-                            onRequestDeleteQuote = viewModel::requestDeleteQuote,
-                        )
-
-                    WorkspaceTab.EXPORT_PRO ->
-                        ExportProScreen(
-                            input = state.quoteInput,
-                            breakdown = state.breakdown,
-                            isProActive = state.billing.isProActive,
-                            onExportJobTicket = viewModel::exportJobTicketText,
-                            onExportCsv = viewModel::exportMatrixCsv,
-                            onExportPdf = viewModel::exportProposalPdf,
-                            onOpenPaywall = { viewModel.setShowPaywallSheet(true) },
-                        )
-                }
+                InkMatrixScreenContent(state = state, viewModel = viewModel)
             }
         }
 
-        if (state.showPaywallSheet) {
-            ProPaywallSheet(
-                billing = state.billing,
-                onDismiss = { viewModel.setShowPaywallSheet(false) },
-                onSelectPlan = { productId ->
-                    if (activity != null) {
-                        viewModel.launchProPurchase(activity, productId)
-                    }
-                },
-                onRestorePurchases = viewModel::restorePurchases,
-            )
-        }
+        InkMatrixActiveModals(state = state, viewModel = viewModel)
+    }
+}
 
-        if (state.showSettingsSheet) {
-            SettingsModalSheet(
-                preferences = state.preferences,
-                billing = state.billing,
-                cloudSync = state.cloudSync,
-                onDismiss = { viewModel.setShowSettingsSheet(false) },
-                onToggleDynamicColor = viewModel::setDynamicColor,
-                onAdjustHourlyRate = viewModel::adjustShopHourlyRate,
-                onToggleProPreview = viewModel::setProPreview,
-                onSignInGoogle = {
-                    if (activity != null) {
-                        viewModel.signInWithGoogle(activity)
-                    }
-                },
-                onSyncNow = viewModel::syncQuotesNow,
-                onSignOut = viewModel::signOutCloud,
+@Composable
+private fun InkMatrixScreenContent(
+    state: InkMatrixUiState,
+    viewModel: InkMatrixViewModel,
+) {
+    when (state.activeTab) {
+        WorkspaceTab.MATRIX ->
+            MatrixQuoteScreen(
+                input = state.quoteInput,
+                breakdown = state.breakdown,
+                onSelectProcess = viewModel::setDecorationProcess,
+                onSelectPricingMode = viewModel::setPricingMode,
+                onUpdateJobTitle = viewModel::updateJobTitle,
+                onUpdateClientName = viewModel::updateClientName,
+                onAdjustSize = viewModel::adjustSizeQuantity,
+                onPresetRun = viewModel::applyPresetRun,
+                onZeroAllSizes = viewModel::zeroAllSizes,
+                onSaveQuote = viewModel::saveActiveQuote,
+                onNewRushQuote = viewModel::startNewRushQuote,
+                onSelectInkType = viewModel::setInkType,
+                onSelectPlacement = viewModel::setPlacement,
+                onAdjustBlankCost = viewModel::adjustBlankCostCents,
+                onAdjustExtendedUpcharge = viewModel::adjustExtendedUpchargeCents,
+                onAdjustTargetMargin = viewModel::adjustTargetMargin,
+                onAdjustSetupFee = viewModel::adjustSetupFeePerScreen,
+                onAdjustStitchCount = viewModel::adjustStitchCount,
+                onAdjustMachineSpm = viewModel::adjustMachineSpm,
+                onAdjustHoopingMin = viewModel::adjustHoopingMinutes,
+                onAdjustDigitizingFee = viewModel::adjustDigitizingFee,
             )
-        }
 
-        if (state.showAddBlankSheet) {
-            AddBlankModalSheet(
-                onDismiss = { viewModel.setShowAddBlankSheet(false) },
-                onSave = viewModel::addCustomBlank,
+        WorkspaceTab.HEATMAP ->
+            HeatmapStudioScreen(
+                input = state.quoteInput,
+                breakdown = state.breakdown,
+                selectedStationId = state.selectedStationId,
+                onSelectStation = viewModel::selectStation,
+                onDragTierBreak = viewModel::updateTierBreakThreshold,
+                onAddStation = { name, hex -> viewModel.addPantoneStation(name, hex) },
+                onRemoveStation = viewModel::removePantoneStation,
+                onToggleFlash = viewModel::toggleStationFlash,
+                onCycleMesh = viewModel::cycleStationMesh,
             )
-        }
 
-        state.pendingDeleteQuote?.let { pending ->
-            DeleteQuoteConfirmDialog(
-                record = pending,
-                onDismiss = viewModel::dismissDeleteQuote,
-                onConfirm = viewModel::confirmDeleteQuote,
+        WorkspaceTab.CATALOG_AI ->
+            CatalogAiScreen(
+                blanks = state.garmentBlanks,
+                savedQuotes = state.savedQuotes,
+                aiAnalysis = state.aiAnalysis,
+                isAnalyzing = state.isAnalyzingArtwork,
+                onPickImageUri = viewModel::analyzeArtworkUri,
+                onRunSampleScan = viewModel::runSampleArtworkScan,
+                onApplyAiSpecs = viewModel::applyAiSpecsToQuote,
+                onSelectBlank = viewModel::selectBlank,
+                onOpenAddBlank = { viewModel.setShowAddBlankSheet(true) },
+                onLoadQuote = viewModel::loadSavedQuote,
+                onRequestDeleteQuote = viewModel::requestDeleteQuote,
             )
-        }
+
+        WorkspaceTab.EXPORT_PRO ->
+            ExportProScreen(
+                input = state.quoteInput,
+                breakdown = state.breakdown,
+                isProActive = state.billing.isProActive,
+                onExportJobTicket = viewModel::exportJobTicketText,
+                onExportCsv = viewModel::exportMatrixCsv,
+                onExportPdf = viewModel::exportProposalPdf,
+                onOpenPaywall = { viewModel.setShowPaywallSheet(true) },
+            )
+    }
+}
+
+@Composable
+private fun InkMatrixActiveModals(
+    state: InkMatrixUiState,
+    viewModel: InkMatrixViewModel,
+) {
+    val activity = LocalContext.current as? Activity
+
+    if (state.showPaywallSheet) {
+        ProPaywallSheet(
+            billing = state.billing,
+            onDismiss = { viewModel.setShowPaywallSheet(false) },
+            onSelectPlan = { productId ->
+                if (activity != null) {
+                    viewModel.launchProPurchase(activity, productId)
+                }
+            },
+            onRestorePurchases = viewModel::restorePurchases,
+        )
+    }
+
+    if (state.showSettingsSheet) {
+        SettingsModalSheet(
+            preferences = state.preferences,
+            billing = state.billing,
+            cloudSync = state.cloudSync,
+            onDismiss = { viewModel.setShowSettingsSheet(false) },
+            onToggleDynamicColor = viewModel::setDynamicColor,
+            onAdjustHourlyRate = viewModel::adjustShopHourlyRate,
+            onToggleProPreview = viewModel::setProPreview,
+            onSignInGoogle = {
+                if (activity != null) {
+                    viewModel.signInWithGoogle(activity)
+                }
+            },
+            onSyncNow = viewModel::syncQuotesNow,
+            onSignOut = viewModel::signOutCloud,
+        )
+    }
+
+    if (state.showAddBlankSheet) {
+        AddBlankModalSheet(
+            onDismiss = { viewModel.setShowAddBlankSheet(false) },
+            onSave = viewModel::addCustomBlank,
+        )
+    }
+
+    state.pendingDeleteQuote?.let { pending ->
+        DeleteQuoteConfirmDialog(
+            record = pending,
+            onDismiss = viewModel::dismissDeleteQuote,
+            onConfirm = viewModel::confirmDeleteQuote,
+        )
     }
 }

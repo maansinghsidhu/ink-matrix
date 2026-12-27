@@ -558,7 +558,8 @@ class InkMatrixViewModel(application: Application) : AndroidViewModel(applicatio
         }
         selectTab(WorkspaceTab.MATRIX)
         viewModelScope.launch {
-            _events.emit(UiEvent.ShowMessage("Applied ${stations.size} stations & ${analysis.estimatedStitches} stitches"))
+            val msg = "Applied ${stations.size} stations & ${analysis.estimatedStitches} stitches"
+            _events.emit(UiEvent.ShowMessage(msg))
         }
     }
 

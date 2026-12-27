@@ -68,50 +68,63 @@ class ProposalPdfExporter(private val context: Context) {
             }
         }
 
-    private fun drawProposalPage(
-        canvas: android.graphics.Canvas,
-        input: QuoteInput,
-        breakdown: QuoteBreakdown,
-    ) {
-        val accentPaint = Paint().apply { color = Color.rgb(91, 60, 196) }
-        val coralPaint = Paint().apply { color = Color.rgb(242, 84, 91) }
-        val bgStripePaint = Paint().apply { color = Color.rgb(243, 240, 250) }
-        val titlePaint =
+    private class PdfPaintSet {
+        val accent = Paint().apply { color = Color.rgb(91, 60, 196) }
+        val coral = Paint().apply { color = Color.rgb(242, 84, 91) }
+        val bgStripe = Paint().apply { color = Color.rgb(243, 240, 250) }
+        val title =
             Paint().apply {
                 color = Color.WHITE
                 textSize = 22f
                 typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
             }
-        val subtitlePaint =
+        val subtitle =
             Paint().apply {
                 color = Color.rgb(231, 224, 255)
                 textSize = 11f
             }
-        val headerPaint =
+        val header =
             Paint().apply {
                 color = Color.rgb(22, 21, 29)
                 textSize = 14f
                 typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
             }
-        val bodyPaint =
+        val body =
             Paint().apply {
                 color = Color.rgb(42, 39, 54)
                 textSize = 11f
             }
-        val monoBoldPaint =
+        val monoBold =
             Paint().apply {
                 color = Color.rgb(22, 21, 29)
                 textSize = 12f
                 typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
             }
+    }
 
-        canvas.drawRect(0f, 0f, PAGE_WIDTH.toFloat(), 88f, accentPaint)
-        canvas.drawRect(0f, 84f, PAGE_WIDTH.toFloat(), 88f, coralPaint)
-        canvas.drawText("INKMATRIX APPAREL PROPOSAL", 36f, 42f, titlePaint)
-        canvas.drawText("Prepared for ${input.clientName} · ${input.jobTitle}", 36f, 64f, subtitlePaint)
+    private fun drawProposalPage(
+        canvas: android.graphics.Canvas,
+        input: QuoteInput,
+        breakdown: QuoteBreakdown,
+    ) {
+        val paints = PdfPaintSet()
+        var y = drawHeaderAndSummary(canvas, paints, input)
+        y = drawStationsSection(canvas, paints, input, y)
+        drawSizeTableAndTotals(canvas, paints, breakdown, y)
+    }
+
+    private fun drawHeaderAndSummary(
+        canvas: android.graphics.Canvas,
+        paints: PdfPaintSet,
+        input: QuoteInput,
+    ): Float {
+        canvas.drawRect(0f, 0f, PAGE_WIDTH.toFloat(), 88f, paints.accent)
+        canvas.drawRect(0f, 84f, PAGE_WIDTH.toFloat(), 88f, paints.coral)
+        canvas.drawText("INKMATRIX APPAREL PROPOSAL", 36f, 42f, paints.title)
+        canvas.drawText("Prepared for ${input.clientName} · ${input.jobTitle}", 36f, 64f, paints.subtitle)
 
         var y = 120f
-        canvas.drawText("PRODUCTION SUMMARY", 36f, y, headerPaint)
+        canvas.drawText("PRODUCTION SUMMARY", 36f, y, paints.header)
         y += 20f
         val processLabel =
             if (input.decorationProcess == DecorationProcess.SCREEN_PRINT) {
@@ -119,12 +132,20 @@ class ProposalPdfExporter(private val context: Context) {
             } else {
                 "Embroidery (${input.stitchCount} stitches @ ${input.machineSpm} SPM)"
             }
-        canvas.drawText("Blank: ${input.garmentBlankName}   |   Placement: ${input.placement.name}", 36f, y, bodyPaint)
+        canvas.drawText("Blank: ${input.garmentBlankName}   |   Placement: ${input.placement.name}", 36f, y, paints.body)
         y += 18f
-        canvas.drawText("Process: $processLabel   |   Mode: ${input.pricingMode.name}", 36f, y, bodyPaint)
-        y += 28f
+        canvas.drawText("Process: $processLabel   |   Mode: ${input.pricingMode.name}", 36f, y, paints.body)
+        return y + 28f
+    }
 
-        canvas.drawText("PANTONE / THREAD STATIONS (${input.colorStations.size})", 36f, y, headerPaint)
+    private fun drawStationsSection(
+        canvas: android.graphics.Canvas,
+        paints: PdfPaintSet,
+        input: QuoteInput,
+        startY: Float,
+    ): Float {
+        var y = startY
+        canvas.drawText("PANTONE / THREAD STATIONS (${input.colorStations.size})", 36f, y, paints.header)
         y += 18f
         input.colorStations.forEach { station ->
             val swatchPaint = Paint().apply { color = station.hexColor.toInt() }
@@ -136,55 +157,63 @@ class ProposalPdfExporter(private val context: Context) {
                 } else {
                     station.pantoneName
                 }
-            canvas.drawText(detail, 60f, y, bodyPaint)
+            canvas.drawText(detail, 60f, y, paints.body)
             y += 18f
         }
+        return y + 14f
+    }
 
+    private fun drawSizeTableAndTotals(
+        canvas: android.graphics.Canvas,
+        paints: PdfPaintSet,
+        breakdown: QuoteBreakdown,
+        startY: Float,
+    ) {
+        var y = startY
+        canvas.drawText("SIZE-RUN MATRIX (${breakdown.totalPieces} PCS)", 36f, y, paints.header)
         y += 14f
-        canvas.drawText("SIZE-RUN MATRIX (${breakdown.totalPieces} PCS)", 36f, y, headerPaint)
-        y += 14f
-        canvas.drawRect(36f, y, PAGE_WIDTH - 36f, y + 22f, bgStripePaint)
-        canvas.drawText("SIZE", 46f, y + 15f, monoBoldPaint)
-        canvas.drawText("QTY", 140f, y + 15f, monoBoldPaint)
-        canvas.drawText("BLANK", 230f, y + 15f, monoBoldPaint)
-        canvas.drawText("2XL+ UPCHARGE", 330f, y + 15f, monoBoldPaint)
-        canvas.drawText("LINE COST", 470f, y + 15f, monoBoldPaint)
+        canvas.drawRect(36f, y, PAGE_WIDTH - 36f, y + 22f, paints.bgStripe)
+        canvas.drawText("SIZE", 46f, y + 15f, paints.monoBold)
+        canvas.drawText("QTY", 140f, y + 15f, paints.monoBold)
+        canvas.drawText("BLANK", 230f, y + 15f, paints.monoBold)
+        canvas.drawText("2XL+ UPCHARGE", 330f, y + 15f, paints.monoBold)
+        canvas.drawText("LINE COST", 470f, y + 15f, paints.monoBold)
         y += 34f
 
         breakdown.sizeLines.filter { it.quantity > 0 }.forEach { line ->
-            canvas.drawText(line.size.shortCode, 46f, y, monoBoldPaint)
-            canvas.drawText(line.quantity.toString(), 140f, y, bodyPaint)
-            canvas.drawText(MatrixCostEngine.formatCurrency(line.blankUnitCents), 230f, y, bodyPaint)
-            canvas.drawText(MatrixCostEngine.formatCurrency(line.upchargeUnitCents), 330f, y, bodyPaint)
-            canvas.drawText(MatrixCostEngine.formatCurrency(line.lineCostCents), 470f, y, monoBoldPaint)
+            canvas.drawText(line.size.shortCode, 46f, y, paints.monoBold)
+            canvas.drawText(line.quantity.toString(), 140f, y, paints.body)
+            canvas.drawText(MatrixCostEngine.formatCurrency(line.blankUnitCents), 230f, y, paints.body)
+            canvas.drawText(MatrixCostEngine.formatCurrency(line.upchargeUnitCents), 330f, y, paints.body)
+            canvas.drawText(MatrixCostEngine.formatCurrency(line.lineCostCents), 470f, y, paints.monoBold)
             y += 18f
         }
 
         y += 20f
-        canvas.drawRect(36f, y, PAGE_WIDTH - 36f, y + 74f, bgStripePaint)
+        canvas.drawRect(36f, y, PAGE_WIDTH - 36f, y + 74f, paints.bgStripe)
         canvas.drawText(
             "ACTIVE TIER: ${breakdown.activeTier.minQuantity}+ PCS (${breakdown.activeTier.discountPercent}% OFF)",
             48f,
             y + 22f,
-            headerPaint,
+            paints.header,
         )
         canvas.drawText(
             "UNIT PRICE: ${MatrixCostEngine.formatCurrency(breakdown.effectiveUnitPriceCents)} / pc",
             48f,
             y + 42f,
-            monoBoldPaint,
+            paints.monoBold,
         )
         canvas.drawText(
             "QUOTE TOTAL: ${MatrixCostEngine.formatCurrency(breakdown.quoteTotalCents)}",
             320f,
             y + 42f,
-            monoBoldPaint,
+            paints.monoBold,
         )
         canvas.drawText(
             "Estimated Shop Runtime: ${breakdown.productionMinutesTotal} min",
             48f,
             y + 60f,
-            bodyPaint,
+            paints.body,
         )
     }
 

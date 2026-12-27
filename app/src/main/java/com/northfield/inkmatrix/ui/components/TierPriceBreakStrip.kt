@@ -61,94 +61,118 @@ fun TierPriceBreakStrip(
                     .navigationBarsPadding(),
         ) {
             HorizontalDivider(color = colors.outlineVariant)
-            Row(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                tierBreaks.drop(1).forEach { tier ->
-                    val isCurrent = breakdown.activeTier.minQuantity == tier.minQuantity
-                    val isReached = breakdown.totalPieces >= tier.minQuantity
-                    Box(
-                        modifier =
-                            Modifier
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(
-                                    when {
-                                        isCurrent -> colors.primary
-                                        isReached -> colors.primaryContainer
-                                        else -> colors.surfaceContainerHigh
-                                    },
-                                )
-                                .border(
-                                    1.dp,
-                                    if (isCurrent) colors.primary else colors.outlineVariant,
-                                    RoundedCornerShape(8.dp),
-                                )
-                                .clickable { onJumpTier(tier.minQuantity) }
-                                .padding(horizontal = 10.dp, vertical = 5.dp)
-                                .testTag("tag_tier_chip_${tier.minQuantity}"),
-                    ) {
-                        Text(
-                            text = "${tier.minQuantity}+ (-${tier.discountPercent}%)",
-                            style = TabularNumericStyle.copy(fontSize = MaterialTheme.typography.labelMedium.fontSize),
-                            color =
-                                when {
-                                    isCurrent -> colors.onPrimary
-                                    isReached -> colors.onPrimaryContainer
-                                    else -> colors.onSurfaceVariant
-                                },
-                            maxLines = 1,
-                        )
-                    }
-                }
-            }
+            TierChipsScrollRow(
+                tierBreaks = tierBreaks,
+                breakdown = breakdown,
+                onJumpTier = onJumpTier,
+            )
+            WorkspaceTabsRow(
+                activeTab = activeTab,
+                onSelectTab = onSelectTab,
+            )
+        }
+    }
+}
 
-            Row(
+@Composable
+private fun TierChipsScrollRow(
+    tierBreaks: List<TierBreak>,
+    breakdown: QuoteBreakdown,
+    onJumpTier: (Int) -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        tierBreaks.drop(1).forEach { tier ->
+            val isCurrent = breakdown.activeTier.minQuantity == tier.minQuantity
+            val isReached = breakdown.totalPieces >= tier.minQuantity
+            Box(
                 modifier =
                     Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 8.dp, vertical = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(
+                            when {
+                                isCurrent -> colors.primary
+                                isReached -> colors.primaryContainer
+                                else -> colors.surfaceContainerHigh
+                            },
+                        )
+                        .border(
+                            1.dp,
+                            if (isCurrent) colors.primary else colors.outlineVariant,
+                            RoundedCornerShape(8.dp),
+                        )
+                        .clickable { onJumpTier(tier.minQuantity) }
+                        .padding(horizontal = 10.dp, vertical = 5.dp)
+                        .testTag("tag_tier_chip_${tier.minQuantity}"),
             ) {
-                StripNavButton(
-                    label = stringResource(R.string.nav_matrix),
-                    icon = Icons.Outlined.GridOn,
-                    selected = activeTab == WorkspaceTab.MATRIX,
-                    tag = "tag_tab_matrix",
-                    onClick = { onSelectTab(WorkspaceTab.MATRIX) },
-                    modifier = Modifier.weight(1f),
-                )
-                StripNavButton(
-                    label = stringResource(R.string.nav_canvas),
-                    icon = Icons.Outlined.Palette,
-                    selected = activeTab == WorkspaceTab.HEATMAP,
-                    tag = "tag_tab_heatmap",
-                    onClick = { onSelectTab(WorkspaceTab.HEATMAP) },
-                    modifier = Modifier.weight(1f),
-                )
-                StripNavButton(
-                    label = stringResource(R.string.nav_catalog),
-                    icon = Icons.Outlined.QrCodeScanner,
-                    selected = activeTab == WorkspaceTab.CATALOG_AI,
-                    tag = "tag_tab_catalog",
-                    onClick = { onSelectTab(WorkspaceTab.CATALOG_AI) },
-                    modifier = Modifier.weight(1f),
-                )
-                StripNavButton(
-                    label = stringResource(R.string.nav_export),
-                    icon = Icons.Outlined.IosShare,
-                    selected = activeTab == WorkspaceTab.EXPORT_PRO,
-                    tag = "tag_tab_export",
-                    onClick = { onSelectTab(WorkspaceTab.EXPORT_PRO) },
-                    modifier = Modifier.weight(1f),
+                Text(
+                    text = "${tier.minQuantity}+ (-${tier.discountPercent}%)",
+                    style = TabularNumericStyle.copy(fontSize = MaterialTheme.typography.labelMedium.fontSize),
+                    color =
+                        when {
+                            isCurrent -> colors.onPrimary
+                            isReached -> colors.onPrimaryContainer
+                            else -> colors.onSurfaceVariant
+                        },
+                    maxLines = 1,
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun WorkspaceTabsRow(
+    activeTab: WorkspaceTab,
+    onSelectTab: (WorkspaceTab) -> Unit,
+) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        StripNavButton(
+            label = stringResource(R.string.nav_matrix),
+            icon = Icons.Outlined.GridOn,
+            selected = activeTab == WorkspaceTab.MATRIX,
+            tag = "tag_tab_matrix",
+            onClick = { onSelectTab(WorkspaceTab.MATRIX) },
+            modifier = Modifier.weight(1f),
+        )
+        StripNavButton(
+            label = stringResource(R.string.nav_canvas),
+            icon = Icons.Outlined.Palette,
+            selected = activeTab == WorkspaceTab.HEATMAP,
+            tag = "tag_tab_heatmap",
+            onClick = { onSelectTab(WorkspaceTab.HEATMAP) },
+            modifier = Modifier.weight(1f),
+        )
+        StripNavButton(
+            label = stringResource(R.string.nav_catalog),
+            icon = Icons.Outlined.QrCodeScanner,
+            selected = activeTab == WorkspaceTab.CATALOG_AI,
+            tag = "tag_tab_catalog",
+            onClick = { onSelectTab(WorkspaceTab.CATALOG_AI) },
+            modifier = Modifier.weight(1f),
+        )
+        StripNavButton(
+            label = stringResource(R.string.nav_export),
+            icon = Icons.Outlined.IosShare,
+            selected = activeTab == WorkspaceTab.EXPORT_PRO,
+            tag = "tag_tab_export",
+            onClick = { onSelectTab(WorkspaceTab.EXPORT_PRO) },
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 

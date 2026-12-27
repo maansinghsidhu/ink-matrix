@@ -144,7 +144,8 @@ class BillingEntitlementRepository(
         if (client == null || !client.isReady || details == null) {
             _state.update {
                 it.copy(
-                    statusMessage = "Google Play product details unavailable offline. Use Settings QA Preview to test Pro.",
+                    statusMessage =
+                        "Google Play product details unavailable offline. Use Settings QA Preview to test Pro.",
                 )
             }
             return

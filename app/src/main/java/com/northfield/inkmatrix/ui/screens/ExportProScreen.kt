@@ -60,109 +60,118 @@ fun ExportProScreen(
                 color = colors.onSurface,
             )
         }
-
         item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerLow),
-                shape = RoundedCornerShape(16.dp),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.export_free_section),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Button(
-                        onClick = onExportJobTicket,
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .testTag("tag_btn_export_text"),
-                    ) {
-                        Icon(Icons.Outlined.Description, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.size(6.dp))
-                        Text(stringResource(R.string.action_export_text))
-                    }
-                    OutlinedButton(
-                        onClick = onExportCsv,
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .testTag("tag_btn_export_csv"),
-                    ) {
-                        Icon(Icons.Outlined.TableChart, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.size(6.dp))
-                        Text(stringResource(R.string.action_export_csv))
-                    }
-                    Text(
-                        text = ticketPreview,
-                        style =
-                            MaterialTheme.typography.bodySmall.copy(
-                                fontFamily = SpaceMonoNumericFamily,
-                                fontFeatureSettings = "tnum",
-                            ),
-                        color = colors.onSurfaceVariant,
-                    )
-                }
-            }
+            FreeFloorExportCard(
+                ticketPreview = ticketPreview,
+                onExportJobTicket = onExportJobTicket,
+                onExportCsv = onExportCsv,
+            )
         }
-
         item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerLow),
-                shape = RoundedCornerShape(16.dp),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.export_pro_section),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    if (!isProActive) {
-                        Text(
-                            text = stringResource(R.string.pro_locked_banner),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = colors.onSurfaceVariant,
-                        )
-                    }
-                    Button(
-                        onClick = onExportPdf,
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .testTag("tag_btn_export_pdf"),
-                    ) {
-                        Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.size(6.dp))
-                        Text(stringResource(R.string.action_export_pdf))
-                    }
-                    if (!isProActive) {
-                        OutlinedButton(
-                            onClick = onOpenPaywall,
-                            modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .testTag("tag_btn_open_paywall"),
-                        ) {
-                            Icon(
-                                Icons.Outlined.WorkspacePremium,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp),
-                            )
-                            Spacer(Modifier.size(6.dp))
-                            Text(stringResource(R.string.action_upgrade_pro))
-                        }
-                    }
-                }
-            }
+            ProClientExportCard(
+                isProActive = isProActive,
+                onExportPdf = onExportPdf,
+                onOpenPaywall = onOpenPaywall,
+            )
         }
-
         item { Spacer(modifier = Modifier.height(8.dp)) }
+    }
+}
+
+@Composable
+private fun FreeFloorExportCard(
+    ticketPreview: String,
+    onExportJobTicket: () -> Unit,
+    onExportCsv: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerLow),
+        shape = RoundedCornerShape(16.dp),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.export_free_section),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Button(
+                onClick = onExportJobTicket,
+                modifier = Modifier.fillMaxWidth().testTag("tag_btn_export_text"),
+            ) {
+                Icon(Icons.Outlined.Description, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.size(6.dp))
+                Text(stringResource(R.string.action_export_text))
+            }
+            OutlinedButton(
+                onClick = onExportCsv,
+                modifier = Modifier.fillMaxWidth().testTag("tag_btn_export_csv"),
+            ) {
+                Icon(Icons.Outlined.TableChart, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.size(6.dp))
+                Text(stringResource(R.string.action_export_csv))
+            }
+            Text(
+                text = ticketPreview,
+                style =
+                    MaterialTheme.typography.bodySmall.copy(
+                        fontFamily = SpaceMonoNumericFamily,
+                        fontFeatureSettings = "tnum",
+                    ),
+                color = colors.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ProClientExportCard(
+    isProActive: Boolean,
+    onExportPdf: () -> Unit,
+    onOpenPaywall: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerLow),
+        shape = RoundedCornerShape(16.dp),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.export_pro_section),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            if (!isProActive) {
+                Text(
+                    text = stringResource(R.string.pro_locked_banner),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
+            }
+            Button(
+                onClick = onExportPdf,
+                modifier = Modifier.fillMaxWidth().testTag("tag_btn_export_pdf"),
+            ) {
+                Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.size(6.dp))
+                Text(stringResource(R.string.action_export_pdf))
+            }
+            if (!isProActive) {
+                OutlinedButton(
+                    onClick = onOpenPaywall,
+                    modifier = Modifier.fillMaxWidth().testTag("tag_btn_open_paywall"),
+                ) {
+                    Icon(Icons.Outlined.WorkspacePremium, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.size(6.dp))
+                    Text(stringResource(R.string.action_upgrade_pro))
+                }
+            }
+        }
     }
 }
