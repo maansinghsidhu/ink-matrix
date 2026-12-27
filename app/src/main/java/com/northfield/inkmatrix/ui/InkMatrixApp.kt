@@ -51,47 +51,58 @@ fun InkMatrixApp(
         }
     }
 
-    BackHandler(enabled = state.activeTab != WorkspaceTab.MATRIX) {
+    BackHandler(enabled = state.showSettingsSheet || state.showPaywallSheet || state.showAddBlankSheet) {
+        viewModel.setShowSettingsSheet(false)
+        viewModel.setShowPaywallSheet(false)
+        viewModel.setShowAddBlankSheet(false)
+    }
+
+    BackHandler(
+        enabled =
+            !state.showSettingsSheet &&
+                !state.showPaywallSheet &&
+                !state.showAddBlankSheet &&
+                state.activeTab != WorkspaceTab.MATRIX,
+    ) {
         viewModel.selectTab(WorkspaceTab.MATRIX)
     }
 
     InkMatrixTheme(dynamicColor = state.preferences.dynamicColorEnabled) {
-        Scaffold(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .semantics { testTagsAsResourceId = true },
-            snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-            topBar = {
-                TopSwatchHeader(
-                    quoteInput = state.quoteInput,
-                    breakdown = state.breakdown,
-                    isProActive = state.billing.isProActive,
-                    onOpenPaywall = { viewModel.setShowPaywallSheet(true) },
-                    onOpenSettings = { viewModel.setShowSettingsSheet(true) },
-                )
-            },
-            bottomBar = {
-                TierPriceBreakStrip(
-                    tierBreaks = state.quoteInput.tierBreaks,
-                    breakdown = state.breakdown,
-                    activeTab = state.activeTab,
-                    onJumpTier = viewModel::jumpToTierQuantity,
-                    onSelectTab = viewModel::selectTab,
-                )
-            },
-        ) { innerPadding ->
-            Box(
-                modifier =
-                    Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding),
-            ) {
-                InkMatrixScreenContent(state = state, viewModel = viewModel)
+        Box(modifier = Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
+            Scaffold(
+                modifier = Modifier.fillMaxSize(),
+                snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+                topBar = {
+                    TopSwatchHeader(
+                        quoteInput = state.quoteInput,
+                        breakdown = state.breakdown,
+                        isProActive = state.billing.isProActive,
+                        onOpenPaywall = { viewModel.setShowPaywallSheet(true) },
+                        onOpenSettings = { viewModel.setShowSettingsSheet(true) },
+                    )
+                },
+                bottomBar = {
+                    TierPriceBreakStrip(
+                        tierBreaks = state.quoteInput.tierBreaks,
+                        breakdown = state.breakdown,
+                        activeTab = state.activeTab,
+                        onJumpTier = viewModel::jumpToTierQuantity,
+                        onSelectTab = viewModel::selectTab,
+                    )
+                },
+            ) { innerPadding ->
+                Box(
+                    modifier =
+                        Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding),
+                ) {
+                    InkMatrixScreenContent(state = state, viewModel = viewModel)
+                }
             }
-        }
 
-        InkMatrixActiveModals(state = state, viewModel = viewModel)
+            InkMatrixActiveModals(state = state, viewModel = viewModel)
+        }
     }
 }
 

@@ -3,17 +3,22 @@ package com.northfield.inkmatrix.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -23,17 +28,15 @@ import androidx.compose.material.icons.outlined.CloudSync
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -58,7 +62,67 @@ import com.northfield.inkmatrix.data.local.ShopPreferences
 import com.northfield.inkmatrix.domain.MatrixCostEngine
 import com.northfield.inkmatrix.ui.theme.TabularNumericStyle
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun InWindowBottomSheet(
+    onDismiss: () -> Unit,
+    sheetTag: String,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Box(
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .background(Color.Black.copy(alpha = 0.45f))
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onDismiss,
+                ),
+        contentAlignment = Alignment.BottomCenter,
+    ) {
+        Surface(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 680.dp)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = {},
+                    )
+                    .semantics { testTagsAsResourceId = true }
+                    .testTag(sheetTag),
+            shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+            color = colors.surfaceContainerLow,
+            tonalElevation = 6.dp,
+        ) {
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .imePadding()
+                        .navigationBarsPadding()
+                        .padding(horizontal = 20.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Box(
+                    modifier =
+                        Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .width(36.dp)
+                            .height(4.dp)
+                            .clip(RoundedCornerShape(2.dp))
+                            .background(colors.outlineVariant),
+                )
+                content()
+            }
+        }
+    }
+}
+
 @Composable
 fun ProPaywallSheet(
     billing: BillingUiState,
@@ -67,77 +131,64 @@ fun ProPaywallSheet(
     onRestorePurchases: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .semantics { testTagsAsResourceId = true }
-                    .verticalScroll(rememberScrollState())
-                    .navigationBarsPadding()
-                    .padding(horizontal = 20.dp, vertical = 12.dp)
-                    .testTag("tag_paywall_sheet"),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+    InWindowBottomSheet(onDismiss = onDismiss, sheetTag = "tag_paywall_sheet") {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Icon(Icons.Outlined.WorkspacePremium, contentDescription = null, tint = colors.primary)
-                Column {
-                    Text(stringResource(R.string.paywall_title), style = MaterialTheme.typography.headlineSmall)
-                    Text(
-                        stringResource(R.string.paywall_subtitle),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant,
-                    )
-                }
-            }
-
-            PaywallBullet(stringResource(R.string.paywall_feature_ai))
-            PaywallBullet(stringResource(R.string.paywall_feature_pdf))
-            PaywallBullet(stringResource(R.string.paywall_feature_sync))
-            PaywallBullet(stringResource(R.string.paywall_feature_blanks))
-
-            if (billing.hasPendingPurchase) {
+            Icon(Icons.Outlined.WorkspacePremium, contentDescription = null, tint = colors.primary)
+            Column {
+                Text(stringResource(R.string.paywall_title), style = MaterialTheme.typography.headlineSmall)
                 Text(
-                    text = stringResource(R.string.billing_pending_notice),
+                    stringResource(R.string.paywall_subtitle),
                     style = MaterialTheme.typography.bodySmall,
-                    color = colors.secondary,
+                    color = colors.onSurfaceVariant,
                 )
             }
-
-            billing.offers.forEach { offer ->
-                PlanOfferCard(
-                    offer = offer,
-                    onClick = { onSelectPlan(offer.productId) },
-                )
-            }
-
-            billing.statusMessage?.let { msg ->
-                Text(msg, style = MaterialTheme.typography.bodySmall, color = colors.secondary)
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                OutlinedButton(
-                    onClick = onRestorePurchases,
-                    modifier = Modifier.testTag("tag_btn_restore_purchases"),
-                ) {
-                    Text(stringResource(R.string.action_restore_purchases))
-                }
-                TextButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.testTag("tag_btn_close_paywall"),
-                ) {
-                    Text(stringResource(R.string.action_close))
-                }
-            }
-            Spacer(modifier = Modifier.height(8.dp))
         }
+
+        PaywallBullet(stringResource(R.string.paywall_feature_ai))
+        PaywallBullet(stringResource(R.string.paywall_feature_pdf))
+        PaywallBullet(stringResource(R.string.paywall_feature_sync))
+        PaywallBullet(stringResource(R.string.paywall_feature_blanks))
+
+        if (billing.hasPendingPurchase) {
+            Text(
+                text = stringResource(R.string.billing_pending_notice),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.secondary,
+            )
+        }
+
+        billing.offers.forEach { offer ->
+            PlanOfferCard(
+                offer = offer,
+                onClick = { onSelectPlan(offer.productId) },
+            )
+        }
+
+        billing.statusMessage?.let { msg ->
+            Text(msg, style = MaterialTheme.typography.bodySmall, color = colors.secondary)
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            OutlinedButton(
+                onClick = onRestorePurchases,
+                modifier = Modifier.testTag("tag_btn_restore_purchases"),
+            ) {
+                Text(stringResource(R.string.action_restore_purchases))
+            }
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.testTag("tag_btn_close_paywall"),
+            ) {
+                Text(stringResource(R.string.action_close))
+            }
+        }
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 
@@ -212,7 +263,6 @@ private fun PlanOfferCard(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun SettingsModalSheet(
     preferences: ShopPreferences,
@@ -227,86 +277,73 @@ fun SettingsModalSheet(
     onSignOut: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .semantics { testTagsAsResourceId = true }
-                    .verticalScroll(rememberScrollState())
-                    .navigationBarsPadding()
-                    .padding(horizontal = 20.dp, vertical = 12.dp)
-                    .testTag("tag_settings_sheet"),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+    InWindowBottomSheet(onDismiss = onDismiss, sheetTag = "tag_settings_sheet") {
+        Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineSmall)
+        SettingsCloudSyncSection(
+            cloudSync = cloudSync,
+            onSignInGoogle = onSignInGoogle,
+            onSyncNow = onSyncNow,
+            onSignOut = onSignOut,
+        )
+
+        HorizontalDivider(color = colors.outlineVariant)
+        Text(stringResource(R.string.settings_appearance_title), style = MaterialTheme.typography.titleMedium)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineSmall)
-            SettingsCloudSyncSection(
-                cloudSync = cloudSync,
-                onSignInGoogle = onSignInGoogle,
-                onSyncNow = onSyncNow,
-                onSignOut = onSignOut,
+            Text(stringResource(R.string.settings_dynamic_color), style = MaterialTheme.typography.bodyMedium)
+            Switch(
+                checked = preferences.dynamicColorEnabled,
+                onCheckedChange = onToggleDynamicColor,
+                modifier = Modifier.testTag("tag_switch_dynamic_color"),
             )
+        }
 
-            HorizontalDivider(color = colors.outlineVariant)
-            Text(stringResource(R.string.settings_appearance_title), style = MaterialTheme.typography.titleMedium)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(stringResource(R.string.settings_dynamic_color), style = MaterialTheme.typography.bodyMedium)
-                Switch(
-                    checked = preferences.dynamicColorEnabled,
-                    onCheckedChange = onToggleDynamicColor,
-                    modifier = Modifier.testTag("tag_switch_dynamic_color"),
+        Text(stringResource(R.string.settings_shop_rates_title), style = MaterialTheme.typography.titleMedium)
+        StepperParamRow(
+            label = stringResource(R.string.settings_hourly_rate),
+            valueText = MatrixCostEngine.formatCurrency(preferences.shopHourlyRateCents),
+            onDec = { onAdjustHourlyRate(-200L) },
+            onInc = { onAdjustHourlyRate(200L) },
+            tagPrefix = "shop_hourly_rate",
+        )
+
+        HorizontalDivider(color = colors.outlineVariant)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    stringResource(R.string.settings_pro_preview_title),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Text(
+                    stringResource(R.string.settings_pro_preview_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
                 )
             }
-
-            Text(stringResource(R.string.settings_shop_rates_title), style = MaterialTheme.typography.titleMedium)
-            StepperParamRow(
-                label = stringResource(R.string.settings_hourly_rate),
-                valueText = MatrixCostEngine.formatCurrency(preferences.shopHourlyRateCents),
-                onDec = { onAdjustHourlyRate(-200L) },
-                onInc = { onAdjustHourlyRate(200L) },
-                tagPrefix = "shop_hourly_rate",
+            Switch(
+                checked = billing.isProPreview,
+                onCheckedChange = onToggleProPreview,
+                modifier = Modifier.testTag("tag_switch_pro_preview"),
             )
+        }
 
-            HorizontalDivider(color = colors.outlineVariant)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        stringResource(R.string.settings_pro_preview_title),
-                        style = MaterialTheme.typography.titleSmall,
-                    )
-                    Text(
-                        stringResource(R.string.settings_pro_preview_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant,
-                    )
-                }
-                Switch(
-                    checked = billing.isProPreview,
-                    onCheckedChange = onToggleProPreview,
-                    modifier = Modifier.testTag("tag_switch_pro_preview"),
-                )
-            }
-
-            Text(
-                text = stringResource(R.string.settings_privacy_note),
-                style = MaterialTheme.typography.labelMedium,
-                color = colors.onSurfaceVariant,
-            )
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.align(Alignment.End).testTag("tag_btn_close_settings"),
-            ) {
-                Text(stringResource(R.string.action_close))
-            }
+        Text(
+            text = stringResource(R.string.settings_privacy_note),
+            style = MaterialTheme.typography.labelMedium,
+            color = colors.onSurfaceVariant,
+        )
+        TextButton(
+            onClick = onDismiss,
+            modifier = Modifier.align(Alignment.End).testTag("tag_btn_close_settings"),
+        ) {
+            Text(stringResource(R.string.action_close))
         }
     }
 }
@@ -358,7 +395,6 @@ private fun SettingsCloudSyncSection(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun AddBlankModalSheet(
     onDismiss: () -> Unit,
@@ -368,48 +404,35 @@ fun AddBlankModalSheet(
     var style by remember { mutableStateOf("") }
     var category by remember { mutableStateOf("Heavyweight Tee") }
     var cost by remember { mutableStateOf("6.50") }
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .semantics { testTagsAsResourceId = true }
-                    .imePadding()
-                    .navigationBarsPadding()
-                    .padding(horizontal = 20.dp, vertical = 12.dp)
-                    .testTag("tag_add_blank_sheet"),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+    InWindowBottomSheet(onDismiss = onDismiss, sheetTag = "tag_add_blank_sheet") {
+        Text(stringResource(R.string.action_add_blank), style = MaterialTheme.typography.titleLarge)
+        OutlinedTextField(
+            value = name,
+            onValueChange = { name = it },
+            label = { Text(stringResource(R.string.label_garment_blank)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth().testTag("tag_input_blank_name"),
+        )
+        OutlinedTextField(
+            value = cost,
+            onValueChange = { cost = it },
+            label = { Text(stringResource(R.string.label_blank_cost)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth().testTag("tag_input_blank_cost"),
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(stringResource(R.string.action_add_blank), style = MaterialTheme.typography.titleLarge)
-            OutlinedTextField(
-                value = name,
-                onValueChange = { name = it },
-                label = { Text(stringResource(R.string.label_garment_blank)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth().testTag("tag_input_blank_name"),
-            )
-            OutlinedTextField(
-                value = cost,
-                onValueChange = { cost = it },
-                label = { Text(stringResource(R.string.label_blank_cost)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth().testTag("tag_input_blank_cost"),
-            )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) {
+                Text(stringResource(R.string.action_cancel))
+            }
+            Button(
+                onClick = { onSave(name, style, category, cost) },
+                modifier = Modifier.weight(1f).testTag("tag_btn_confirm_add_blank"),
             ) {
-                OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) {
-                    Text(stringResource(R.string.action_cancel))
-                }
-                Button(
-                    onClick = { onSave(name, style, category, cost) },
-                    modifier = Modifier.weight(1f).testTag("tag_btn_confirm_add_blank"),
-                ) {
-                    Text(stringResource(R.string.action_apply))
-                }
+                Text(stringResource(R.string.action_apply))
             }
         }
     }
