@@ -100,15 +100,18 @@ class BillingEntitlementRepository(
     private var billingClient: BillingClient? = null
     private var started = false
 
+    @Volatile
+    private var proPreviewTouched = false
+
     override fun start() {
         if (started) return
         started = true
         scope.launch {
             val prefs = preferencesRepository.getSnapshot()
-            _state.update {
-                it.copy(
-                    hasLivePurchase = prefs.cachedBillingPro,
-                    isProPreview = prefs.proPreviewEnabled,
+            _state.update { current ->
+                current.copy(
+                    hasLivePurchase = current.hasLivePurchase || prefs.cachedBillingPro,
+                    isProPreview = if (proPreviewTouched) current.isProPreview else prefs.proPreviewEnabled,
                 )
             }
             connectClient()
@@ -172,6 +175,7 @@ class BillingEntitlementRepository(
     }
 
     override fun setProPreview(enabled: Boolean) {
+        proPreviewTouched = true
         _state.update { it.copy(isProPreview = enabled) }
         scope.launch {
             preferencesRepository.setProPreviewEnabled(enabled)

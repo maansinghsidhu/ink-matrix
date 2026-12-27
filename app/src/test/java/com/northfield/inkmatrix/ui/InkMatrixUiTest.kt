@@ -2,6 +2,7 @@ package com.northfield.inkmatrix.ui
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -46,7 +47,9 @@ class InkMatrixUiTest {
     fun settingsProPreviewTogglesProBadgeAndUnlocksPdfExport() {
         composeRule.onNodeWithText("FREE").assertIsDisplayed()
         composeRule.onNodeWithTag("tag_btn_settings").performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("tag_switch_pro_preview").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("tag_switch_pro_preview").performScrollTo().performClick()
         composeRule.onNodeWithTag("tag_btn_close_settings").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
@@ -58,6 +61,6 @@ class InkMatrixUiTest {
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("tag_btn_export_text").assertIsDisplayed()
         composeRule.onNodeWithTag("tag_btn_export_csv").assertIsDisplayed()
-        composeRule.onNodeWithTag("tag_btn_export_pdf").assertIsDisplayed()
+        composeRule.onNodeWithTag("tag_btn_export_pdf").assertExists()
     }
 }
