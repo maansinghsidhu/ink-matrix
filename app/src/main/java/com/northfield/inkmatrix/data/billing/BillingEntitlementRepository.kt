@@ -267,17 +267,17 @@ class BillingEntitlementRepository(
                 )
                 .build()
 
-        client.queryProductDetailsAsync(subsQuery) { result ->
-            if (result.billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                result.productDetailsList.forEach { pd ->
+        client.queryProductDetailsAsync(subsQuery) { billingResult, queryResult ->
+            if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                queryResult.productDetailsList.forEach { pd ->
                     productDetailsCache[pd.productId] = pd
                 }
                 refreshOffersFromCache()
             }
         }
-        client.queryProductDetailsAsync(inappQuery) { result ->
-            if (result.billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                result.productDetailsList.forEach { pd ->
+        client.queryProductDetailsAsync(inappQuery) { billingResult, queryResult ->
+            if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                queryResult.productDetailsList.forEach { pd ->
                     productDetailsCache[pd.productId] = pd
                 }
                 refreshOffersFromCache()
