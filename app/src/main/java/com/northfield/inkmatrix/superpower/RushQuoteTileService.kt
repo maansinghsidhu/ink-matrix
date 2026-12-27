@@ -1,5 +1,6 @@
 package com.northfield.inkmatrix.superpower
 
+import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.Build
@@ -33,6 +34,8 @@ class RushQuoteTileService : TileService() {
                 )
             startActivityAndCollapse(pendingIntent)
         } else {
+            // Pre-API 34 fallback; API 34+ uses startActivityAndCollapse(PendingIntent) above.
+            @SuppressLint("StartActivityAndCollapseDeprecated")
             @Suppress("DEPRECATION")
             startActivityAndCollapse(intent)
         }
