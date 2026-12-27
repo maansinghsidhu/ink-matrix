@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -49,6 +50,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
@@ -289,15 +291,24 @@ fun SettingsModalSheet(
         HorizontalDivider(color = colors.outlineVariant)
         Text(stringResource(R.string.settings_appearance_title), style = MaterialTheme.typography.titleMedium)
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .toggleable(
+                        value = preferences.dynamicColorEnabled,
+                        role = Role.Switch,
+                        onValueChange = onToggleDynamicColor,
+                    )
+                    .padding(vertical = 4.dp)
+                    .testTag("tag_switch_dynamic_color"),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(stringResource(R.string.settings_dynamic_color), style = MaterialTheme.typography.bodyMedium)
             Switch(
                 checked = preferences.dynamicColorEnabled,
-                onCheckedChange = onToggleDynamicColor,
-                modifier = Modifier.testTag("tag_switch_dynamic_color"),
+                onCheckedChange = null,
             )
         }
 
@@ -312,7 +323,17 @@ fun SettingsModalSheet(
 
         HorizontalDivider(color = colors.outlineVariant)
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .toggleable(
+                        value = billing.isProPreview,
+                        role = Role.Switch,
+                        onValueChange = onToggleProPreview,
+                    )
+                    .padding(vertical = 4.dp)
+                    .testTag("tag_switch_pro_preview"),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -329,8 +350,7 @@ fun SettingsModalSheet(
             }
             Switch(
                 checked = billing.isProPreview,
-                onCheckedChange = onToggleProPreview,
-                modifier = Modifier.testTag("tag_switch_pro_preview"),
+                onCheckedChange = null,
             )
         }
 

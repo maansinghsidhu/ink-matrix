@@ -1,7 +1,9 @@
 package com.northfield.inkmatrix.ui
 
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.isOn
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -54,7 +56,14 @@ class InkMatrixUiTest {
         }
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("tag_switch_pro_preview").performScrollTo().performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodes(
+                SemanticsMatcher.expectValue(
+                    androidx.compose.ui.semantics.SemanticsProperties.TestTag,
+                    "tag_switch_pro_preview",
+                ) and isOn(),
+            ).fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("tag_switch_pro_preview").assertIsOn()
         composeRule.onNodeWithTag("tag_btn_close_settings").performScrollTo().performClick()
         composeRule.waitForIdle()
