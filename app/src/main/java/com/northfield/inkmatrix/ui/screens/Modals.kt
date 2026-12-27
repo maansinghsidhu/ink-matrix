@@ -88,7 +88,7 @@ private fun InWindowBottomSheet(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .heightIn(max = 680.dp)
+                    .heightIn(max = 760.dp)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,

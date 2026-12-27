@@ -2,22 +2,20 @@ package com.northfield.inkmatrix.data.local
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
+import androidx.datastore.preferences.preferencesDataStoreFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-
-private val Context.inkMatrixDataStore: DataStore<Preferences> by preferencesDataStore(
-    name = "ink_matrix_prefs",
-)
+import java.util.concurrent.ConcurrentHashMap
 
 data class ShopPreferences(
     val dynamicColorEnabled: Boolean = false,
@@ -29,7 +27,9 @@ data class ShopPreferences(
     val lastSyncLabel: String = "",
 )
 
-class PreferencesRepository(private val context: Context) {
+class PreferencesRepository(context: Context) {
+    private val dataStore: DataStore<Preferences> = getOrCreateStore(context.applicationContext)
+
     private val dynamicColorKey = booleanPreferencesKey("dynamic_color_enabled")
     private val hourlyRateKey = longPreferencesKey("shop_hourly_rate_cents")
     private val setupFeeKey = longPreferencesKey("default_setup_fee_cents")
@@ -39,7 +39,7 @@ class PreferencesRepository(private val context: Context) {
     private val lastSyncKey = stringPreferencesKey("last_sync_label")
 
     val preferencesFlow: Flow<ShopPreferences> =
-        context.inkMatrixDataStore.data
+        dataStore.data
             .map { prefs ->
                 ShopPreferences(
                     dynamicColorEnabled = prefs[dynamicColorKey] ?: false,
@@ -60,13 +60,13 @@ class PreferencesRepository(private val context: Context) {
 
     suspend fun setDynamicColor(enabled: Boolean) {
         withContext(Dispatchers.IO) {
-            context.inkMatrixDataStore.edit { it[dynamicColorKey] = enabled }
+            dataStore.edit { it[dynamicColorKey] = enabled }
         }
     }
 
     suspend fun setShopHourlyRateCents(cents: Long) {
         withContext(Dispatchers.IO) {
-            context.inkMatrixDataStore.edit {
+            dataStore.edit {
                 it[hourlyRateKey] = cents.coerceIn(1500L, 25000L)
             }
         }
@@ -74,25 +74,38 @@ class PreferencesRepository(private val context: Context) {
 
     suspend fun setProPreviewEnabled(enabled: Boolean) {
         withContext(Dispatchers.IO) {
-            context.inkMatrixDataStore.edit { it[proPreviewKey] = enabled }
+            dataStore.edit { it[proPreviewKey] = enabled }
         }
     }
 
     suspend fun setCachedBillingPro(active: Boolean) {
         withContext(Dispatchers.IO) {
-            context.inkMatrixDataStore.edit { it[cachedBillingProKey] = active }
+            dataStore.edit { it[cachedBillingProKey] = active }
         }
     }
 
     suspend fun saveActiveDraftJson(json: String) {
         withContext(Dispatchers.IO) {
-            context.inkMatrixDataStore.edit { it[activeDraftKey] = json }
+            dataStore.edit { it[activeDraftKey] = json }
         }
     }
 
     suspend fun setLastSyncLabel(label: String) {
         withContext(Dispatchers.IO) {
-            context.inkMatrixDataStore.edit { it[lastSyncKey] = label }
+            dataStore.edit { it[lastSyncKey] = label }
+        }
+    }
+
+    companion object {
+        private val stores = ConcurrentHashMap<String, DataStore<Preferences>>()
+
+        private fun getOrCreateStore(appContext: Context): DataStore<Preferences> {
+            val file = appContext.preferencesDataStoreFile("ink_matrix_prefs")
+            return stores.getOrPut(file.absolutePath) {
+                PreferenceDataStoreFactory.create(
+                    produceFile = { file },
+                )
+            }
         }
     }
 }

@@ -10,6 +10,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
+import java.util.concurrent.ConcurrentHashMap
 
 @Entity(tableName = "saved_quotes")
 data class SavedQuoteEntity(
@@ -77,16 +78,17 @@ abstract class InkMatrixDatabase : RoomDatabase() {
     abstract fun dao(): InkMatrixDao
 
     companion object {
-        @Volatile
-        private var instance: InkMatrixDatabase? = null
+        private val instances = ConcurrentHashMap<String, InkMatrixDatabase>()
 
         fun getInstance(context: Context): InkMatrixDatabase {
-            return instance ?: synchronized(this) {
-                instance ?: Room.databaseBuilder(
-                    context.applicationContext,
+            val appContext = context.applicationContext
+            val key = appContext.getDatabasePath("ink_matrix.db").absolutePath
+            return instances.getOrPut(key) {
+                Room.databaseBuilder(
+                    appContext,
                     InkMatrixDatabase::class.java,
                     "ink_matrix.db",
-                ).build().also { instance = it }
+                ).build()
             }
         }
     }
