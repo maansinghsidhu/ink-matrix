@@ -132,7 +132,8 @@ class ProposalPdfExporter(private val context: Context) {
             } else {
                 "Embroidery (${input.stitchCount} stitches @ ${input.machineSpm} SPM)"
             }
-        canvas.drawText("Blank: ${input.garmentBlankName}   |   Placement: ${input.placement.name}", 36f, y, paints.body)
+        val blankSummary = "Blank: ${input.garmentBlankName}   |   Placement: ${input.placement.name}"
+        canvas.drawText(blankSummary, 36f, y, paints.body)
         y += 18f
         canvas.drawText("Process: $processLabel   |   Mode: ${input.pricingMode.name}", 36f, y, paints.body)
         return y + 28f

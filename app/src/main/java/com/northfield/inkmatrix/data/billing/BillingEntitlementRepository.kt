@@ -172,9 +172,9 @@ class BillingEntitlementRepository(
     }
 
     override fun setProPreview(enabled: Boolean) {
+        _state.update { it.copy(isProPreview = enabled) }
         scope.launch {
             preferencesRepository.setProPreviewEnabled(enabled)
-            _state.update { it.copy(isProPreview = enabled) }
         }
     }
 
