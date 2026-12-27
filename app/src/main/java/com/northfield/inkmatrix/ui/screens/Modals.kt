@@ -89,11 +89,6 @@ private fun InWindowBottomSheet(
                 Modifier
                     .fillMaxWidth()
                     .heightIn(max = 760.dp)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        onClick = {},
-                    )
                     .semantics { testTagsAsResourceId = true }
                     .testTag(sheetTag),
             shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
@@ -281,6 +276,39 @@ fun SettingsModalSheet(
     val colors = MaterialTheme.colorScheme
     InWindowBottomSheet(onDismiss = onDismiss, sheetTag = "tag_settings_sheet") {
         Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineSmall)
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .toggleable(
+                        value = billing.isProPreview,
+                        role = Role.Switch,
+                        onValueChange = onToggleProPreview,
+                    )
+                    .padding(vertical = 4.dp)
+                    .testTag("tag_switch_pro_preview"),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    stringResource(R.string.settings_pro_preview_title),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Text(
+                    stringResource(R.string.settings_pro_preview_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
+            }
+            Switch(
+                checked = billing.isProPreview,
+                onCheckedChange = null,
+            )
+        }
+
+        HorizontalDivider(color = colors.outlineVariant)
         SettingsCloudSyncSection(
             cloudSync = cloudSync,
             onSignInGoogle = onSignInGoogle,
@@ -320,39 +348,6 @@ fun SettingsModalSheet(
             onInc = { onAdjustHourlyRate(200L) },
             tagPrefix = "shop_hourly_rate",
         )
-
-        HorizontalDivider(color = colors.outlineVariant)
-        Row(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .toggleable(
-                        value = billing.isProPreview,
-                        role = Role.Switch,
-                        onValueChange = onToggleProPreview,
-                    )
-                    .padding(vertical = 4.dp)
-                    .testTag("tag_switch_pro_preview"),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    stringResource(R.string.settings_pro_preview_title),
-                    style = MaterialTheme.typography.titleSmall,
-                )
-                Text(
-                    stringResource(R.string.settings_pro_preview_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.onSurfaceVariant,
-                )
-            }
-            Switch(
-                checked = billing.isProPreview,
-                onCheckedChange = null,
-            )
-        }
 
         Text(
             text = stringResource(R.string.settings_privacy_note),

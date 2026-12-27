@@ -55,7 +55,7 @@ class InkMatrixUiTest {
             composeRule.onAllNodesWithTag("tag_switch_pro_preview").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("tag_switch_pro_preview").performScrollTo().performClick()
+        composeRule.onNodeWithTag("tag_switch_pro_preview").assertIsDisplayed().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodes(
                 SemanticsMatcher.expectValue(
