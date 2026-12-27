@@ -1,0 +1,21 @@
+Quote screen-printing and embroidery apparel runs in seconds—with zero hardware lock-in, zero forced sign-in, and zero ads.
+
+InkMatrix is built for print-shop estimators, embroidery operators, and merch studios standing at the press or counter:
+
+• SIZE-RUN MATRIX GRID (YOUTH & XS–5XL)
+Tally Youth (YS–YL), Standard (XS–XL), and Extended (2XL–5XL) quantities with automatic graduated 2XL+ blank upcharges, instant 12/24/48-piece run presets, and live break-even vs. retail/contract pricing.
+
+• SCREEN PRINTING & EMBROIDERY COSTING
+Amortize screen setup, reclaim, flash-cure hits, and plastisol/water-based/discharge ink chemistry—or switch to embroidery mode for hooping time, stitch count, SPM machine speed, color-change trims, and digitizing fees.
+
+• INTERACTIVE PANTONE HEATMAP & TIER TRACK
+Inspect color/thread stations, adjust screen mesh counts (110T–305T) and flash toggles, and drag quantity price-break pins along the interactive Canvas track with tactile feedback.
+
+• FREE PRODUCTION FLOOR EXPORTS
+Share clean job-ticket summaries and formula-safe CSV size breakdowns straight to your production floor—100% offline.
+
+• OPTIONAL PRO STUDIO TOOLS
+Unlock Gemini 2.5 Flash artwork mockup & stitch-zone estimation, branded client PDF apparel proposals, custom garment blank catalogs, and optional multi-device Google cloud backup.
+
+• ANDROID HOME SCREEN WIDGET & QUICK TILE
+Monitor today's active run totals from the Jetpack Glance widget or jump straight into a rush quote from Quick Settings.

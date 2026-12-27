@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="rush_screen_quote"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_rush_quote"
+        android:shortcutShortLabel="@string/shortcut_screen_short"
+        android:shortcutLongLabel="@string/shortcut_screen_long">
+        <intent
+            android:action="com.northfield.inkmatrix.ACTION_SCREEN_QUOTE"
+            android:targetPackage="com.northfield.inkmatrix"
+            android:targetClass="com.northfield.inkmatrix.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="embroidery_quote"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_rush_quote"
+        android:shortcutShortLabel="@string/shortcut_embroidery_short"
+        android:shortcutLongLabel="@string/shortcut_embroidery_long">
+        <intent
+            android:action="com.northfield.inkmatrix.ACTION_EMBROIDERY_QUOTE"
+            android:targetPackage="com.northfield.inkmatrix"
+            android:targetClass="com.northfield.inkmatrix.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="artwork_ai_scan"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_rush_quote"
+        android:shortcutShortLabel="@string/shortcut_ai_short"
+        android:shortcutLongLabel="@string/shortcut_ai_long">
+        <intent
+            android:action="com.northfield.inkmatrix.ACTION_ARTWORK_AI"
+            android:targetPackage="com.northfield.inkmatrix"
+            android:targetClass="com.northfield.inkmatrix.MainActivity" />
+    </shortcut>
+</shortcuts>

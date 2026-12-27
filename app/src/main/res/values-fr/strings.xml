@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InkMatrix</string>
+    <string name="app_tagline">Matrice Sérigraphie &amp; Broderie</string>
+    <string name="shortcut_screen_short">Devis Sérigraphie</string>
+    <string name="shortcut_screen_long">Nouveau devis sérigraphie</string>
+    <string name="shortcut_embroidery_short">Broderie</string>
+    <string name="shortcut_embroidery_long">Calculateur de points broderie</string>
+    <string name="shortcut_ai_short">IA Visuel</string>
+    <string name="shortcut_ai_long">Analyser une maquette</string>
+    <string name="tile_rush_quote_label">Devis Express</string>
+    <string name="widget_description">Devis textile actif InkMatrix et file d\'atelier en direct</string>
+    <string name="widget_title">File InkMatrix</string>
+    <string name="widget_empty_run">Touchez pour lancer un devis express</string>
+    <string name="widget_pieces_unit">%1$d pcs · %2$s</string>
+    <string name="widget_tap_open">Ouvrir la matrice</string>
+
+    <string name="nav_matrix">Matrice</string>
+    <string name="nav_canvas">Carte thermique</string>
+    <string name="nav_catalog">Catalogue &amp; IA</string>
+    <string name="nav_export">Export &amp; Pro</string>
+
+    <string name="process_screen_print">Sérigraphie</string>
+    <string name="process_embroidery">Broderie</string>
+    <string name="pricing_retail">Détail</string>
+    <string name="pricing_contract">Sous-traitance</string>
+
+    <string name="header_unit_price">%1$s / pc</string>
+    <string name="header_total_pieces">%1$d pcs</string>
+    <string name="header_pro_badge">PRO</string>
+    <string name="header_free_badge">GRATUIT</string>
+    <string name="action_save_quote">Enregistrer</string>
+    <string name="action_new_quote">Nouveau</string>
+    <string name="action_settings">Paramètres</string>
+    <string name="action_upgrade_pro">Passer à Pro</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_apply">Appliquer</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_retry">Réessayer</string>
+
+    <string name="section_job_details">Projet &amp; Textile vierge</string>
+    <string name="label_job_title">Nom du projet / BC</string>
+    <string name="label_client_name">Client / Marque</string>
+    <string name="label_garment_blank">Textile vierge</string>
+    <string name="label_blank_cost">Coût vierge ($)</string>
+    <string name="label_upcharge_2xl">Supplément 2XL+ ($)</string>
+    <string name="label_placement">Emplacement</string>
+    <string name="label_ink_type">Type d\'encre</string>
+    <string name="label_target_margin" formatted="false">Marge cible (%)</string>
+    <string name="label_stitch_count">Nombre de points</string>
+    <string name="label_machine_spm">Vitesse machine (SPM)</string>
+    <string name="label_hooping_min">Cerclage (min/pc)</string>
+    <string name="label_setup_per_screen">Calage / Écran ($)</string>
+    <string name="label_reclaim_per_screen">Dégravage / Écran ($)</string>
+    <string name="label_digitizing_fee">Frais de numérisation ($)</string>
+
+    <string name="section_size_matrix">Grille matricielle des tailles</string>
+    <string name="label_youth_group">Série Enfant</string>
+    <string name="label_standard_group">Standard (XS–XL)</string>
+    <string name="label_extended_group">Grandes tailles (2XL–5XL)</string>
+    <string name="quick_fill_12">+12 pcs</string>
+    <string name="quick_fill_24">+24 pcs</string>
+    <string name="quick_fill_48">+48 pcs</string>
+    <string name="quick_fill_clear">Tout vider</string>
+    <string name="cd_increment_size">Augmenter la quantité %1$s</string>
+    <string name="cd_decrement_size">Diminuer la quantité %1$s</string>
+
+    <string name="section_cost_summary">Détail du devis en direct</string>
+    <string name="metric_quote_total">Total du devis</string>
+    <string name="metric_per_piece">Prix unitaire</string>
+    <string name="metric_break_even">Seuil de rentabilité</string>
+    <string name="metric_profit">Marge est.</string>
+    <string name="metric_margin">Marge</string>
+    <string name="metric_runtime">Temps atelier</string>
+    <string name="metric_blank_cost">Textiles + Suppl. 2XL+</string>
+    <string name="metric_setup_fees">Écrans / Numérisation</string>
+    <string name="metric_process_fees">Encre / Temps points</string>
+    <string name="metric_active_tier">Palier actif : %1$d+ pcs (-%2$d%%)</string>
+    <string name="metric_next_tier_nudge">Ajoutez %1$d pcs pour le palier %2$d+ (%3$s/pc)</string>
+    <string name="metric_empty_run_hint">Ajoutez des pièces dans la grille ci-dessus pour calculer l\'amortissement, les suppléments 2XL+ et les paliers.</string>
+
+    <string name="canvas_title">Postes Pantone &amp; Carte des paliers</string>
+    <string name="canvas_subtitle">Touchez un poste couleur pour inspecter maille/fil ou glissez les repères de paliers.</string>
+    <string name="canvas_stations_header">Postes couleur / fil (%1$d)</string>
+    <string name="canvas_add_station">Ajouter couleur</string>
+    <string name="canvas_remove_station">Retirer</string>
+    <string name="canvas_flash_cure">Flash / Sous-couche</string>
+    <string name="canvas_mesh_count">Maille %1$dT</string>
+    <string name="canvas_tier_drag_hint">Glissez un repère pour ajuster le seuil</string>
+    <string name="canvas_tier_table_title">Comparatif de la courbe de paliers</string>
+    <string name="canvas_tier_row">%1$d+ pcs · -%2$d%%</string>
+
+    <string name="catalog_ai_title">IA Spécifications Visuel (Gemini 2.5 Flash)</string>
+    <string name="catalog_ai_subtitle">Analysez une maquette ou fiche DST/PES pour les couleurs, points et maille/stabilisateur.</string>
+    <string name="action_pick_artwork">Choisir une maquette</string>
+    <string name="action_run_sample_scan">Scanner un exemple</string>
+    <string name="action_apply_ai_to_quote">Appliquer au devis</string>
+    <string name="ai_status_analyzing">Analyse des séparations couleur…</string>
+    <string name="ai_result_colors">%1$d postes couleur</string>
+    <string name="ai_result_stitches">~%1$d points</string>
+    <string name="ai_result_size">%1$.1f × %2$.1f po</string>
+    <string name="ai_offline_badge">Aperçu heuristique local</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash</string>
+
+    <string name="catalog_blanks_title">Catalogue de textiles vierges</string>
+    <string name="catalog_blanks_subtitle">Touchez un modèle pour charger son coût dans la matrice active.</string>
+    <string name="action_add_blank">Ajouter un textile</string>
+    <string name="catalog_saved_quotes_title">Devis enregistrés</string>
+    <string name="catalog_saved_quotes_empty">Aucun devis enregistré. Sauvegardez votre matrice active pour suivre vos séries.</string>
+    <string name="quote_saved_snackbar">Devis enregistré dans le journal</string>
+    <string name="quote_loaded_snackbar">%1$s chargé</string>
+
+    <string name="export_title">Export Production &amp; Client</string>
+    <string name="export_free_section">Exports gratuits pour l\'atelier</string>
+    <string name="action_export_text">Partager la fiche atelier</string>
+    <string name="action_export_csv">Exporter la matrice CSV</string>
+    <string name="export_pro_section">Proposition PDF Pro &amp; Sync Cloud</string>
+    <string name="action_export_pdf">Générer un PDF client</string>
+    <string name="pro_locked_banner">Pro débloque les PDF client personnalisés, l\'IA Gemini, les textiles sur mesure et la sync cloud.</string>
+
+    <string name="paywall_title">InkMatrix Pro</string>
+    <string name="paywall_subtitle">Conçu pour les ateliers de sérigraphie et broderie à haut rendement</string>
+    <string name="paywall_feature_ai">Analyse de maquettes et zones de points Gemini 2.5 Flash</string>
+    <string name="paywall_feature_pdf">Propositions PDF prêtes pour vos clients</string>
+    <string name="paywall_feature_sync">Synchronisation cloud multi-appareils via Google et Firestore</string>
+    <string name="paywall_feature_blanks">Catalogues de textiles personnalisés et historique illimité</string>
+    <string name="plan_monthly_title">Pass Atelier Mensuel</string>
+    <string name="plan_monthly_price">$5.99 / mois</string>
+    <string name="plan_yearly_title">Studio Pro Annuel</string>
+    <string name="plan_yearly_price">$39.99 / an</string>
+    <string name="plan_yearly_badge">MEILLEURE OFFRE</string>
+    <string name="plan_lifetime_title">Licence Atelier À Vie</string>
+    <string name="plan_lifetime_price">$64.99 une fois</string>
+    <string name="action_restore_purchases">Restaurer les achats</string>
+    <string name="billing_pending_notice">Achat en attente de confirmation Google Play.</string>
+
+    <string name="settings_title">Paramètres atelier &amp; Sync Cloud</string>
+    <string name="settings_cloud_title">Synchronisation multi-appareils</string>
+    <string name="settings_cloud_signed_out">Mode local hors ligne. La connexion Google optionnelle sauvegarde vos devis dans le cloud.</string>
+    <string name="settings_cloud_signed_in">Connecté en tant que %1$s</string>
+    <string name="action_google_sign_in">Connexion avec Google</string>
+    <string name="action_google_sign_out">Se déconnecter</string>
+    <string name="action_sync_now">Synchroniser maintenant</string>
+    <string name="settings_appearance_title">Apparence &amp; Thème Nuancier</string>
+    <string name="settings_dynamic_color">Couleur dynamique Material You</string>
+    <string name="settings_shop_rates_title">Tarifs de production par défaut</string>
+    <string name="settings_hourly_rate">Taux horaire broderie ($/h)</string>
+    <string name="settings_pro_preview_title">Aperçu QA / Facturation hors ligne</string>
+    <string name="settings_pro_preview_desc">Activez l\'aperçu Pro lorsque Google Play Billing est hors ligne.</string>
+    <string name="settings_privacy_note">Zéro pub · Zéro traceur · Sauvegarde cloud isolée par locataire</string>
+
+    <string name="ink_plastisol">Plastisol</string>
+    <string name="ink_water_based">À l\'eau</string>
+    <string name="ink_discharge">Rongeant</string>
+    <string name="ink_puff">Gonflante / Spéciale</string>
+    <string name="placement_left_chest">Cœur gauche</string>
+    <string name="placement_full_front">Face complète</string>
+    <string name="placement_full_back">Dos complet</string>
+    <string name="placement_sleeve">Manche</string>
+    <string name="placement_cap_front">Casquette avant</string>
+    <string name="confirm_delete_title">Supprimer le devis ?</string>
+    <string name="confirm_delete_body">Retirer « %1$s » de l\'historique local de l\'atelier ?</string>
+</resources>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InkMatrix</string>
+    <string name="app_tagline">丝网印刷与刺绣矩阵报价器</string>
+    <string name="shortcut_screen_short">丝网印刷报价</string>
+    <string name="shortcut_screen_long">新建丝网印刷报价</string>
+    <string name="shortcut_embroidery_short">刺绣报价</string>
+    <string name="shortcut_embroidery_long">刺绣针数计算器</string>
+    <string name="shortcut_ai_short">AI artwork</string>
+    <string name="shortcut_ai_long">扫描设计效果图</string>
+    <string name="tile_rush_quote_label">加急报价</string>
+    <string name="widget_description">实时 InkMatrix 活跃服装报价与压印工作队列</string>
+    <string name="widget_title">InkMatrix 队列</string>
+    <string name="widget_empty_run">点击开始加急报价</string>
+    <string name="widget_pieces_unit">%1$d 件 · %2$s</string>
+    <string name="widget_tap_open">打开矩阵</string>
+
+    <string name="nav_matrix">矩阵</string>
+    <string name="nav_canvas">热力图</string>
+    <string name="nav_catalog">画册 &amp; AI</string>
+    <string name="nav_export">导出 &amp; Pro</string>
+
+    <string name="process_screen_print">丝网印刷</string>
+    <string name="process_embroidery">电脑刺绣</string>
+    <string name="pricing_retail">零售价</string>
+    <string name="pricing_contract">合同价</string>
+
+    <string name="header_unit_price">¥%1$s / 件</string>
+    <string name="header_total_pieces">%1$d 件</string>
+    <string name="header_pro_badge">PRO</string>
+    <string name="header_free_badge">免费</string>
+    <string name="action_save_quote">保存报价</string>
+    <string name="action_new_quote">新建报价</string>
+    <string name="action_settings">设置</string>
+    <string name="action_upgrade_pro">升级至 Pro 版</string>
+    <string name="action_close">关闭</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_apply">应用</string>
+    <string name="action_delete">删除</string>
+    <string name="action_retry">重试</string>
+
+    <string name="section_job_details">订单与空白成衣设置</string>
+    <string name="label_job_title">订单 / 采购单名称</string>
+    <string name="label_client_name">客户 / 品牌</string>
+    <string name="label_garment_blank">成衣款式</string>
+    <string name="label_blank_cost">成衣成本 (¥)</string>
+    <string name="label_upcharge_2xl">2XL+ 尺码加价 (¥)</string>
+    <string name="label_placement">印花位置</string>
+    <string name="label_ink_type">油墨类型</string>
+    <string name="label_target_margin" formatted="false">目标利润率 (%)</string>
+    <string name="label_stitch_count">总针数</string>
+    <string name="label_machine_spm">绣机速度 (SPM)</string>
+    <string name="label_hooping_min">绷框时间 (分钟/件)</string>
+    <string name="label_setup_per_screen">网版费 / 设立费 (¥)</string>
+    <string name="label_reclaim_per_screen">洗网费 / 刷网 (¥)</string>
+    <string name="label_digitizing_fee">刺绣制版费 (¥)</string>
+
+    <string name="section_size_matrix">尺码数量矩阵网格</string>
+    <string name="label_youth_group">童装系列</string>
+    <string name="label_standard_group">常规 (XS–XL)</string>
+    <string name="label_extended_group">加大 (2XL–5XL 加价)</string>
+    <string name="quick_fill_12">+12 件</string>
+    <string name="quick_fill_24">+24 件</string>
+    <string name="quick_fill_48">+48 件</string>
+    <string name="quick_fill_clear">全部清零</string>
+    <string name="cd_increment_size">增加 %1$s 数量</string>
+    <string name="cd_decrement_size">减少 %1$s 数量</string>
+
+    <string name="section_cost_summary">实时报价明细</string>
+    <string name="metric_quote_total">报价总计</string>
+    <string name="metric_per_piece">单件单价</string>
+    <string name="metric_break_even">保本点</string>
+    <string name="metric_profit">预估利润</string>
+    <string name="metric_margin">利润率</string>
+    <string name="metric_runtime">生产工时</string>
+    <string name="metric_blank_cost">成衣 + 2XL+ 尺码加价</string>
+    <string name="metric_setup_fees">网版 / 刺绣制版</string>
+    <string name="metric_process_fees">油墨 / 针数运行工时</string>
+    <string name="metric_active_tier">生效阶梯: %1$d+ 件 (享 %2$d%% 折扣)</string>
+    <string name="metric_next_tier_nudge">再添加 %1$d 件即可享受 %2$d+ 阶梯优惠 (%3$s/件)</string>
+    <string name="metric_empty_run_hint">在上方尺码网格中添加成衣数量，以计算网版均摊、2XL+ 加价及数量阶梯折扣。</string>
+
+    <string name="canvas_title">潘通色站 &amp; 阶梯热力图</string>
+    <string name="canvas_subtitle">点击色站检查网版/线材规格，或在时间轴上拖动数量阶梯断点。</string>
+    <string name="canvas_stations_header">颜色 / 绣线色站 (%1$d)</string>
+    <string name="canvas_add_station">添加颜色</string>
+    <string name="canvas_remove_station">移除</string>
+    <string name="canvas_flash_cure">闪光烘干 / 底白</string>
+    <string name="canvas_mesh_count">网目 %1$dT</string>
+    <string name="canvas_tier_drag_hint">拖动阶梯标记以调整价格断点</string>
+    <string name="canvas_tier_table_title">数量阶梯曲线对比</string>
+    <string name="canvas_tier_row">%1$d+ 件 · %2$d%% 折扣</string>
+
+    <string name="catalog_ai_title">设计规格 AI 分析 (Gemini 2.5 Flash)</string>
+    <string name="catalog_ai_subtitle">智能识别效果图或 DST/PES 文件的色站、刺绣区域及网目/衬纸规格。</string>
+    <string name="action_pick_artwork">选择效果图</string>
+    <string name="action_run_sample_scan">运行示例规格扫描</string>
+    <string name="action_apply_ai_to_quote">将规格应用到报价</string>
+    <string name="ai_status_analyzing">正在分析画面分色…</string>
+    <string name="ai_result_colors">%1$d 个色站</string>
+    <string name="ai_result_stitches">约 %1$d 针</string>
+    <string name="ai_result_size">%1$.1f × %2$.1f 英寸</string>
+    <string name="ai_offline_badge">本地启发式预览</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash</string>
+
+    <string name="catalog_blanks_title">服装空白成衣目录</string>
+    <string name="catalog_blanks_subtitle">点击空白款式可将基础成本加载到当前矩阵中。</string>
+    <string name="action_add_blank">添加自定义成衣</string>
+    <string name="catalog_saved_quotes_title">已保存的报价记录</string>
+    <string name="catalog_saved_quotes_empty">暂无保存的报价。保存当前矩阵即可追踪转化率并随时重新加载订单。</string>
+    <string name="quote_saved_snackbar">报价已保存至车间记录</string>
+    <string name="quote_loaded_snackbar">已加载 %1$s</string>
+
+    <string name="export_title">生产车间 &amp; 客户导出</string>
+    <string name="export_free_section">车间生产端免费导出</string>
+    <string name="action_export_text">复制 / 分享工作单</string>
+    <string name="action_export_csv">导出尺码矩阵 CSV</string>
+    <string name="export_pro_section">Pro 客户报价单 &amp; 云端同步</string>
+    <string name="action_export_pdf">生成品牌专属 PDF 报价方案</string>
+    <string name="pro_locked_banner">Pro 版解锁品牌专属 PDF 客户报价、Gemini artwork AI、自定义空白成衣目录及云端同步。</string>
+
+    <string name="paywall_title">InkMatrix Pro</string>
+    <string name="paywall_subtitle">专为高产出丝网印刷与刺绣工作室打造</string>
+    <string name="paywall_feature_ai">Gemini 2.5 Flash 效果图与刺绣区域智能估算</string>
+    <string name="paywall_feature_pdf">专业级品牌定制 PDF 服装报价方案</string>
+    <string name="paywall_feature_sync">通过 Google &amp; Firestore 实现多设备团队云同步</string>
+    <string name="paywall_feature_blanks">无限自定义成衣目录与报价历史记录</string>
+    <string name="plan_monthly_title">月度工作室通行证</string>
+    <string name="plan_monthly_price">¥38.00 / 月</string>
+    <string name="plan_yearly_title">年度 Pro 工作室</string>
+    <string name="plan_yearly_price">¥258.00 / 年</string>
+    <string name="plan_yearly_badge">超值首选</string>
+    <string name="plan_lifetime_title">永久工作室许可证</string>
+    <string name="plan_lifetime_price">¥428.00 买断</string>
+    <string name="action_restore_purchases">恢复购买</string>
+    <string name="billing_pending_notice">购买正在等待 Google Play 确认。</string>
+
+    <string name="settings_title">车间设置 &amp; 云端同步</string>
+    <string name="settings_cloud_title">多设备车间云同步</string>
+    <string name="settings_cloud_signed_out">离线优先本地模式。可选的 Google 登录可将报价备份至租户云端。</string>
+    <string name="settings_cloud_signed_in">已登录为 %1$s</string>
+    <string name="action_google_sign_in">使用 Google 登录</string>
+    <string name="action_google_sign_out">退出登录</string>
+    <string name="action_sync_now">立即同步报价</string>
+    <string name="settings_appearance_title">外观 &amp; 调色板主题</string>
+    <string name="settings_dynamic_color">Material You 动态色彩</string>
+    <string name="settings_shop_rates_title">车间默认生产费率</string>
+    <string name="settings_hourly_rate">刺绣机运行费率 (¥/小时)</string>
+    <string name="settings_pro_preview_title">QA / 离线计费预览</string>
+    <string name="settings_pro_preview_desc">当 Play 商店计费处于离线状态时切换 Pro 权益预览。</string>
+    <string name="settings_privacy_note">零广告 · 零追踪器 · 租户隔离的云端备份</string>
+
+    <string name="ink_plastisol">胶浆 (Plastisol)</string>
+    <string name="ink_water_based">水浆 (Water-Based)</string>
+    <string name="ink_discharge">拔印浆 (Discharge)</string>
+    <string name="ink_puff">发泡 / 特种油墨</string>
+    <string name="placement_left_chest">左胸</string>
+    <string name="placement_full_front">前身大图</string>
+    <string name="placement_full_back">后背大图</string>
+    <string name="placement_sleeve">袖子</string>
+    <string name="placement_cap_front">帽前身</string>
+    <string name="confirm_delete_title">删除已保存的报价？</string>
+    <string name="confirm_delete_body">是否从本地车间历史记录中移除“%1$s”？</string>
+</resources>

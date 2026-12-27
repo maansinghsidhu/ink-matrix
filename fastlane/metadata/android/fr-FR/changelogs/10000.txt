@@ -1,0 +1,6 @@
+Version commerciale initiale d'InkMatrix :
+• Grille matricielle des tailles (Enfant + XS–5XL avec majoration 2XL+)
+• Moteurs de devis Sérigraphie et Broderie avec marges Détail/Sous-traitance
+• Canvas interactif Pantone et paliers quantitatifs
+• Exports fiche atelier et CSV gratuits + Propositions PDF Pro et analyse IA Gemini 2.5 Flash
+• Widget Glance et tuile Devis Express

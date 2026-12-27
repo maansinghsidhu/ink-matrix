@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InkMatrix</string>
+    <string name="app_tagline">Serigrafi &amp; Nakış Matriksi</string>
+    <string name="shortcut_screen_short">Serigrafi Fiyatı</string>
+    <string name="shortcut_screen_long">Yeni Serigrafi Fiyat Teklifi</string>
+    <string name="shortcut_embroidery_short">Nakış</string>
+    <string name="shortcut_embroidery_long">Nakış Dikiş Hesaplayıcı</string>
+    <string name="shortcut_ai_short">Tasarım AI</string>
+    <string name="shortcut_ai_long">Tasarım Taslağını Tara</string>
+    <string name="tile_rush_quote_label">Hızlı Fiyat</string>
+    <string name="widget_description">Canlı InkMatrix aktif kıyafet teklifi ve baskı çalışma süresi kuyruğu</string>
+    <string name="widget_title">InkMatrix Kuyruğu</string>
+    <string name="widget_empty_run">Hızlı teklif başlatmak için dokunun</string>
+    <string name="widget_pieces_unit">%1$d adet · %2$s</string>
+    <string name="widget_tap_open">Matrisi Aç</string>
+
+    <string name="nav_matrix">Matris</string>
+    <string name="nav_canvas">Isı Haritası</string>
+    <string name="nav_catalog">Katalog &amp; AI</string>
+    <string name="nav_export">Dışa Aktar &amp; Pro</string>
+
+    <string name="process_screen_print">Serigrafi</string>
+    <string name="process_embroidery">Nakış</string>
+    <string name="pricing_retail">Perakende</string>
+    <string name="pricing_contract">Sözleşmeli</string>
+
+    <string name="header_unit_price">%1$s / adet</string>
+    <string name="header_total_pieces">%1$d adet</string>
+    <string name="header_pro_badge">PRO</string>
+    <string name="header_free_badge">ÜCRETSİZ</string>
+    <string name="action_save_quote">Teklifi Kaydet</string>
+    <string name="action_new_quote">Yeni Teklif</string>
+    <string name="action_settings">Ayarlar</string>
+    <string name="action_upgrade_pro">Pro\'ya Yükselt</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_apply">Uygula</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_retry">Tekrar Dene</string>
+
+    <string name="section_job_details">İş &amp; Boş Ürün Kurulumu</string>
+    <string name="label_job_title">İş / PO Adı</string>
+    <string name="label_client_name">Müşteri / Marka</string>
+    <string name="label_garment_blank">Boş Kıyafet</string>
+    <string name="label_blank_cost">Boş Ürün Maliyeti ($)</string>
+    <string name="label_upcharge_2xl">2XL+ Ek Ücret ($)</string>
+    <string name="label_placement">Yerleşim</string>
+    <string name="label_ink_type">Mürekkep Kimyası</string>
+    <string name="label_target_margin" formatted="false">Hedef Kar Marjı (%)</string>
+    <string name="label_stitch_count">Dikiş Sayısı</string>
+    <string name="label_machine_spm">Makine Hızı (SPM)</string>
+    <string name="label_hooping_min">Kasnak (dk/adet)</string>
+    <string name="label_setup_per_screen">Kurulum / Kalıp ($)</string>
+    <string name="label_reclaim_per_screen">Geri Kazanım / Kalıp ($)</string>
+    <string name="label_digitizing_fee">Dijitalleştirme Ücreti ($)</string>
+
+    <string name="section_size_matrix">Beden-Seri Matris Tablosu</string>
+    <string name="label_youth_group">Çocuk Seri</string>
+    <string name="label_standard_group">Standart (XS–XL)</string>
+    <string name="label_extended_group">Genişletilmiş (2XL–5XL Ek Ücret)</string>
+    <string name="quick_fill_12">+12 Seri</string>
+    <string name="quick_fill_24">+24 Seri</string>
+    <string name="quick_fill_48">+48 Seri</string>
+    <string name="quick_fill_clear">Tümünü Sıfırla</string>
+    <string name="cd_increment_size">%1$s miktarını artır</string>
+    <string name="cd_decrement_size">%1$s miktarını azalt</string>
+
+    <string name="section_cost_summary">Canlı Teklif Dökümü</string>
+    <string name="metric_quote_total">Toplam Teklif</string>
+    <string name="metric_per_piece">Birim Fiyat</string>
+    <string name="metric_break_even">Başa Baş</string>
+    <string name="metric_profit">Tahmini Kar</string>
+    <string name="metric_margin">Kar Marjı</string>
+    <string name="metric_runtime">Atölye Süresi</string>
+    <string name="metric_blank_cost">Ürünler + 2XL+ Ek Ücreti</string>
+    <string name="metric_setup_fees">Kalıplar / Dijitalleştirme</string>
+    <string name="metric_process_fees">Mürekkep / Dikiş Süresi</string>
+    <string name="metric_active_tier">Aktif Kademe: %1$d+ adet (%% %2$d indirim)</string>
+    <string name="metric_next_tier_nudge">%2$d+ kademesi için %1$d adet daha ekleyin (%3$s/adet)</string>
+    <string name="metric_empty_run_hint">Kurulum amortismanını, 2XL+ ek ücretlerini ve kademe fiyatlandırmasını hesaplamak için yukarıdaki beden tablosuna kıyafet ekleyin.</string>
+
+    <string name="canvas_title">Pantone İstasyonu &amp; Kademe Isı Haritası</string>
+    <string name="canvas_subtitle">Örgü/iplik özelliklerini incelemek için bir renk istasyonuna dokunun veya hat üzerindeki kademe ara pinlerini sürükleyin.</string>
+    <string name="canvas_stations_header">Renk / İplik İstasyonları (%1$d)</string>
+    <string name="canvas_add_station">Renk Ekle</string>
+    <string name="canvas_remove_station">Kaldır</string>
+    <string name="canvas_flash_cure">Flaş / Astarlama</string>
+    <string name="canvas_mesh_count">Örgü %1$dT</string>
+    <string name="canvas_tier_drag_hint">Kırılma noktasını ayarlamak için kademe işaretçisini sürükleyin</string>
+    <string name="canvas_tier_table_title">Kademe Kırılma Eğrisi Karşılaştırması</string>
+    <string name="canvas_tier_row">%1$d+ adet · %% %2$d kırılma</string>
+
+    <string name="catalog_ai_title">Desen Özellikleri AI (Gemini 2.5 Flash)</string>
+    <string name="catalog_ai_subtitle">Renk istasyonları, dikiş bölgeleri ve örgü/sabitleyici için bir mockup veya DST/PES özellik görselini analiz edin.</string>
+    <string name="action_pick_artwork">Mockup Görseli Seç</string>
+    <string name="action_run_sample_scan">Örnek Özellik Taraması Çalıştır</string>
+    <string name="action_apply_ai_to_quote">Özellikleri Teklife Uygula</string>
+    <string name="ai_status_analyzing">Desen ayrımları inceleniyor…</string>
+    <string name="ai_result_colors">%1$d Renk İstasyonu</string>
+    <string name="ai_result_stitches">~%1$d Dikiş</string>
+    <string name="ai_result_size">%1$.1f × %2$.1f inç</string>
+    <string name="ai_offline_badge">Yerel Sezgisel Önizleme</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash</string>
+
+    <string name="catalog_blanks_title">Boş Kıyafet Kataloğu</string>
+    <string name="catalog_blanks_subtitle">Temel maliyeti aktif matrise yüklemek için boş bir ürüne dokunun.</string>
+    <string name="action_add_blank">Özel Boş Ürün Ekle</string>
+    <string name="catalog_saved_quotes_title">Kaydedilen Atölye Teklifleri</string>
+    <string name="catalog_saved_quotes_empty">Henüz kaydedilmiş teklif yok. Dönüşümleri takip etmek ve çalışmaları yeniden yüklemek için aktif matrisinizi kaydedin.</string>
+    <string name="quote_saved_snackbar">Teklif atölye günlüğüne kaydedildi</string>
+    <string name="quote_loaded_snackbar">%1$s yüklendi</string>
+
+    <string name="export_title">Üretim Katı &amp; Müşteri Dışa Aktarımı</string>
+    <string name="export_free_section">Ücretsiz Üretim Katı Dışa Aktarımları</string>
+    <string name="action_export_text">İş Biletini Kopyala / Paylaş</string>
+    <string name="action_export_csv">Beden Matrisi CSV Dışa Aktar</string>
+    <string name="export_pro_section">Pro Müşteri Teklifi &amp; Bulut Senkronizasyonu</string>
+    <string name="action_export_pdf">Markalı PDF Teklifi Oluştur</string>
+    <string name="pro_locked_banner">Pro; Markalı Müşteri PDF Tekliflerini, Gemini Desen AI\'ını, Özel Boş Ürün Kataloglarını ve Bulut Senkronizasyonunu açar.</string>
+
+    <string name="paywall_title">InkMatrix Pro</string>
+    <string name="paywall_subtitle">Yüksek hacimli serigrafi ve nakış atölyeleri için üretildi</string>
+    <string name="paywall_feature_ai">Gemini 2.5 Flash mockup &amp; dikiş bölgesi analizörü</string>
+    <string name="paywall_feature_pdf">Müşteriye hazır markalı PDF kıyafet teklifleri</string>
+    <string name="paywall_feature_sync">Google &amp; Firestore üzerinden çoklu cihaz atölye ekip senkronizasyonu</string>
+    <string name="paywall_feature_blanks">Sınırsız özel boş ürün kataloğu &amp; teklif geçmişi</string>
+    <string name="plan_monthly_title">Aylık Atölye Kartı</string>
+    <string name="plan_monthly_price">$5.99 / ay</string>
+    <string name="plan_yearly_title">Yıllık Pro Stüdyo</string>
+    <string name="plan_yearly_price">$39.99 / yıl</string>
+    <string name="plan_yearly_badge">EN İYİ DEĞER</string>
+    <string name="plan_lifetime_title">Ömür Boyu Atölye Lisansı</string>
+    <string name="plan_lifetime_price">$64.99 bir kez</string>
+    <string name="action_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="billing_pending_notice">Satın alım Google Play\'den onay bekliyor.</string>
+
+    <string name="settings_title">Atölye Varsayılanları &amp; Bulut Senkronizasyonu</string>
+    <string name="settings_cloud_title">Çoklu Cihaz Atölye Senkronizasyonu</string>
+    <string name="settings_cloud_signed_out">Çevrimdışı öncelikli yerel mod. İsteğe bağlı Google ile Oturum Açma, teklifleri kiracı bulutunuza yedekler.</string>
+    <string name="settings_cloud_signed_in">%1$s olarak oturum açıldı</string>
+    <string name="action_google_sign_in">Google ile Oturum Aç</string>
+    <string name="action_google_sign_out">Oturumu Kapat</string>
+    <string name="action_sync_now">Teklifleri Şimdi Senkronize Et</string>
+    <string name="settings_appearance_title">Görünüm &amp; Renk Kartela Teması</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_shop_rates_title">Atölye Üretim Varsayılanları</string>
+    <string name="settings_hourly_rate">Nakış Makinesi Oranı ($/saat)</string>
+    <string name="settings_pro_preview_title">QA / Çevrimdışı Faturalandırma Önizlemesi</string>
+    <string name="settings_pro_preview_desc">Play Store faturalandırması çevrimdışıyken Pro hak önizlemesini açıp kapatın.</string>
+    <string name="settings_privacy_note">Sıfır reklam · Sıfır izleyici · Kiracı yalıtımlı bulut yedekleme</string>
+
+    <string name="ink_plastisol">Plastisol</string>
+    <string name="ink_water_based">Su Bazlı</string>
+    <string name="ink_discharge">Discharge (Sökücü)</string>
+    <string name="ink_puff">Puff / Kabartma</string>
+    <string name="placement_left_chest">Sol Göğüs</string>
+    <string name="placement_full_front">Ön Tam</string>
+    <string name="placement_full_back">Arka Tam</string>
+    <string name="placement_sleeve">Kol</string>
+    <string name="placement_cap_front">Şapka Önü</string>
+    <string name="confirm_delete_title">Kaydedilen Teklif Silinsin mi?</string>
+    <string name="confirm_delete_body">"%1$s" yerel atölye geçmişinizden kaldırılsın mı?</string>
+</resources>

@@ -1,0 +1,21 @@
+Kutip sablon dan bordir pakaian dalam hitungan detik—tanpa keterikatan perangkat, tanpa wajib masuk, dan tanpa iklan.
+
+InkMatrix dibuat untuk estimator toko cetak, operator bordir, dan studio merchandise:
+
+• KISI MATRIKS UKURAN (ANAK & XS–5XL)
+Hitung jumlah Anak (YS–YL), Standar (XS–XL), dan Diperluas (2XL–5XL) dengan biaya tambahan pakaian 2XL+ otomatis, preset run 12/24/48 instan, dan matematika impas vs. harga ritel/kontrak.
+
+• BIAYA SABLON & BORDIR
+Amortisasi penyiapan layar, penerbitan ulang, pemanasan flash, dan kimia tinta plastisol/berbasis air/discharge—atau beralih ke mode bordir untuk waktu pemasangan hoop, jumlah jahitan, kecepatan mesin SPM, trim perubahan warna, dan biaya digitalisasi.
+
+• PANTONE HEATMAP INTERAKTIF & JALUR TINGKAT
+Periksa stasiun warna/benang, sesuaikan jumlah jaring layar (110T–305T) dan tombol flash, serta seret pin jeda harga jumlah di sepanjang jalur Kanvas interaktif dengan umpan balik taktil.
+
+• EKSPOR LANTAI PRODUKSI GRATIS
+Bagikan ringkasan tiket pekerjaan bersih dan rincian ukuran CSV yang aman untuk formula langsung ke lantai produksi Anda—100% offline.
+
+• ALAT STUDIO PRO OPSIONAL
+Buka analisis mockup & zona jahitan karya seni Gemini 2.5 Flash, proposal pakaian PDF klien bermerek, katalog pakaian polos kustom, dan cadangan cloud Google multi-perangkat opsional.
+
+• WIDGET LAYAR BERANDA ANDROID & Ubin CEPAT
+Pantau total run aktif hari ini dari widget Jetpack Glance atau langsung masuk ke kutipan kilat dari Pengaturan Cepat.

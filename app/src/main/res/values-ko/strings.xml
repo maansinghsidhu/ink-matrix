@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InkMatrix</string>
+    <string name="app_tagline">실크스크린 및 자수 견적 매트릭스</string>
+    <string name="shortcut_screen_short">실크스크린 견적</string>
+    <string name="shortcut_screen_long">새 실크스크린 견적 작성</string>
+    <string name="shortcut_embroidery_short">자수 견적</string>
+    <string name="shortcut_embroidery_long">자수 스티치 계산기</string>
+    <string name="shortcut_ai_short">아트웍 AI</string>
+    <string name="shortcut_ai_long">시제품 목업 스캔</string>
+    <string name="tile_rush_quote_label">긴급 견적</string>
+    <string name="widget_description">실시간 InkMatrix 활성 의류 견적 및 프레스 작업 큐</string>
+    <string name="widget_title">InkMatrix 큐</string>
+    <string name="widget_empty_run">탭하여 긴급 견적 시작</string>
+    <string name="widget_pieces_unit">%1$d벌 · %2$s</string>
+    <string name="widget_tap_open">매트릭스 열기</string>
+
+    <string name="nav_matrix">매트릭스</string>
+    <string name="nav_canvas">히트맵</string>
+    <string name="nav_catalog">카탈로그 &amp; AI</string>
+    <string name="nav_export">내보내기 &amp; Pro</string>
+
+    <string name="process_screen_print">실크스크린</string>
+    <string name="process_embroidery">자수</string>
+    <string name="pricing_retail">소매가</string>
+    <string name="pricing_contract">계약가</string>
+
+    <string name="header_unit_price">%1$s / 벌</string>
+    <string name="header_total_pieces">%1$d벌</string>
+    <string name="header_pro_badge">PRO</string>
+    <string name="header_free_badge">무료</string>
+    <string name="action_save_quote">견적 저장</string>
+    <string name="action_new_quote">새 견적</string>
+    <string name="action_settings">설정</string>
+    <string name="action_upgrade_pro">Pro로 업그레이드</string>
+    <string name="action_close">닫기</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_apply">적용</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_retry">다시 시도</string>
+
+    <string name="section_job_details">작업 및 무지 의류 설정</string>
+    <string name="label_job_title">작업 / 발주서 이름</string>
+    <string name="label_client_name">클라이언트 / 브랜드</string>
+    <string name="label_garment_blank">무지 의류 종류</string>
+    <string name="label_blank_cost">의류 원가 (₩)</string>
+    <string name="label_upcharge_2xl">2XL+ 추가 요금 (₩)</string>
+    <string name="label_placement">인쇄 위치</string>
+    <string name="label_ink_type">잉크 성분</string>
+    <string name="label_target_margin" formatted="false">목표 마진율 (%)</string>
+    <string name="label_stitch_count">스티치 수</string>
+    <string name="label_machine_spm">재봉 속도 (SPM)</string>
+    <string name="label_hooping_min">후핑 작업 (분/벌)</string>
+    <string name="label_setup_per_screen">제판 / 스크린 셋업 (₩)</string>
+    <string name="label_reclaim_per_screen">제판 회수 / 스크린 (₩)</string>
+    <string name="label_digitizing_fee">자수 펀칭 비용 (₩)</string>
+
+    <string name="section_size_matrix">사이즈별 수량 매트릭스</string>
+    <string name="label_youth_group">아동용 (Youth)</string>
+    <string name="label_standard_group">표준 (XS–XL)</string>
+    <string name="label_extended_group">특수 사이즈 (2XL–5XL 추가)</string>
+    <string name="quick_fill_12">+12벌</string>
+    <string name="quick_fill_24">+24벌</string>
+    <string name="quick_fill_48">+48벌</string>
+    <string name="quick_fill_clear">모두 초기화</string>
+    <string name="cd_increment_size">%1$s 수량 증가</string>
+    <string name="cd_decrement_size">%1$s 수량 감소</string>
+
+    <string name="section_cost_summary">실시간 원가 및 견적 분석</string>
+    <string name="metric_quote_total">견적 총액</string>
+    <string name="metric_per_piece">개당 단가</string>
+    <string name="metric_break_even">손익분기점</string>
+    <string name="metric_profit">예상 순이익</string>
+    <string name="metric_margin">마진율</string>
+    <string name="metric_runtime">작업 소요 시간</string>
+    <string name="metric_blank_cost">의류비 + 2XL+ 추가금</string>
+    <string name="metric_setup_fees">스크린 / 펀칭비</string>
+    <string name="metric_process_fees">잉크 / 스티치 구동비</string>
+    <string name="metric_active_tier">적용 구간: %1$d벌 이상 (%2$d%% 할인)</string>
+    <string name="metric_next_tier_nudge">%1$d벌을 더 추가하면 %2$d+ 할인 적용 (%3$s/벌)</string>
+    <string name="metric_empty_run_hint">위의 사이즈 그리드에 의류 수량을 입력하면 제판비 상각, 2XL+ 추가금 및 수량별 할인율이 계산됩니다.</string>
+
+    <string name="canvas_title">팬톤 스테이션 &amp; 수량 구간 히트맵</string>
+    <string name="canvas_subtitle">컬러 스테이션을 탭하여 메쉬/실 규격을 확인하거나 트랙에서 수량 구간 핀을 드래그하세요.</string>
+    <string name="canvas_stations_header">컬러 / 실 스테이션 (%1$d개)</string>
+    <string name="canvas_add_station">색상 추가</string>
+    <string name="canvas_remove_station">제거</string>
+    <string name="canvas_flash_cure">플래시 경화 / 언더베이스</string>
+    <string name="canvas_mesh_count">메쉬 %1$dT</string>
+    <string name="canvas_tier_drag_hint">구간 마커를 드래그하여 브레이크포인트 조정</string>
+    <string name="canvas_tier_table_title">수량 구간별 단가 곡선 비교</string>
+    <string name="canvas_tier_row">%1$d벌 이상 · %2$d%% 할인</string>
+
+    <string name="catalog_ai_title">아트웍 AI 사양 분석 (Gemini 2.5 Flash)</string>
+    <string name="catalog_ai_subtitle">목업 이미지나 DST/PES 파일을 분석하여 컬러 분판, 자수 영역, 메쉬/심지를 제안합니다.</string>
+    <string name="action_pick_artwork">목업 이미지 선택</string>
+    <string name="action_run_sample_scan">샘플 사양 스캔 실행</string>
+    <string name="action_apply_ai_to_quote">사양을 견적에 적용</string>
+    <string name="ai_status_analyzing">아트웍 색상 분리 분석 중…</string>
+    <string name="ai_result_colors">%1$d개 컬러 스테이션</string>
+    <string name="ai_result_stitches">약 %1$d 스티치</string>
+    <string name="ai_result_size">%1$.1f × %2$.1f 인치</string>
+    <string name="ai_offline_badge">로컬 휴리스틱 미리보기</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash</string>
+
+    <string name="catalog_blanks_title">무지 의류 카탈로그</string>
+    <string name="catalog_blanks_subtitle">의류를 탭하면 기본 원가가 활성 매트릭스에 로드됩니다.</string>
+    <string name="action_add_blank">커스텀 의류 추가</string>
+    <string name="catalog_saved_quotes_title">저장된 샵 견적</string>
+    <string name="catalog_saved_quotes_empty">저장된 견적이 없습니다. 활성 매트릭스를 저장하여 전환율을 추적하고 작업을 불러오세요.</string>
+    <string name="quote_saved_snackbar">견적이 샵 히스토리에 저장되었습니다</string>
+    <string name="quote_loaded_snackbar">%1$s 불러옴</string>
+
+    <string name="export_title">생산 현장 &amp; 고객용 내보내기</string>
+    <string name="export_free_section">생산 현장용 무료 내보내기</string>
+    <string name="action_export_text">작업 지시서 복사 / 공유</string>
+    <string name="action_export_csv">사이즈 매트릭스 CSV 내보내기</string>
+    <string name="export_pro_section">Pro 고객 제안서 &amp; 클라우드 동기화</string>
+    <string name="action_export_pdf">브랜드 맞춤형 PDF 제안서 생성</string>
+    <string name="pro_locked_banner">Pro 버전에서는 브랜드 PDF 제안서, Gemini 아트웍 AI, 커스텀 의류 카탈로그 및 클라우드 동기화가 해제됩니다.</string>
+
+    <string name="paywall_title">InkMatrix Pro</string>
+    <string name="paywall_subtitle">고출력 실크스크린 및 자수 공방을 위한 전문가용 도구</string>
+    <string name="paywall_feature_ai">Gemini 2.5 Flash 목업 및 자수 영역 분석</string>
+    <string name="paywall_feature_pdf">고객 제출용 맞춤형 PDF 의류 제안서</string>
+    <string name="paywall_feature_sync">Google &amp; Firestore 기반 멀티디바이스 팀 동기화</string>
+    <string name="paywall_feature_blanks">무제한 커스텀 의류 카탈로그 및 견적 히스토리</string>
+    <string name="plan_monthly_title">월간 스튜디오 패스</string>
+    <string name="plan_monthly_price">₩7,500 / 월</string>
+    <string name="plan_yearly_title">연간 Pro 스튜디오</string>
+    <string name="plan_yearly_price">₩49,000 / 년</string>
+    <string name="plan_yearly_badge">최고 가성비</string>
+    <string name="plan_lifetime_title">평생 스튜디오 라이선스</string>
+    <string name="plan_lifetime_price">₩85,000 일시불</string>
+    <string name="action_restore_purchases">구매 복원</string>
+    <string name="billing_pending_notice">Google Play 결제 승인 대기 중입니다.</string>
+
+    <string name="settings_title">샵 기본 설정 &amp; 클라우드 동기화</string>
+    <string name="settings_cloud_title">다중 기기 샵 동기화</string>
+    <string name="settings_cloud_signed_out">오프라인 우선 로컬 모드. Google 로그인 시 테넌트 클라우드에 견적이 백업됩니다.</string>
+    <string name="settings_cloud_signed_in">%1$s(으)로 로그인됨</string>
+    <string name="action_google_sign_in">Google로 로그인</string>
+    <string name="action_google_sign_out">로그아웃</string>
+    <string name="action_sync_now">지금 견적 동기화</string>
+    <string name="settings_appearance_title">화면 외형 &amp; 색상 테마</string>
+    <string name="settings_dynamic_color">Material You 다이나믹 컬러</string>
+    <string name="settings_shop_rates_title">샵 기본 생산 요율</string>
+    <string name="settings_hourly_rate">자수기 가동비 (₩/시간)</string>
+    <string name="settings_pro_preview_title">QA / 오프라인 결제 미리보기</string>
+    <string name="settings_pro_preview_desc">Play 스토어 결제 기능이 오프라인일 때 Pro 혜택 미리보기를 토글합니다.</string>
+    <string name="settings_privacy_note">광고 없음 · 트래커 없음 · 독립형 테넌트 클라우드 백업</string>
+
+    <string name="ink_plastisol">플라스티솔</string>
+    <string name="ink_water_based">수성 잉크</string>
+    <string name="ink_discharge">발색 / 디스차지</string>
+    <string name="ink_puff">발포 / 특수 잉크</string>
+    <string name="placement_left_chest">왼쪽 가슴</string>
+    <string name="placement_full_front">앞면 전체</string>
+    <string name="placement_full_back">뒷면 전체</string>
+    <string name="placement_sleeve">소매</string>
+    <string name="placement_cap_front">모자 앞면</string>
+    <string name="confirm_delete_title">저장된 견적을 삭제하시겠습니까?</string>
+    <string name="confirm_delete_body">샵 히스토리에서 \"%1$s\"을(를) 삭제하시겠습니까?</string>
+</resources>

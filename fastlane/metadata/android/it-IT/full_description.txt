@@ -1,0 +1,21 @@
+Calcola preventivi per abbigliamento, serigrafia e ricamo in secondi — con zero vincoli hardware, zero login obbligatorio e zero pubblicità.
+
+InkMatrix è progettato per serigrafi, ricamatori e studi di merchandising al banco o in macchina:
+
+• MATRICE TAGLIE (JUNIOR E XS–5XL)
+Gestisci quantità Junior, Standard ed Estese (2XL–5XL) con sovrapprezzi graduati automatici, preset rapidi a 12/24/48 pezzi e pareggio in tempo reale.
+
+• COSTI SERIGRAFIA E RICAMO
+Ammortizza telai, recupero, flash e chimica inchiostro — oppure passa alla modalità ricamo per minuti d'intelaio, punti, velocità SPM e costi di digitalizzazione.
+
+• MAPPA TERMICA INTERATTIVA PANTONE
+Ispeziona le stazioni colore, regola la tessitura dei telai (110T–305T) e trascina i cursori di soglia sulla traccia interattiva.
+
+• ESPORTAZIONI REPARTO PRODUZIONE
+Condividi schede lavoro pulite e CSV sicuri direttamente con la produzione, al 100% offline.
+
+• STRUMENTI STUDIO PRO OPZIONALI
+Sblocca l'analisi IA Gemini 2.5 Flash, proposte PDF brandizzate per i clienti, cataloghi personalizzati e sincronizzazione cloud Google opzionale.
+
+• WIDGET SCHERMO HOME E TILE RAPIDO
+Monitora i totali del giorno dal widget Glance o avvia un preventivo rapido dai Quick Settings.

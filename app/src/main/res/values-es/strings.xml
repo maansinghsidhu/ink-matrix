@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InkMatrix</string>
+    <string name="app_tagline">Matriz de Serigrafía y Bordado</string>
+    <string name="shortcut_screen_short">Presupuesto Serigrafía</string>
+    <string name="shortcut_screen_long">Nuevo Presupuesto de Serigrafía</string>
+    <string name="shortcut_embroidery_short">Bordado</string>
+    <string name="shortcut_embroidery_long">Calculadora de Puntadas de Bordado</string>
+    <string name="shortcut_ai_short">IA de Diseño</string>
+    <string name="shortcut_ai_long">Escanear Maqueta de Diseño</string>
+    <string name="tile_rush_quote_label">Cotización Rápida</string>
+    <string name="widget_description">Cola activa de presupuestos y tiempo de prensa en vivo de InkMatrix</string>
+    <string name="widget_title">Cola InkMatrix</string>
+    <string name="widget_empty_run">Toque para iniciar una cotización rápida</string>
+    <string name="widget_pieces_unit">%1$d un. · %2$s</string>
+    <string name="widget_tap_open">Abrir Matriz</string>
+
+    <string name="nav_matrix">Matriz</string>
+    <string name="nav_canvas">Mapa térmico</string>
+    <string name="nav_catalog">Catálogo &amp; IA</string>
+    <string name="nav_export">Exportar &amp; Pro</string>
+
+    <string name="process_screen_print">Serigrafía</string>
+    <string name="process_embroidery">Bordado</string>
+    <string name="pricing_retail">Minorista</string>
+    <string name="pricing_contract">Contrato</string>
+
+    <string name="header_unit_price">%1$s / un.</string>
+    <string name="header_total_pieces">%1$d un.</string>
+    <string name="header_pro_badge">PRO</string>
+    <string name="header_free_badge">GRATIS</string>
+    <string name="action_save_quote">Guardar Presupuesto</string>
+    <string name="action_new_quote">Nuevo Presupuesto</string>
+    <string name="action_settings">Ajustes</string>
+    <string name="action_upgrade_pro">Actualizar a Pro</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_apply">Aplicar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_retry">Reintentar</string>
+
+    <string name="section_job_details">Configuración de Trabajo y Prendas</string>
+    <string name="label_job_title">Nombre del Trabajo / PO</string>
+    <string name="label_client_name">Cliente / Marca</string>
+    <string name="label_garment_blank">Prenda Base</string>
+    <string name="label_blank_cost">Costo de Prenda ($)</string>
+    <string name="label_upcharge_2xl">Recargo 2XL+ ($)</string>
+    <string name="label_placement">Ubicación</string>
+    <string name="label_ink_type">Química de Tinta</string>
+    <string name="label_target_margin" formatted="false">Margen Objetivo (%)</string>
+    <string name="label_stitch_count">Recuento de Puntadas</string>
+    <string name="label_machine_spm">Velocidad Máquina (SPM)</string>
+    <string name="label_hooping_min">Aro (min/un.)</string>
+    <string name="label_setup_per_screen">Configuración / Pantalla ($)</string>
+    <string name="label_reclaim_per_screen">Recuperación / Pantalla ($)</string>
+    <string name="label_digitizing_fee">Tarifa de Digitalización ($)</string>
+
+    <string name="section_size_matrix">Matriz de Tallas</string>
+    <string name="label_youth_group">Tirada Juvenil</string>
+    <string name="label_standard_group">Estándar (XS–XL)</string>
+    <string name="label_extended_group">Extendida (Recargo 2XL–5XL)</string>
+    <string name="quick_fill_12">Tirada +12</string>
+    <string name="quick_fill_24">Tirada +24</string>
+    <string name="quick_fill_48">Tirada +48</string>
+    <string name="quick_fill_clear">Poner a Cero</string>
+    <string name="cd_increment_size">Aumentar cantidad de %1$s</string>
+    <string name="cd_decrement_size">Disminuir cantidad de %1$s</string>
+
+    <string name="section_cost_summary">Desglose de Presupuesto en Vivo</string>
+    <string name="metric_quote_total">Total Presupuesto</string>
+    <string name="metric_per_piece">Precio Unitario</string>
+    <string name="metric_break_even">Punto de Equilibrio</string>
+    <string name="metric_profit">Beneficio Est.</string>
+    <string name="metric_margin">Margen</string>
+    <string name="metric_runtime">Tiempo de Taller</string>
+    <string name="metric_blank_cost">Prendas + Recargo 2XL+</string>
+    <string name="metric_setup_fees">Pantallas / Digitalización</string>
+    <string name="metric_process_fees">Tinta / Tiempo de Puntada</string>
+    <string name="metric_active_tier">Nivel activo: %1$d+ un. (%2$d%% desc.)</string>
+    <string name="metric_next_tier_nudge">Agregue %1$d un. para nivel %2$d+ (%3$s/un.)</string>
+    <string name="metric_empty_run_hint">Agregue prendas en la cuadrícula de tallas anterior para calcular la amortización de configuración, recargos 2XL+ y precios por niveles.</string>
+
+    <string name="canvas_title">Estación Pantone &amp; Mapa Térmico de Niveles</string>
+    <string name="canvas_subtitle">Toque una estación de color para inspeccionar especificaciones de malla/hilo o arrastre marcadores de nivel.</string>
+    <string name="canvas_stations_header">Estaciones de Color / Hilo (%1$d)</string>
+    <string name="canvas_add_station">Añadir Color</string>
+    <string name="canvas_remove_station">Eliminar</string>
+    <string name="canvas_flash_cure">Secado Flash / Base</string>
+    <string name="canvas_mesh_count">Malla %1$dT</string>
+    <string name="canvas_tier_drag_hint">Arrastre el marcador de nivel para ajustar el punto de quiebre</string>
+    <string name="canvas_tier_table_title">Comparativa de Curva de Quiebre de Niveles</string>
+    <string name="canvas_tier_row">%1$d+ un. · %2$d%% quiebre</string>
+
+    <string name="catalog_ai_title">IA de Especificaciones de Diseño (Gemini 2.5 Flash)</string>
+    <string name="catalog_ai_subtitle">Analice una imagen de maqueta o archivo DST/PES para estaciones de color, zonas de puntada y malla/estabilizador.</string>
+    <string name="action_pick_artwork">Elegir Imagen de Maqueta</string>
+    <string name="action_run_sample_scan">Ejecutar Escaneo de Muestra</string>
+    <string name="action_apply_ai_to_quote">Aplicar Especificaciones al Presupuesto</string>
+    <string name="ai_status_analyzing">Inspeccionando separaciones de diseño…</string>
+    <string name="ai_result_colors">%1$d Estaciones de Color</string>
+    <string name="ai_result_stitches">~%1$d Puntadas</string>
+    <string name="ai_result_size">%1$.1f × %2$.1f pulg</string>
+    <string name="ai_offline_badge">Vista Previa Heurística Local</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash</string>
+
+    <string name="catalog_blanks_title">Catálogo de Prendas Base</string>
+    <string name="catalog_blanks_subtitle">Toque una prenda para cargar el costo base en la matriz activa.</string>
+    <string name="action_add_blank">Añadir Prenda Personalizada</string>
+    <string name="catalog_saved_quotes_title">Presupuestos Guardados</string>
+    <string name="catalog_saved_quotes_empty">No hay presupuestos guardados aún. Guarde su matriz activa para realizar un seguimiento de conversiones y recargar tiradas.</string>
+    <string name="quote_saved_snackbar">Presupuesto guardado en el registro del taller</string>
+    <string name="quote_loaded_snackbar">%1$s cargado</string>
+
+    <string name="export_title">Planta de Producción &amp; Exportación para Cliente</string>
+    <string name="export_free_section">Exportaciones Gratuitas para Planta de Producción</string>
+    <string name="action_export_text">Copiar / Compartir Ticket de Trabajo</string>
+    <string name="action_export_csv">Exportar CSV de Matriz de Tallas</string>
+    <string name="export_pro_section">Propuesta Pro para Cliente &amp; Sincronización en la Nube</string>
+    <string name="action_export_pdf">Generar Propuesta PDF con Marca</string>
+    <string name="pro_locked_banner">Pro desbloquea propuestas PDF personalizadas para clientes, IA de diseño Gemini, catálogos de prendas personalizadas y sincronización en la nube.</string>
+
+    <string name="paywall_title">InkMatrix Pro</string>
+    <string name="paywall_subtitle">Diseñado para talleres de serigrafía y bordado de alto rendimiento</string>
+    <string name="paywall_feature_ai">Analizador de maquetas y zonas de puntadas con Gemini 2.5 Flash</string>
+    <string name="paywall_feature_pdf">Propuestas de indumentaria en PDF listas para clientes con su marca</string>
+    <string name="paywall_feature_sync">Sincronización de equipos de taller multidispositivo vía Google y Firestore</string>
+    <string name="paywall_feature_blanks">Catálogos ilimitados de prendas y historial de presupuestos</string>
+    <string name="plan_monthly_title">Pase Mensual de Taller</string>
+    <string name="plan_monthly_price">5,99 $ / mes</string>
+    <string name="plan_yearly_title">Estudio Pro Anual</string>
+    <string name="plan_yearly_price">39,99 $ / año</string>
+    <string name="plan_yearly_badge">MEJOR VALOR</string>
+    <string name="plan_lifetime_title">Licencia de Taller de Por Vida</string>
+    <string name="plan_lifetime_price">64,99 $ pago único</string>
+    <string name="action_restore_purchases">Restaurar Compras</string>
+    <string name="billing_pending_notice">Compra pendiente de confirmación por Google Play.</string>
+
+    <string name="settings_title">Valores Predeterminados &amp; Sincronización</string>
+    <string name="settings_cloud_title">Sincronización Multidispositivo</string>
+    <string name="settings_cloud_signed_out">Modo local offline. El inicio de sesión opcional con Google respalda presupuestos en su nube.</string>
+    <string name="settings_cloud_signed_in">Sesión iniciada como %1$s</string>
+    <string name="action_google_sign_in">Iniciar sesión con Google</string>
+    <string name="action_google_sign_out">Cerrar Sesión</string>
+    <string name="action_sync_now">Sincronizar Presupuestos Ahora</string>
+    <string name="settings_appearance_title">Apariencia y Tema</string>
+    <string name="settings_dynamic_color">Color Dinámico Material You</string>
+    <string name="settings_shop_rates_title">Valores Predeterminados de Producción</string>
+    <string name="settings_hourly_rate">Tarifa de Máquina de Bordado ($/hr)</string>
+    <string name="settings_pro_preview_title">Vista Previa de Facturación QA / Offline</string>
+    <string name="settings_pro_preview_desc">Alternar vista previa de derechos Pro cuando la facturación de Google Play está offline.</string>
+    <string name="settings_privacy_note">Cero anuncios · Cero rastreadores · Copia de seguridad en la nube aislada</string>
+
+    <string name="ink_plastisol">Plastisol</string>
+    <string name="ink_water_based">Base Agua</string>
+    <string name="ink_discharge">Descarga</string>
+    <string name="ink_puff">Puff / Especialidad</string>
+    <string name="placement_left_chest">Pecho Izquierdo</string>
+    <string name="placement_full_front">Frente Completo</string>
+    <string name="placement_full_back">Espalda Completa</string>
+    <string name="placement_sleeve">Manga</string>
+    <string name="placement_cap_front">Frente de Gorra</string>
+    <string name="confirm_delete_title">¿Eliminar Presupuesto Guardado?</string>
+    <string name="confirm_delete_body">¿Eliminar "%1$s" del historial local de su taller?</string>
+</resources>

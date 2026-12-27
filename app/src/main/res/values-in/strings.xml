@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InkMatrix</string>
+    <string name="app_tagline">Matriks Sablon &amp; Bordir</string>
+    <string name="shortcut_screen_short">Kutip Sablon</string>
+    <string name="shortcut_screen_long">Kutipan Sablon Baru</string>
+    <string name="shortcut_embroidery_short">Bordir</string>
+    <string name="shortcut_embroidery_long">Kalkulator Jahitan Bordir</string>
+    <string name="shortcut_ai_short">AI Desain</string>
+    <string name="shortcut_ai_long">Pindai Mockup Desain</string>
+    <string name="tile_rush_quote_label">Kutipan Kilat</string>
+    <string name="widget_description">Antrean waktu proses dan kutipan pakaian aktif InkMatrix langsung</string>
+    <string name="widget_title">Antrean InkMatrix</string>
+    <string name="widget_empty_run">Ketuk untuk memulai kutipan kilat</string>
+    <string name="widget_pieces_unit">%1$d pcs · %2$s</string>
+    <string name="widget_tap_open">Buka Matriks</string>
+
+    <string name="nav_matrix">Matriks</string>
+    <string name="nav_canvas">Peta Panas</string>
+    <string name="nav_catalog">Katalog &amp; AI</string>
+    <string name="nav_export">Ekspor &amp; Pro</string>
+
+    <string name="process_screen_print">Sablon</string>
+    <string name="process_embroidery">Bordir</string>
+    <string name="pricing_retail">Rcerah</string>
+    <string name="pricing_contract">Kontrak</string>
+
+    <string name="header_unit_price">%1$s / pc</string>
+    <string name="header_total_pieces">%1$d pcs</string>
+    <string name="header_pro_badge">PRO</string>
+    <string name="header_free_badge">GRATIS</string>
+    <string name="action_save_quote">Simpan Kutipan</string>
+    <string name="action_new_quote">Kutipan Baru</string>
+    <string name="action_settings">Pengaturan</string>
+    <string name="action_upgrade_pro">Tingkatkan ke Pro</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_apply">Terapkan</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_retry">Coba Lagi</string>
+
+    <string name="section_job_details">Pekerjaan &amp; Penyiapan Polos</string>
+    <string name="label_job_title">Nama Pekerjaan / PO</string>
+    <string name="label_client_name">Klien / Merek</string>
+    <string name="label_garment_blank">Pakaian Polos</string>
+    <string name="label_blank_cost">Biaya Polos ($)</string>
+    <string name="label_upcharge_2xl">Biaya Tambahan 2XL+ ($)</string>
+    <string name="label_placement">Penempatan</string>
+    <string name="label_ink_type">Kimia Tinta</string>
+    <string name="label_target_margin" formatted="false">Margin Target (%)</string>
+    <string name="label_stitch_count">Jumlah Jahitan</string>
+    <string name="label_machine_spm">Kecepatan Mesin (SPM)</string>
+    <string name="label_hooping_min">Pemasangan Hoop (menit/pc)</string>
+    <string name="label_setup_per_screen">Pengaturan / Layar ($)</string>
+    <string name="label_reclaim_per_screen">Penerbitan Ulang / Layar ($)</string>
+    <string name="label_digitizing_fee">Biaya Digitalisasi ($)</string>
+
+    <string name="section_size_matrix">Kisi Matriks Run Ukuran</string>
+    <string name="label_youth_group">Run Anak</string>
+    <string name="label_standard_group">Standar (XS–XL)</string>
+    <string name="label_extended_group">Diperluas (Biaya Tambahan 2XL–5XL)</string>
+    <string name="quick_fill_12">Run +12</string>
+    <string name="quick_fill_24">Run +24</string>
+    <string name="quick_fill_48">Run +48</string>
+    <string name="quick_fill_clear">Nolkan Semua</string>
+    <string name="cd_increment_size">Tambah jumlah %1$s</string>
+    <string name="cd_decrement_size">Kurangi jumlah %1$s</string>
+
+    <string name="section_cost_summary">Rincian Kutipan Langsung</string>
+    <string name="metric_quote_total">Total Kutipan</string>
+    <string name="metric_per_piece">Harga Satuan</string>
+    <string name="metric_break_even">Impas</string>
+    <string name="metric_profit">Est. Keuntungan</string>
+    <string name="metric_margin">Margin</string>
+    <string name="metric_runtime">Waktu Toko</string>
+    <string name="metric_blank_cost">Pakaian Polos + Biaya 2XL+</string>
+    <string name="metric_setup_fees">Layar / Digitalisasi</string>
+    <string name="metric_process_fees">Waktu Proses Tinta / Jahitan</string>
+    <string name="metric_active_tier">Tingkat Aktif: %1$d+ pcs (diskon %2$d%%)</string>
+    <string name="metric_next_tier_nudge">Tambahkan %1$d pcs untuk tingkat %2$d+ (%3$s/pc)</string>
+    <string name="metric_empty_run_hint">Tambahkan pakaian pada kisi ukuran di atas untuk menghitung amortisasi penyiapan, biaya 2XL+, dan harga tingkat.</string>
+
+    <string name="canvas_title">Stasiun Pantone &amp; Peta Panas Tingkat</string>
+    <string name="canvas_subtitle">Ketuk stasiun warna untuk memeriksa spesifikasi jaring/benang atau seret pin pemisah tingkat pada jalur.</string>
+    <string name="canvas_stations_header">Stasiun Warna / Benang (%1$d)</string>
+    <string name="canvas_add_station">Tambah Warna</string>
+    <string name="canvas_remove_station">Hapus</string>
+    <string name="canvas_flash_cure">Kilat / Underbase</string>
+    <string name="canvas_mesh_count">Jaring %1$dT</string>
+    <string name="canvas_tier_drag_hint">Seret penanda tingkat untuk menyesuaikan titik jeda</string>
+    <string name="canvas_tier_table_title">Perbandingan Kurva Jeda Tingkat</string>
+    <string name="canvas_tier_row">%1$d+ pcs · jeda %2$d%%</string>
+
+    <string name="catalog_ai_title">AI Spesifikasi Karya Seni (Gemini 2.5 Flash)</string>
+    <string name="catalog_ai_subtitle">Analisis gambar tiruan atau spesifikasi DST/PES untuk stasiun warna, zona jahitan, dan jaring/stabilisator.</string>
+    <string name="action_pick_artwork">Pilih Gambar Mockup</string>
+    <string name="action_run_sample_scan">Jalankan Pemindaian Sampel Spesifikasi</string>
+    <string name="action_apply_ai_to_quote">Terapkan Spesifikasi ke Kutipan</string>
+    <string name="ai_status_analyzing">Memeriksa pemisahan karya seni…</string>
+    <string name="ai_result_colors">%1$d Stasiun Warna</string>
+    <string name="ai_result_stitches">~%1$d Jahitan</string>
+    <string name="ai_result_size">%1$.1f × %2$.1f inci</string>
+    <string name="ai_offline_badge">Pratinjau Heuristik Lokal</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash</string>
+
+    <string name="catalog_blanks_title">Katalog Pakaian Polos</string>
+    <string name="catalog_blanks_subtitle">Ketuk pakaian polos untuk memuat biaya dasar ke matriks aktif.</string>
+    <string name="action_add_blank">Tambah Pakaian Polos Kustom</string>
+    <string name="catalog_saved_quotes_title">Kutipan Toko Tersimpan</string>
+    <string name="catalog_saved_quotes_empty">Belum ada kutipan tersimpan. Simpan matriks aktif Anda untuk melacak konversi dan memuat ulang run.</string>
+    <string name="quote_saved_snackbar">Kutipan disimpan ke log toko</string>
+    <string name="quote_loaded_snackbar">Memuat %1$s</string>
+
+    <string name="export_title">Lantai Produksi &amp; Ekspor Klien</string>
+    <string name="export_free_section">Ekspor Lantai Produksi Gratis</string>
+    <string name="action_export_text">Salin / Bagikan Tiket Pekerjaan</string>
+    <string name="action_export_csv">Ekspor CSV Matriks Ukuran</string>
+    <string name="export_pro_section">Proposal Klien Pro &amp; Sinkronisasi Cloud</string>
+    <string name="action_export_pdf">Hasilkan Proposal PDF Bermerek</string>
+    <string name="pro_locked_banner">Pro membuka Proposal PDF Klien Bermerek, AI Karya Seni Gemini, Katalog Pakaian Kustom &amp; Sinkronisasi Cloud.</string>
+
+    <string name="paywall_title">InkMatrix Pro</string>
+    <string name="paywall_subtitle">Dibangun untuk toko sablon &amp; bordir berkapasitas tinggi</string>
+    <string name="paywall_feature_ai">Penganalisis mockup &amp; zona jahitan Gemini 2.5 Flash</string>
+    <string name="paywall_feature_pdf">Proposal pakaian PDF bermerek siap klien</string>
+    <string name="paywall_feature_sync">Sinkronisasi tim toko multi-perangkat via Google &amp; Firestore</string>
+    <string name="paywall_feature_blanks">Katalog pakaian polos kustom tak terbatas &amp; riwayat kutipan</string>
+    <string name="plan_monthly_title">Tiket Toko Bulanan</string>
+    <string name="plan_monthly_price">$5.99 / bln</string>
+    <string name="plan_yearly_title">Studio Pro Tahunan</string>
+    <string name="plan_yearly_price">$39.99 / thn</string>
+    <string name="plan_yearly_badge">NILAI TERBAIK</string>
+    <string name="plan_lifetime_title">Lisensi Toko Seumur Hidup</string>
+    <string name="plan_lifetime_price">$64.99 sekali</string>
+    <string name="action_restore_purchases">Pulihkan Pembelian</string>
+    <string name="billing_pending_notice">Pembelian menunggu konfirmasi dari Google Play.</string>
+
+    <string name="settings_title">Pengaturan Toko &amp; Sinkronisasi Cloud</string>
+    <string name="settings_cloud_title">Sinkronisasi Toko Multi-Perangkat</string>
+    <string name="settings_cloud_signed_out">Mode lokal offline-first. Masuk Google opsional mencadangkan kutipan ke cloud penyewa Anda.</string>
+    <string name="settings_cloud_signed_in">Masuk sebagai %1$s</string>
+    <string name="action_google_sign_in">Masuk dengan Google</string>
+    <string name="action_google_sign_out">Keluar</string>
+    <string name="action_sync_now">Sinkronkan Kutipan Sekarang</string>
+    <string name="settings_appearance_title">Tampilan &amp; Tema Swatch</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_shop_rates_title">Pengaturan Bawaan Produksi Toko</string>
+    <string name="settings_hourly_rate">Tarif Mesin Bordir ($/jam)</string>
+    <string name="settings_pro_preview_title">Pratinjau QA / Penagihan Offline</string>
+    <string name="settings_pro_preview_desc">Alihkan pratinjau hak istimewa Pro saat penagihan Play Store offline.</string>
+    <string name="settings_privacy_note">Tanpa iklan · Tanpa pelacak · Cadangan cloud terisolasi penyewa</string>
+
+    <string name="ink_plastisol">Plastisol</string>
+    <string name="ink_water_based">Berbasis Air</string>
+    <string name="ink_discharge">Discharge</string>
+    <string name="ink_puff">Puff / Khusus</string>
+    <string name="placement_left_chest">Dada Kiri</string>
+    <string name="placement_full_front">Depan Penuh</string>
+    <string name="placement_full_back">Belakang Penuh</string>
+    <string name="placement_sleeve">Lengan</string>
+    <string name="placement_cap_front">Depan Topi</string>
+    <string name="confirm_delete_title">Hapus Kutipan Tersimpan?</string>
+    <string name="confirm_delete_body">Hapus \"%1$s\" dari riwayat toko lokal Anda?</string>
+</resources>

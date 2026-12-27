@@ -1,0 +1,6 @@
+Erste kommerzielle Version von InkMatrix:
+• Größenlauf-Matrix (Kinder + XS–5XL mit 2XL+-Aufschlägen)
+• Siebdruck- & Stickerei-Kalkulationsmodule mit Handels-/Vertragsmargen
+• Interaktive Pantone-Station & Staffel-Heatmap
+• Kostenlose Arbeitsbon- & CSV-Exporte + Pro PDF-Angebote & Gemini 2.5 Flash Design-Analyse
+• Jetpack Glance Warteschlangen-Widget & Express-Angebotskachel
