@@ -19,18 +19,20 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.CloudSync
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -51,9 +53,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.statusBarsPadding
 import com.northfield.inkmatrix.R
 import com.northfield.inkmatrix.data.billing.BillingPlanOffer
 import com.northfield.inkmatrix.data.billing.BillingUiState
@@ -260,6 +266,7 @@ private fun PlanOfferCard(
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun SettingsModalSheet(
     preferences: ShopPreferences,
@@ -274,20 +281,107 @@ fun SettingsModalSheet(
     onSignOut: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    InWindowBottomSheet(onDismiss = onDismiss, sheetTag = "tag_settings_sheet") {
-        Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineSmall)
-        Row(
+    Surface(
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .semantics { testTagsAsResourceId = true }
+                .testTag("tag_settings_sheet"),
+        color = colors.background,
+    ) {
+        LazyColumn(
             modifier =
                 Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .toggleable(
-                        value = billing.isProPreview,
-                        role = Role.Switch,
-                        onValueChange = onToggleProPreview,
-                    )
-                    .padding(vertical = 4.dp)
-                    .testTag("tag_switch_pro_preview"),
+                    .fillMaxSize()
+                    .statusBarsPadding()
+                    .navigationBarsPadding()
+                    .padding(horizontal = 20.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineSmall)
+                    IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.size(48.dp).testTag("tag_btn_close_settings"),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Close,
+                            contentDescription = stringResource(R.string.action_close),
+                        )
+                    }
+                }
+            }
+
+            item {
+                SettingsProPreviewCard(
+                    isProPreview = billing.isProPreview,
+                    onToggleProPreview = onToggleProPreview,
+                )
+            }
+
+            item {
+                HorizontalDivider(color = colors.outlineVariant)
+                SettingsCloudSyncSection(
+                    cloudSync = cloudSync,
+                    onSignInGoogle = onSignInGoogle,
+                    onSyncNow = onSyncNow,
+                    onSignOut = onSignOut,
+                )
+            }
+
+            item {
+                SettingsAppearanceSection(
+                    dynamicColorEnabled = preferences.dynamicColorEnabled,
+                    onToggleDynamicColor = onToggleDynamicColor,
+                )
+            }
+
+            item {
+                Text(stringResource(R.string.settings_shop_rates_title), style = MaterialTheme.typography.titleMedium)
+                StepperParamRow(
+                    label = stringResource(R.string.settings_hourly_rate),
+                    valueText = MatrixCostEngine.formatCurrency(preferences.shopHourlyRateCents),
+                    onDec = { onAdjustHourlyRate(-200L) },
+                    onInc = { onAdjustHourlyRate(200L) },
+                    tagPrefix = "shop_hourly_rate",
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = stringResource(R.string.settings_privacy_note),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = colors.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsProPreviewCard(
+    isProPreview: Boolean,
+    onToggleProPreview: (Boolean) -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        onClick = { onToggleProPreview(!isProPreview) },
+        shape = RoundedCornerShape(12.dp),
+        color = colors.surfaceContainerLow,
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .semantics(mergeDescendants = false) {
+                    role = Role.Switch
+                    toggleableState = ToggleableState(isProPreview)
+                }
+                .testTag("tag_switch_pro_preview"),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -302,63 +396,44 @@ fun SettingsModalSheet(
                     color = colors.onSurfaceVariant,
                 )
             }
-            Switch(
-                checked = billing.isProPreview,
-                onCheckedChange = null,
-            )
+            Switch(checked = isProPreview, onCheckedChange = null)
         }
+    }
+}
 
-        HorizontalDivider(color = colors.outlineVariant)
-        SettingsCloudSyncSection(
-            cloudSync = cloudSync,
-            onSignInGoogle = onSignInGoogle,
-            onSyncNow = onSyncNow,
-            onSignOut = onSignOut,
-        )
-
-        HorizontalDivider(color = colors.outlineVariant)
-        Text(stringResource(R.string.settings_appearance_title), style = MaterialTheme.typography.titleMedium)
+@Composable
+private fun SettingsAppearanceSection(
+    dynamicColorEnabled: Boolean,
+    onToggleDynamicColor: (Boolean) -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    HorizontalDivider(color = colors.outlineVariant)
+    Spacer(modifier = Modifier.height(8.dp))
+    Text(stringResource(R.string.settings_appearance_title), style = MaterialTheme.typography.titleMedium)
+    Spacer(modifier = Modifier.height(6.dp))
+    Surface(
+        onClick = { onToggleDynamicColor(!dynamicColorEnabled) },
+        shape = RoundedCornerShape(12.dp),
+        color = colors.surfaceContainerLow,
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .semantics(mergeDescendants = false) {
+                    role = Role.Switch
+                    toggleableState = ToggleableState(dynamicColorEnabled)
+                }
+                .testTag("tag_switch_dynamic_color"),
+    ) {
         Row(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .toggleable(
-                        value = preferences.dynamicColorEnabled,
-                        role = Role.Switch,
-                        onValueChange = onToggleDynamicColor,
-                    )
-                    .padding(vertical = 4.dp)
-                    .testTag("tag_switch_dynamic_color"),
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(stringResource(R.string.settings_dynamic_color), style = MaterialTheme.typography.bodyMedium)
-            Switch(
-                checked = preferences.dynamicColorEnabled,
-                onCheckedChange = null,
+            Text(
+                text = stringResource(R.string.settings_dynamic_color),
+                style = MaterialTheme.typography.bodyMedium,
             )
-        }
-
-        Text(stringResource(R.string.settings_shop_rates_title), style = MaterialTheme.typography.titleMedium)
-        StepperParamRow(
-            label = stringResource(R.string.settings_hourly_rate),
-            valueText = MatrixCostEngine.formatCurrency(preferences.shopHourlyRateCents),
-            onDec = { onAdjustHourlyRate(-200L) },
-            onInc = { onAdjustHourlyRate(200L) },
-            tagPrefix = "shop_hourly_rate",
-        )
-
-        Text(
-            text = stringResource(R.string.settings_privacy_note),
-            style = MaterialTheme.typography.labelMedium,
-            color = colors.onSurfaceVariant,
-        )
-        TextButton(
-            onClick = onDismiss,
-            modifier = Modifier.align(Alignment.End).testTag("tag_btn_close_settings"),
-        ) {
-            Text(stringResource(R.string.action_close))
+            Switch(checked = dynamicColorEnabled, onCheckedChange = null)
         }
     }
 }

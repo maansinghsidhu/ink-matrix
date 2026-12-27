@@ -10,7 +10,6 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.northfield.inkmatrix.MainActivity
 import org.junit.Rule
@@ -65,7 +64,7 @@ class InkMatrixUiTest {
             ).fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("tag_switch_pro_preview").assertIsOn()
-        composeRule.onNodeWithTag("tag_btn_close_settings").performScrollTo().performClick()
+        composeRule.onNodeWithTag("tag_btn_close_settings").performClick()
         composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("PRO").fetchSemanticsNodes().isNotEmpty()
