@@ -1,0 +1,20 @@
+appId: com.northfield.inkmatrix
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "tag_process_screen_print"
+- tapOn:
+    id: "tag_quick_fill_24"
+- scrollUntilVisible:
+    element:
+      id: "tag_inc_2XL"
+    direction: DOWN
+    timeout: 15000
+- tapOn:
+    id: "tag_inc_2XL"
+- tapOn:
+    id: "tag_tab_heatmap"
+- assertVisible:
+    id: "tag_pantone_canvas"
+- takeScreenshot: "01-screen-matrix-heatmap"

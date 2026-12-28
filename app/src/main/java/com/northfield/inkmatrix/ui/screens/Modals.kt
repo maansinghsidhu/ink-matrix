@@ -45,6 +45,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -60,6 +61,7 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
+import com.northfield.inkmatrix.BuildConfig
 import com.northfield.inkmatrix.R
 import com.northfield.inkmatrix.data.billing.BillingPlanOffer
 import com.northfield.inkmatrix.data.billing.BillingUiState
@@ -94,7 +96,13 @@ private fun InWindowBottomSheet(
             modifier =
                 Modifier
                     .fillMaxWidth()
+                    .statusBarsPadding()
                     .heightIn(max = 760.dp)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = {},
+                    )
                     .semantics { testTagsAsResourceId = true }
                     .testTag(sheetTag),
             shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
@@ -317,11 +325,13 @@ fun SettingsModalSheet(
                 }
             }
 
-            item {
-                SettingsProPreviewCard(
-                    isProPreview = billing.isProPreview,
-                    onToggleProPreview = onToggleProPreview,
-                )
+            if (BuildConfig.DEBUG) {
+                item {
+                    SettingsProPreviewCard(
+                        isProPreview = billing.isProPreview,
+                        onToggleProPreview = onToggleProPreview,
+                    )
+                }
             }
 
             item {
@@ -432,6 +442,7 @@ private fun SettingsAppearanceSection(
             Text(
                 text = stringResource(R.string.settings_dynamic_color),
                 style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f).padding(end = 12.dp),
             )
             Switch(checked = dynamicColorEnabled, onCheckedChange = null)
         }
@@ -490,10 +501,10 @@ fun AddBlankModalSheet(
     onDismiss: () -> Unit,
     onSave: (name: String, styleCode: String, category: String, costDollars: String) -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var style by remember { mutableStateOf("") }
-    var category by remember { mutableStateOf("Heavyweight Tee") }
-    var cost by remember { mutableStateOf("6.50") }
+    var name by rememberSaveable { mutableStateOf("") }
+    var style by rememberSaveable { mutableStateOf("") }
+    var category by rememberSaveable { mutableStateOf("Heavyweight Tee") }
+    var cost by rememberSaveable { mutableStateOf("6.50") }
 
     InWindowBottomSheet(onDismiss = onDismiss, sheetTag = "tag_add_blank_sheet") {
         Text(stringResource(R.string.action_add_blank), style = MaterialTheme.typography.titleLarge)

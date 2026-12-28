@@ -51,9 +51,11 @@ fun InkMatrixApp(
     }
 
     BackHandler(enabled = state.showSettingsSheet || state.showPaywallSheet || state.showAddBlankSheet) {
-        viewModel.setShowSettingsSheet(false)
-        viewModel.setShowPaywallSheet(false)
-        viewModel.setShowAddBlankSheet(false)
+        when {
+            state.showPaywallSheet -> viewModel.setShowPaywallSheet(false)
+            state.showAddBlankSheet -> viewModel.setShowAddBlankSheet(false)
+            else -> viewModel.setShowSettingsSheet(false)
+        }
     }
 
     BackHandler(
@@ -184,19 +186,6 @@ private fun InkMatrixActiveModals(
 ) {
     val activity = LocalActivity.current
 
-    if (state.showPaywallSheet) {
-        ProPaywallSheet(
-            billing = state.billing,
-            onDismiss = { viewModel.setShowPaywallSheet(false) },
-            onSelectPlan = { productId ->
-                if (activity != null) {
-                    viewModel.launchProPurchase(activity, productId)
-                }
-            },
-            onRestorePurchases = viewModel::restorePurchases,
-        )
-    }
-
     if (state.showSettingsSheet) {
         SettingsModalSheet(
             preferences = state.preferences,
@@ -213,6 +202,19 @@ private fun InkMatrixActiveModals(
             },
             onSyncNow = viewModel::syncQuotesNow,
             onSignOut = viewModel::signOutCloud,
+        )
+    }
+
+    if (state.showPaywallSheet) {
+        ProPaywallSheet(
+            billing = state.billing,
+            onDismiss = { viewModel.setShowPaywallSheet(false) },
+            onSelectPlan = { productId ->
+                if (activity != null) {
+                    viewModel.launchProPurchase(activity, productId)
+                }
+            },
+            onRestorePurchases = viewModel::restorePurchases,
         )
     }
 

@@ -102,6 +102,9 @@ class InkMatrixViewModel(application: Application) : AndroidViewModel(applicatio
     private val _events = MutableSharedFlow<UiEvent>(extraBufferCapacity = 8)
     val events: SharedFlow<UiEvent> = _events.asSharedFlow()
 
+    @Volatile
+    private var hasPendingIntentOrEdit = false
+
     init {
         billingRepo.start()
         cloudSyncRepo.refreshAuthSnapshot()
@@ -116,7 +119,7 @@ class InkMatrixViewModel(application: Application) : AndroidViewModel(applicatio
                 prefs.activeDraftJson?.let { raw ->
                     runCatching { json.decodeFromString<QuoteInput>(raw) }.getOrNull()
                 }
-            if (restored != null) {
+            if (restored != null && !hasPendingIntentOrEdit) {
                 applyQuoteUpdate(persistDraft = false) { restored }
             } else {
                 updateWidgetSnapshot(_uiState.value.quoteInput, _uiState.value.breakdown)
@@ -691,6 +694,9 @@ class InkMatrixViewModel(application: Application) : AndroidViewModel(applicatio
         persistDraft: Boolean = true,
         transform: (QuoteInput) -> QuoteInput,
     ) {
+        if (persistDraft) {
+            hasPendingIntentOrEdit = true
+        }
         _uiState.update { state ->
             val updated = transform(state.quoteInput)
             val breakdown = MatrixCostEngine.calculate(updated)

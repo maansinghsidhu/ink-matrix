@@ -1,0 +1,37 @@
+appId: com.northfield.inkmatrix
+---
+- launchApp:
+    clearState: true
+- assertVisible: "FREE"
+- tapOn:
+    id: "tag_tab_export"
+- scrollUntilVisible:
+    element:
+      id: "tag_btn_open_paywall"
+    direction: DOWN
+    timeout: 15000
+- assertVisible:
+    id: "tag_btn_open_paywall"
+- tapOn:
+    id: "tag_btn_settings"
+- assertVisible:
+    id: "tag_settings_sheet"
+- tapOn:
+    id: "tag_switch_pro_preview"
+- tapOn:
+    id: "tag_btn_close_settings"
+- assertVisible: "PRO"
+- assertVisible:
+    id: "tag_btn_export_text"
+- assertVisible:
+    id: "tag_btn_export_csv"
+- scrollUntilVisible:
+    element:
+      id: "tag_btn_export_pdf"
+    direction: DOWN
+    timeout: 15000
+- assertVisible:
+    id: "tag_btn_export_pdf"
+- assertNotVisible:
+    id: "tag_btn_open_paywall"
+- takeScreenshot: "03-pro-export-ready"

@@ -1,0 +1,32 @@
+appId: com.northfield.inkmatrix
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "tag_process_embroidery"
+- tapOn:
+    id: "tag_process_embroidery"
+- tapOn:
+    id: "tag_pricing_contract"
+- scrollUntilVisible:
+    element:
+      id: "tag_inc_stitch_count"
+    direction: DOWN
+    timeout: 15000
+- tapOn:
+    id: "tag_inc_stitch_count"
+- tapOn:
+    id: "tag_tier_chip_48"
+- tapOn:
+    id: "tag_tab_catalog"
+- assertVisible:
+    id: "tag_btn_sample_ai_scan"
+- tapOn:
+    id: "tag_btn_sample_ai_scan"
+- extendedWaitUntil:
+    visible:
+      id: "tag_btn_apply_ai_specs"
+    timeout: 15000
+- assertVisible:
+    id: "tag_btn_apply_ai_specs"
+- takeScreenshot: "02-embroidery-ai-catalog"

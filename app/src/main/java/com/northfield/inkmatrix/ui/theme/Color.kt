@@ -35,7 +35,7 @@ val PantoneVioletDark = Color(0xFFB8A6FF)
 val OnPantoneVioletDark = Color(0xFF1E0B5C)
 val PantoneVioletContainerDark = Color(0xFF5B3CC4)
 
-val CoralPressDark = Color(0xFFF2545B)
+val CoralPressDark = Color(0xFFFF7A80)
 val OnCoralPressDark = Color(0xFF16151D)
 val CoralContainerDark = Color(0xFF7B1722)
 val OnCoralContainerDark = Color(0xFFFFDAD9)
