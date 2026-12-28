@@ -39,25 +39,29 @@ android {
         buildConfigField("String", "FIRESTORE_DATABASE_ID", "\"ink-matrix\"")
     }
 
-    signingConfigs {
-        create("release") {
-            val envPath = System.getenv("PLAY_KEYSTORE_PATH")
-            val envStorePass = System.getenv("PLAY_KEYSTORE_PASSWORD")
-            val envAlias = System.getenv("PLAY_KEY_ALIAS")
-            val envKeyPass = System.getenv("PLAY_KEY_PASSWORD")
+    val envKeystorePath = System.getenv("PLAY_KEYSTORE_PATH")
+    val propKeystorePath = keystoreProps.getProperty("storeFile")
+    val resolvedKeystoreFile =
+        when {
+            !envKeystorePath.isNullOrBlank() -> file(envKeystorePath)
+            !propKeystorePath.isNullOrBlank() -> rootProject.file(propKeystorePath)
+            else -> null
+        }
+    val hasReleaseSigning = resolvedKeystoreFile != null && resolvedKeystoreFile.exists()
 
-            val resolvedFile =
-                when {
-                    !envPath.isNullOrBlank() -> file(envPath)
-                    keystoreProps.getProperty("storeFile") != null ->
-                        rootProject.file(keystoreProps.getProperty("storeFile"))
-                    else -> null
-                }
-            if (resolvedFile != null && resolvedFile.exists()) {
-                storeFile = resolvedFile
-                storePassword = envStorePass ?: keystoreProps.getProperty("storePassword")
-                keyAlias = envAlias ?: keystoreProps.getProperty("keyAlias")
-                keyPassword = envKeyPass ?: keystoreProps.getProperty("keyPassword")
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = resolvedKeystoreFile
+                storePassword =
+                    System.getenv("PLAY_KEYSTORE_PASSWORD")
+                        ?: keystoreProps.getProperty("storePassword")
+                keyAlias =
+                    System.getenv("PLAY_KEY_ALIAS")
+                        ?: keystoreProps.getProperty("keyAlias")
+                keyPassword =
+                    System.getenv("PLAY_KEY_PASSWORD")
+                        ?: keystoreProps.getProperty("keyPassword")
             }
         }
     }
@@ -70,7 +74,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            signingConfig = signingConfigs.getByName("release")
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             ndk {
                 debugSymbolLevel = "FULL"
             }
