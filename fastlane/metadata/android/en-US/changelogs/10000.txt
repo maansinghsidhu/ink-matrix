@@ -1,0 +1,6 @@
+Initial commercial release of InkMatrix:
+• Size-Run Matrix Grid (Youth + XS–5XL with 2XL+ upcharges)
+• Screen Print & Embroidery costing engines with Retail/Contract margins
+• Interactive Pantone Station & Tier Heatmap Canvas
+• Free Job Ticket & CSV exports + Pro PDF proposals & Gemini 2.5 Flash artwork analysis
+• Jetpack Glance queue widget & Quick Settings Rush Quote tile

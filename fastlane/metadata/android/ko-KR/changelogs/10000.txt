@@ -1,0 +1,1 @@
+InkMatrix 초기 상용 출시: 사이즈 매트릭스, 실크스크린 및 자수 원가 엔진, 팬톤 히트맵 Canvas, CSV 내보내기 및 Gemini 2.5 Flash 아트웍 분석 기능 포함.

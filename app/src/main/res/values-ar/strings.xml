@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InkMatrix</string>
+    <string name="app_tagline">مصفوفة الطباعة الحريرية والتطريز</string>
+    <string name="shortcut_screen_short">تسعير الطباعة</string>
+    <string name="shortcut_screen_long">عرض سعر طباعة حريرية جديد</string>
+    <string name="shortcut_embroidery_short">التطريز</string>
+    <string name="shortcut_embroidery_long">حاسبة غرز التطريز</string>
+    <string name="shortcut_ai_short">ذكاء التصميم</string>
+    <string name="shortcut_ai_long">فحص نموذج التصميم</string>
+    <string name="tile_rush_quote_label">عرض سريع</string>
+    <string name="widget_description">عرض تسعير الملابس النشط وطابور وقت تشغيل المكبس المباشر من InkMatrix</string>
+    <string name="widget_title">طابور InkMatrix</string>
+    <string name="widget_empty_run">انقر لبدء عرض سريع</string>
+    <string name="widget_pieces_unit">%1$d قطعة · %2$s</string>
+    <string name="widget_tap_open">فتح المصفوفة</string>
+
+    <string name="nav_matrix">المصفوفة</string>
+    <string name="nav_canvas">خريطة الحرارة</string>
+    <string name="nav_catalog">الكتالوج والذكاء الاصطناعي</string>
+    <string name="nav_export">التصدير والاحترافي</string>
+
+    <string name="process_screen_print">طباعة حريرية</string>
+    <string name="process_embroidery">تطريز</string>
+    <string name="pricing_retail">قطاعي</string>
+    <string name="pricing_contract">تعاقدي</string>
+
+    <string name="header_unit_price">%1$s / قطعة</string>
+    <string name="header_total_pieces">%1$d قطعة</string>
+    <string name="header_pro_badge">احترافي</string>
+    <string name="header_free_badge">مجاني</string>
+    <string name="action_save_quote">حفظ السعر</string>
+    <string name="action_new_quote">عرض جديد</string>
+    <string name="action_settings">الإعدادات</string>
+    <string name="action_upgrade_pro">الترقية إلى الاحترافي</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_apply">تطبيق</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_retry">إعادة المحاولة</string>
+
+    <string name="section_job_details">إعداد المهمة والقطع الخام</string>
+    <string name="label_job_title">اسم المهمة / أمر الشراء</string>
+    <string name="label_client_name">العميل / العلامة التجارية</string>
+    <string name="label_garment_blank">القطعة الخام</string>
+    <string name="label_blank_cost">تكلفة القطعة الخام ($)</string>
+    <string name="label_upcharge_2xl">رسوم المقاسات الكبيرة 2XL+ ($)</string>
+    <string name="label_placement">موضع الطباعة</string>
+    <string name="label_ink_type">نوع الحبر</string>
+    <string name="label_target_margin" formatted="false">هامش الربح المستهدف (%)</string>
+    <string name="label_stitch_count">عدد الغرز</string>
+    <string name="label_machine_spm">سرعة الماكينة (غرزة/دقيقة)</string>
+    <string name="label_hooping_min">تثبيت الطوق (دقيقة/قطعة)</string>
+    <string name="label_setup_per_screen">الإعداد / الشاشة ($)</string>
+    <string name="label_reclaim_per_screen">استعادة الشاشة ($)</string>
+    <string name="label_digitizing_fee">رسوم تحويل التصميم ($)</string>
+
+    <string name="section_size_matrix">شبكة مصفوفة المقاسات</string>
+    <string name="label_youth_group">مقاسات الشباب</string>
+    <string name="label_standard_group">القياسي (XS–XL)</string>
+    <string name="label_extended_group">الممتد (رسوم 2XL–5XL)</string>
+    <string name="quick_fill_12">+12 قطعة</string>
+    <string name="quick_fill_24">+24 قطعة</string>
+    <string name="quick_fill_48">+48 قطعة</string>
+    <string name="quick_fill_clear">تصفير الكل</string>
+    <string name="cd_increment_size">زيادة كمية %1$s</string>
+    <string name="cd_decrement_size">تقليل كمية %1$s</string>
+
+    <string name="section_cost_summary">تفصيل التكلفة المباشر</string>
+    <string name="metric_quote_total">إجمالي العرض</string>
+    <string name="metric_per_piece">سعر الوحدة</string>
+    <string name="metric_break_even">نقطة التعادل</string>
+    <string name="metric_profit">الربح التقديري</string>
+    <string name="metric_margin">هامش الربح</string>
+    <string name="metric_runtime">وقت الورشة</string>
+    <string name="metric_blank_cost">القطع الخام + رسوم المقاسات</string>
+    <string name="metric_setup_fees">الشاشات / تحويل التصميم</string>
+    <string name="metric_process_fees">وقت الحبر / الغرز</string>
+    <string name="metric_active_tier">الشريحة النشطة: %1$d+ قطعة (خصم %2$d%%)</string>
+    <string name="metric_next_tier_nudge">أضف %1$d قطعة لشريحة %2$d+ (%3$s/قطعة)</string>
+    <string name="metric_empty_run_hint">أضف الملابس في شبكة المقاسات أعلاه لحساب استهلاك الإعداد، ورسوم المقاسات الكبيرة، وتسعير الشرائح.</string>
+
+    <string name="canvas_title">محطة بانتون وخريطة حرارة الشرائح</string>
+    <string name="canvas_subtitle">انقر فوق محطة ألوان لفحص مواصفات الشبكة/الخيوط أو اسحب دبابيس الفاصل على المسار.</string>
+    <string name="canvas_stations_header">محطات الألوان / الخيوط (%1$d)</string>
+    <string name="canvas_add_station">إضافة لون</string>
+    <string name="canvas_remove_station">إزالة</string>
+    <string name="canvas_flash_cure">التجفيف السريع / الأساس</string>
+    <string name="canvas_mesh_count">شبكة %1$dT</string>
+    <string name="canvas_tier_drag_hint">اسحب مؤشر الشريحة لتعديل نقطة الفاصل</string>
+    <string name="canvas_tier_table_title">مقارنة منحنى فواصل الشرائح</string>
+    <string name="canvas_tier_row">%1$d+ قطعة · فاصل %2$d%%</string>
+
+    <string name="catalog_ai_title">ذكاء مواصفات الأعمال الفنية (Gemini 2.5 Flash)</string>
+    <string name="catalog_ai_subtitle">تحليل صورة نموذج أو مواصفات DST/PES لمحطات الألوان ومناطق الغرز والشبكة.</string>
+    <string name="action_pick_artwork">اختر صورة النموذج</string>
+    <string name="action_run_sample_scan">تشغيل مسح عينة المواصفات</string>
+    <string name="action_apply_ai_to_quote">تطبيق المواصفات على العرض</string>
+    <string name="ai_status_analyzing">جاري فحص تفاصيل العمل الفني…</string>
+    <string name="ai_result_colors">%1$d محطة ألوان</string>
+    <string name="ai_result_stitches">~%1$d غرزة</string>
+    <string name="ai_result_size">%1$.1f × %2$.1f بوصة</string>
+    <string name="ai_offline_badge">معاينة استدلالية محلية</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash</string>
+
+    <string name="catalog_blanks_title">كتالوج القطع الخام</string>
+    <string name="catalog_blanks_subtitle">انقر فوق قطعة خام لتحميل التكلفة الأساسية في المصفوفة النشطة.</string>
+    <string name="action_add_blank">إضافة قطعة خام مخصصة</string>
+    <string name="catalog_saved_quotes_title">عروض الأسعار المحفوظة</string>
+    <string name="catalog_saved_quotes_empty">لا توجد عروض محفوظة بعد. احفظ مصفوفطك النشطة لتتبع التحويلات وإعادة تحميل التشغيلات.</string>
+    <string name="quote_saved_snackbar">تم حفظ العرض في سجل الورشة</string>
+    <string name="quote_loaded_snackbar">تم تحميل %1$s</string>
+
+    <string name="export_title">تصدير أرضية الإنتاج والعملاء</string>
+    <string name="export_free_section">صادرات أرضية الإنتاج المجانية</string>
+    <string name="action_export_text">نسخ / مشاركة تذكرة المهمة</string>
+    <string name="action_export_csv">تصدير مصفوفة المقاسات CSV</string>
+    <string name="export_pro_section">عرض العملاء الاحترافي والمزامنة السحابية</string>
+    <string name="action_export_pdf">إنشاء عرض PDF بالعلامة التجارية</string>
+    <string name="pro_locked_banner">النسخة الاحترافية تفتح عروض PDF للعملاء، وذكاء Gemini الفني، وكتالوجات القطع المخصصة، والمزامنة السحابية.</string>
+
+    <string name="paywall_title">InkMatrix Pro</string>
+    <string name="paywall_subtitle">مصمم لمقاصد الطباعة والتطريز عالية الإنتاج</string>
+    <string name="paywall_feature_ai">محلل النماذج ومناطق الغرز Gemini 2.5 Flash</string>
+    <string name="paywall_feature_pdf">عروض ملابس PDF احترافية جاهزة للعملاء</string>
+    <string name="paywall_feature_sync">مزامنة فريق الورشة عبر أجهزة متعددة بفضل Google و Firestore</string>
+    <string name="paywall_feature_blanks">كتالوجات قطع خام مخصصة غير محدودة وسجل عروض</string>
+    <string name="plan_monthly_title">تصريح الورشة الشهري</string>
+    <string name="plan_monthly_price">$5.99 / شهرياً</string>
+    <string name="plan_yearly_title">استوديو الاحترافي السنوي</string>
+    <string name="plan_yearly_price">$39.99 / سنوية</string>
+    <string name="plan_yearly_badge">أفضل قيمة</string>
+    <string name="plan_lifetime_title">ترخيص الورشة مدى الحياة</string>
+    <string name="plan_lifetime_price">$64.99 لمرة واحدة</string>
+    <string name="action_restore_purchases">استعادة المشتريات</string>
+    <string name="billing_pending_notice">الشراء في انتظار التأكيد من Google Play.</string>
+
+    <string name="settings_title">إعدادات الورشة والمزامنة السحابية</string>
+    <string name="settings_cloud_title">مزامنة الورشة عبر الأجهزة</string>
+    <string name="settings_cloud_signed_out">الوضع المحلي دون اتصال أولاً. تسجيل الدخول الاختياري بـ Google ينسخ عروضك احتياطياً إلى سحابتك.</string>
+    <string name="settings_cloud_signed_in">تم تسجيل الدخول باسم %1$s</string>
+    <string name="action_google_sign_in">تسجيل الدخول بواسطة Google</string>
+    <string name="action_google_sign_out">تسجيل الخروج</string>
+    <string name="action_sync_now">مزامنة العروض الآن</string>
+    <string name="settings_appearance_title">المظهر وثمة الألوان</string>
+    <string name="settings_dynamic_color">لون Material You الديناميكي</string>
+    <string name="settings_shop_rates_title">إعدادات إنتاج الورشة الافتراضية</string>
+    <string name="settings_hourly_rate">معدل ماكينة التطريز ($/ساعة)</string>
+    <string name="settings_pro_preview_title">معاينة ضمان الجودة / الفوترة دون اتصال</string>
+    <string name="settings_pro_preview_desc">تبديل معاينة المزايا الاحترافية عندما تكون فواتير المتجر غير متصلة.</string>
+    <string name="settings_privacy_note">بلا إعلانات · بلا متتبعات · نسخة احتياطية سحابية معزولة</string>
+
+    <string name="ink_plastisol">بلايستيزول</string>
+    <string name="ink_water_based">ذو أساس مائي</string>
+    <string name="ink_discharge">ديسشارج (إزالة الصباغ)</string>
+    <string name="ink_puff">نفخ / خاص</string>
+    <string name="placement_left_chest">الصدر الأيسر</string>
+    <string name="placement_full_front">الكامل الأمامي</string>
+    <string name="placement_full_back">الكامل الخلفي</string>
+    <string name="placement_sleeve">الكم</string>
+    <string name="placement_cap_front">مقدمة القبعة</string>
+    <string name="confirm_delete_title">حذف العرض المحفوظ؟</string>
+    <string name="confirm_delete_body">إزالة \"%1$s\" من سجل الورشة المحلي الخاص بك؟</string>
+</resources>

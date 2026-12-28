@@ -1,0 +1,21 @@
+Faça orçamentos de tiragens de serigrafia e bordado em segundos — sem dependência de hardware, sem login obrigatório e sem anúncios.
+
+O InkMatrix foi feito para estimadores de oficinas, operadores de bordado e estúdios de estamparia:
+
+• MATRIZ DE GRADE DE TAMANHOS (JUVENIL E XS–5XL)
+Conte quantidades Juvenil (YS–YL), Padrão (XS–XL) e Estendida (2XL–5XL) com acréscimos automáticos de tamanhos grandes 2XL+, predefinições rápidas de 12/24/48 peças e cálculo de ponto de equilibrio versus preços de varejo ou contrato.
+
+• CUSTOS DE SERIGRAFIA E BORDADO
+Amortize a gravação de telas, recuperação, cura flash e química de tinta plastisol, base d'água ou discharge — ou mude para o modo de bordado para tempo de enquadro, contagem de pontos, velocidade SPM e taxas de digitalização.
+
+• MAPA DE CALOR INTERATIVO PANTONE E FAIXAS
+Inspecione estações de cores/linhas, ajuste contagens de malha (110T–305T) e arraste pinos de quebra de preço diretamente na pista interativa com feedback tátil.
+
+• EXPORTAÇÕES GRATUITAS PARA CHÃO DE FÁBRICA
+Compartilhe resumos limpos de tickets de trabalho e planilhas CSV seguras direto para sua produção — 100% offline.
+
+• FERRAMENTAS PRO OPCIONAIS
+Desbloqueie análises de mockup com Gemini 2.5 Flash, propostas de vestuário em PDF com sua marca, catálogos de peças personalizados e backup opcional na nuvem Google.
+
+• WIDGET DE TELA INICIAL E ATALHO RÁPIDO
+Monitore os totais de tiragem ativa pelo widget Glance ou inicie um orçamento rápido direto das Configurações Rápidas.

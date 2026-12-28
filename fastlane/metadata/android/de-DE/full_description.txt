@@ -1,0 +1,21 @@
+Kalkulieren Sie Textildruck- und Stickaufträge in Sekunden — ohne Hardware-Bindung, ohne erzwungene Anmeldung und ohne Werbung.
+
+InkMatrix wurde für Druckerei-Schätzer, Sticker und Merch-Studios an Presse oder Theke entwickelt:
+
+• GRÖSSENLAUF-MATRIX (KINDER & XS–5XL)
+Erfassen Sie Kinder- (YS–YL), Standard- (XS–XL) und erweiterte Stückzahlen (2XL–5XL) mit automatischen 2XL+-Aufschlägen, 12er/24er/48er-Schnellvorlagen und Live-Gewinnschwellen-Berechnung.
+
+• SIEBDRUCK- & STICKEREI-KALKULATION
+Amortisieren Sie Sieberstellung, Entschichtung, Zwischentrocknung und Farbchemie — oder wechseln Sie in den Stickmodus für Einspannzeiten, Stichanzahl, SPM-Geschwindigkeit und Digitalisierungsgebühren.
+
+• INTERAKTIVE PANTONE-STATION & STAFFEL-HEATMAP
+Inspizieren Sie Farb-/Garnstationen, passen Sie Gewebefeinheiten (110T–305T) an und ziehen Sie Preisstaffel-Marker interaktiv auf der Leiste.
+
+• KOSTENLOSE PRODUKTIONSHALLEN-EXPORTE
+Teilen Sie übersichtliche Arbeitsbons und formelsichere CSV-Größenmatrizen direkt für die Produktion — 100% offline.
+
+• OPTIONALE PRO-STUDIO-WERKZEUGE
+Schalten Sie Gemini 2.5 Flash Mockup-Analyse, gebrandete Kunden-PDFs, eigene Rohwarenkataloge und Google Cloud-Backup frei.
+
+• ANDROID-STARTSEITEN-WIDGET & SCHNELLSTART-KACHEL
+Überwachen Sie aktive Aufträge über das Jetpack Glance-Widget oder starten Sie Express-Angebote direkt aus den Schnelleinstellungen.

@@ -1,0 +1,21 @@
+Établissez vos devis de sérigraphie et de broderie textile en quelques secondes, sans dépendance matérielle, sans connexion forcée et sans publicité.
+
+InkMatrix est conçu pour les deviseurs d'ateliers d'impression, les brodeurs et les studios de merchandising :
+
+• GRILLE MATRICIELLE DES TAILLES (ENFANT ET XS–5XL)
+Comptabilisez les quantités Enfant (YS–YL), Standard (XS–XL) et Grandes Tailles (2XL–5XL) avec majorations automatiques progressives dès 2XL+, préréglages 12/24/48 pièces et calcul en direct du seuil de rentabilité face aux marges détail et sous-traitance.
+
+• CALCULS SÉRIGRAPHIE ET BRODERIE
+Amortissez les frais d'écrans, dégravage, flash intermédiaire et chimies d'encres (plastisol, aqueuse, rongeante)—ou passez en mode broderie pour le temps de cerclage, le nombre de points, la vitesse SPM, les coupes de fil et la numérisation.
+
+• CARTE THERMIQUE PANTONE ET PISTE DE PALIERS INTERACTIVE
+Inspectez chaque poste couleur/fil, réglez la maille d'écran (110T–305T) et le flash, puis faites glisser les seuils de remise quantitative directement sur le Canvas tactile.
+
+• EXPORTS GRATUITS POUR L'ATELIER
+Partagez des fiches de fabrication claires et des tableaux CSV sécurisés directement vers la production, 100 % hors ligne.
+
+• OUTILS STUDIO PRO EN OPTION
+Débloquez l'analyse IA Gemini 2.5 Flash de maquettes et zones de points, les propositions PDF client personnalisées, le catalogue de textiles vierges sur mesure et la synchronisation cloud Google multi-appareils.
+
+• WIDGET GLANCE ET TUILE ACCÈS RAPIDE
+Suivez les totaux de production du jour sur l'écran d'accueil ou lancez un devis express depuis les paramètres rapides.

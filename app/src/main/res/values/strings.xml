@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InkMatrix</string>
+    <string name="app_tagline">Screen Print &amp; Embroidery Matrix</string>
+    <string name="shortcut_screen_short">Screen Quote</string>
+    <string name="shortcut_screen_long">New Screen Print Quote</string>
+    <string name="shortcut_embroidery_short">Embroidery</string>
+    <string name="shortcut_embroidery_long">Embroidery Stitch Calculator</string>
+    <string name="shortcut_ai_short">Artwork AI</string>
+    <string name="shortcut_ai_long">Scan Artwork Mockup</string>
+    <string name="tile_rush_quote_label">Rush Quote</string>
+    <string name="widget_description">Live InkMatrix active apparel quote and press runtime queue</string>
+    <string name="widget_title">InkMatrix Queue</string>
+    <string name="widget_empty_run">Tap to start a rush quote</string>
+    <string name="widget_pieces_unit">%1$d pcs · %2$s</string>
+    <string name="widget_tap_open">Open Matrix</string>
+
+    <string name="nav_matrix">Matrix</string>
+    <string name="nav_canvas">Heatmap</string>
+    <string name="nav_catalog">Catalog &amp; AI</string>
+    <string name="nav_export">Export &amp; Pro</string>
+
+    <string name="process_screen_print">Screen Print</string>
+    <string name="process_embroidery">Embroidery</string>
+    <string name="pricing_retail">Retail</string>
+    <string name="pricing_contract">Contract</string>
+
+    <string name="header_unit_price">%1$s / pc</string>
+    <string name="header_total_pieces">%1$d pcs</string>
+    <string name="header_pro_badge">PRO</string>
+    <string name="header_free_badge">FREE</string>
+    <string name="action_save_quote">Save Quote</string>
+    <string name="action_new_quote">New Quote</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_upgrade_pro">Upgrade to Pro</string>
+    <string name="action_close">Close</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_retry">Retry</string>
+
+    <string name="section_job_details">Job &amp; Blank Setup</string>
+    <string name="label_job_title">Job / PO Name</string>
+    <string name="label_client_name">Client / Brand</string>
+    <string name="label_garment_blank">Garment Blank</string>
+    <string name="label_blank_cost">Blank Cost ($)</string>
+    <string name="label_upcharge_2xl">2XL+ Upcharge ($)</string>
+    <string name="label_placement">Placement</string>
+    <string name="label_ink_type">Ink Chemistry</string>
+    <string name="label_target_margin" formatted="false">Target Margin (%)</string>
+    <string name="label_stitch_count">Stitch Count</string>
+    <string name="label_machine_spm">Machine Speed (SPM)</string>
+    <string name="label_hooping_min">Hooping (min/pc)</string>
+    <string name="label_setup_per_screen">Setup / Screen ($)</string>
+    <string name="label_reclaim_per_screen">Reclaim / Screen ($)</string>
+    <string name="label_digitizing_fee">Digitizing Fee ($)</string>
+
+    <string name="section_size_matrix">Size-Run Matrix Grid</string>
+    <string name="label_youth_group">Youth Run</string>
+    <string name="label_standard_group">Standard (XS–XL)</string>
+    <string name="label_extended_group">Extended (2XL–5XL Upcharge)</string>
+    <string name="quick_fill_12">+12 Run</string>
+    <string name="quick_fill_24">+24 Run</string>
+    <string name="quick_fill_48">+48 Run</string>
+    <string name="quick_fill_clear">Zero All</string>
+    <string name="cd_increment_size">Increase %1$s quantity</string>
+    <string name="cd_decrement_size">Decrease %1$s quantity</string>
+
+    <string name="section_cost_summary">Live Quote Breakdown</string>
+    <string name="metric_quote_total">Quote Total</string>
+    <string name="metric_per_piece">Unit Price</string>
+    <string name="metric_break_even">Break-Even</string>
+    <string name="metric_profit">Est. Profit</string>
+    <string name="metric_margin">Margin</string>
+    <string name="metric_runtime">Shop Time</string>
+    <string name="metric_blank_cost">Blanks + 2XL+ Upcharge</string>
+    <string name="metric_setup_fees">Screens / Digitizing</string>
+    <string name="metric_process_fees">Ink / Stitch Runtime</string>
+    <string name="metric_active_tier">Active Tier: %1$d+ pcs (%2$d%% off)</string>
+    <string name="metric_next_tier_nudge">Add %1$d pcs for %2$d+ tier (%3$s/pc)</string>
+    <string name="metric_empty_run_hint">Add garments in the size grid above to compute setup amortization, 2XL+ upcharges, and tier pricing.</string>
+
+    <string name="canvas_title">Pantone Station &amp; Tier Heatmap</string>
+    <string name="canvas_subtitle">Tap a color station to inspect mesh/thread specs or drag tier break pins on the track.</string>
+    <string name="canvas_stations_header">Color / Thread Stations (%1$d)</string>
+    <string name="canvas_add_station">Add Color</string>
+    <string name="canvas_remove_station">Remove</string>
+    <string name="canvas_flash_cure">Flash / Underbase</string>
+    <string name="canvas_mesh_count">Mesh %1$dT</string>
+    <string name="canvas_tier_drag_hint">Drag tier marker to adjust break point</string>
+    <string name="canvas_tier_table_title">Tier Break Curve Comparison</string>
+    <string name="canvas_tier_row">%1$d+ pcs · %2$d%% break</string>
+
+    <string name="catalog_ai_title">Artwork Spec AI (Gemini 2.5 Flash)</string>
+    <string name="catalog_ai_subtitle">Analyze a mockup or DST/PES spec image for color stations, stitch zones, and mesh/stabilizer.</string>
+    <string name="action_pick_artwork">Pick Mockup Image</string>
+    <string name="action_run_sample_scan">Run Sample Spec Scan</string>
+    <string name="action_apply_ai_to_quote">Apply Specs to Quote</string>
+    <string name="ai_status_analyzing">Inspecting artwork separations…</string>
+    <string name="ai_result_colors">%1$d Color Stations</string>
+    <string name="ai_result_stitches">~%1$d Stitches</string>
+    <string name="ai_result_size">%1$.1f × %2$.1f in</string>
+    <string name="ai_offline_badge">Local Heuristic Preview</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash</string>
+
+    <string name="catalog_blanks_title">Garment Blank Catalog</string>
+    <string name="catalog_blanks_subtitle">Tap a blank to load base cost into the active matrix.</string>
+    <string name="action_add_blank">Add Custom Blank</string>
+    <string name="catalog_saved_quotes_title">Saved Shop Quotes</string>
+    <string name="catalog_saved_quotes_empty">No saved quotes yet. Save your active matrix to track conversions and reload runs.</string>
+    <string name="quote_saved_snackbar">Quote saved to shop log</string>
+    <string name="quote_loaded_snackbar">Loaded %1$s</string>
+
+    <string name="export_title">Production Floor &amp; Client Export</string>
+    <string name="export_free_section">Free Production Floor Exports</string>
+    <string name="action_export_text">Copy / Share Job Ticket</string>
+    <string name="action_export_csv">Export Size Matrix CSV</string>
+    <string name="export_pro_section">Pro Client Proposal &amp; Cloud Sync</string>
+    <string name="action_export_pdf">Generate Branded PDF Proposal</string>
+    <string name="pro_locked_banner">Pro unlocks Branded Client PDF Proposals, Gemini Artwork AI, Custom Blanks &amp; Cloud Sync.</string>
+
+    <string name="paywall_title">InkMatrix Pro</string>
+    <string name="paywall_subtitle">Built for high-output screen print &amp; embroidery shops</string>
+    <string name="paywall_feature_ai">Gemini 2.5 Flash mockup &amp; stitch-zone analyzer</string>
+    <string name="paywall_feature_pdf">Client-ready branded PDF apparel proposals</string>
+    <string name="paywall_feature_sync">Multi-device shop team sync via Google &amp; Firestore</string>
+    <string name="paywall_feature_blanks">Unlimited custom blank catalogs &amp; quote history</string>
+    <string name="plan_monthly_title">Monthly Shop Pass</string>
+    <string name="plan_monthly_price">$5.99 / mo</string>
+    <string name="plan_yearly_title">Annual Pro Studio</string>
+    <string name="plan_yearly_price">$39.99 / yr</string>
+    <string name="plan_yearly_badge">BEST VALUE</string>
+    <string name="plan_lifetime_title">Lifetime Shop License</string>
+    <string name="plan_lifetime_price">$64.99 once</string>
+    <string name="action_restore_purchases">Restore Purchases</string>
+    <string name="billing_pending_notice">Purchase pending confirmation from Google Play.</string>
+
+    <string name="settings_title">Shop Defaults &amp; Cloud Sync</string>
+    <string name="settings_cloud_title">Multi-Device Shop Sync</string>
+    <string name="settings_cloud_signed_out">Offline-first local mode. Optional Google Sign-In backs up quotes to your tenant cloud.</string>
+    <string name="settings_cloud_signed_in">Signed in as %1$s</string>
+    <string name="action_google_sign_in">Sign in with Google</string>
+    <string name="action_google_sign_out">Sign Out</string>
+    <string name="action_sync_now">Sync Quotes Now</string>
+    <string name="settings_appearance_title">Appearance &amp; Swatch Theme</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_shop_rates_title">Shop Production Defaults</string>
+    <string name="settings_hourly_rate">Embroidery Machine Rate ($/hr)</string>
+    <string name="settings_pro_preview_title">QA / Offline Billing Preview</string>
+    <string name="settings_pro_preview_desc">Toggle Pro entitlement preview when Play Store billing is offline.</string>
+    <string name="settings_privacy_note">Zero ads · Zero trackers · Tenant-isolated cloud backup</string>
+
+    <string name="ink_plastisol">Plastisol</string>
+    <string name="ink_water_based">Water-Based</string>
+    <string name="ink_discharge">Discharge</string>
+    <string name="ink_puff">Puff / Specialty</string>
+    <string name="placement_left_chest">Left Chest</string>
+    <string name="placement_full_front">Full Front</string>
+    <string name="placement_full_back">Full Back</string>
+    <string name="placement_sleeve">Sleeve</string>
+    <string name="placement_cap_front">Cap Front</string>
+    <string name="confirm_delete_title">Delete Saved Quote?</string>
+    <string name="confirm_delete_body">Remove "%1$s" from your local shop history?</string>
+</resources>

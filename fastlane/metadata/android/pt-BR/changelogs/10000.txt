@@ -1,0 +1,6 @@
+Lançamento inicial do InkMatrix:
+• Matriz de grade de tamanhos (Juvenil + XS–5XL com acréscimos 2XL+)
+• Motores de custo de serigrafia e bordado com margens de varejo/contrato
+• Tela interativa de estações Pantone e mapa de calor de faixas
+• Exportações gratuitas de ticket de trabalho e CSV + propostas PDF Pro e análise de arte Gemini 2.5 Flash
+• Widget de fila Glance do Jetpack e atalho de cotação rápida nas Configurações Rápidas

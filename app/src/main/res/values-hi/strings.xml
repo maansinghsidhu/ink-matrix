@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InkMatrix</string>
+    <string name="app_tagline">स्क्रीन प्रिंट और कढ़ाई मैट्रिक्स</string>
+    <string name="shortcut_screen_short">स्क्रीन कोट</string>
+    <string name="shortcut_screen_long">नया स्क्रीन प्रिंट कोटेशन</string>
+    <string name="shortcut_embroidery_short">कढ़ाई</string>
+    <string name="shortcut_embroidery_long">कढ़ाई स्टिच कैलकुलेटर</string>
+    <string name="shortcut_ai_short">आर्टवर्क AI</string>
+    <string name="shortcut_ai_long">आर्टवर्क मॉकअप स्कैन करें</string>
+    <string name="tile_rush_quote_label">तत्काल कोट</string>
+    <string name="widget_description">लाइव InkMatrix सक्रिय परिधान कोटेशन और प्रेस रनटाइम कतार</string>
+    <string name="widget_title">InkMatrix कतार</string>
+    <string name="widget_empty_run">तत्काल कोट शुरू करने के लिए टैप करें</string>
+    <string name="widget_pieces_unit">%1$d पीस · %2$s</string>
+    <string name="widget_tap_open">मैट्रिक्स खोलें</string>
+
+    <string name="nav_matrix">मैट्रिक्स</string>
+    <string name="nav_canvas">हीटमैप</string>
+    <string name="nav_catalog">कैटलॉग और AI</string>
+    <string name="nav_export">निर्यात और प्रो</string>
+
+    <string name="process_screen_print">स्क्रीन प्रिंट</string>
+    <string name="process_embroidery">कढ़ाई</string>
+    <string name="pricing_retail">खुदरा</string>
+    <string name="pricing_contract">कॉन्ट्रैक्ट</string>
+
+    <string name="header_unit_price">%1$s / पीस</string>
+    <string name="header_total_pieces">%1$d पीस</string>
+    <string name="header_pro_badge">प्रो</string>
+    <string name="header_free_badge">मुफ़्त</string>
+    <string name="action_save_quote">कोट सहेजें</string>
+    <string name="action_new_quote">नया कोट</string>
+    <string name="action_settings">सेटिंग्स</string>
+    <string name="action_upgrade_pro">प्रो में अपग्रेड करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_apply">लागू करें</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="action_retry">पुनः प्रयास करें</string>
+
+    <string name="section_job_details">जॉब और ब्लैंक सेटअप</string>
+    <string name="label_job_title">जॉब / PO नाम</string>
+    <string name="label_client_name">क्लाइंट / ब्रांड</string>
+    <string name="label_garment_blank">गारमेंट ब्लैंक</string>
+    <string name="label_blank_cost">ब्लैंक लागत ($)</string>
+    <string name="label_upcharge_2xl">2XL+ अपचार्ज ($)</string>
+    <string name="label_placement">प्लेसमेंट</string>
+    <string name="label_ink_type">इंक केमिस्ट्री</string>
+    <string name="label_target_margin" formatted="false">लक्षित मार्जिन (%)</string>
+    <string name="label_stitch_count">स्टिच गिनती</string>
+    <string name="label_machine_spm">मशीन गति (SPM)</string>
+    <string name="label_hooping_min">हूूपिंग (मिनट/पीस)</string>
+    <string name="label_setup_per_screen">सेटअप / स्क्रीन ($)</string>
+    <string name="label_reclaim_per_screen">रिक्लेम / स्क्रीन ($)</string>
+    <string name="label_digitizing_fee">डिजिटाइजिंग शुल्क ($)</string>
+
+    <string name="section_size_matrix">साइज़-रन मैट्रिक्स ग्रिड</string>
+    <string name="label_youth_group">यूथ रन</string>
+    <string name="label_standard_group">स्टैंडर्ड (XS–XL)</string>
+    <string name="label_extended_group">विस्तारित (2XL–5XL अपचार्ज)</string>
+    <string name="quick_fill_12">+12 रन</string>
+    <string name="quick_fill_24">+24 रन</string>
+    <string name="quick_fill_48">+48 रन</string>
+    <string name="quick_fill_clear">सभी शून्य करें</string>
+    <string name="cd_increment_size">%1$s मात्रा बढ़ाएं</string>
+    <string name="cd_decrement_size">%1$s मात्रा घटाएं</string>
+
+    <string name="section_cost_summary">लाइव कोट ब्रेकडाउन</string>
+    <string name="metric_quote_total">कोट कुल</string>
+    <string name="metric_per_piece">इकाई मूल्य</string>
+    <string name="metric_break_even">ब्रेक-ईवन</string>
+    <string name="metric_profit">अनुमानित लाभ</string>
+    <string name="metric_margin">मार्जिन</string>
+    <string name="metric_runtime">शॉप समय</string>
+    <string name="metric_blank_cost">ब्लैंक्स + 2XL+ अपचार्ज</string>
+    <string name="metric_setup_fees">स्क्रीन / डिजिटाइजिंग</string>
+    <string name="metric_process_fees">इंक / स्टिच रनटाइम</string>
+    <string name="metric_active_tier">सक्रिय टियर: %1$d+ पीस (%2$d%% छूट)</string>
+    <string name="metric_next_tier_nudge">%2$d+ टियर के लिए %1$d पीस और जोड़ें (%3$s/पीस)</string>
+    <string name="metric_empty_run_hint">सेटअप अमॉर्टाइजेशन, 2XL+ अपचार्ज और टियर प्राइसिंग की गणना करने के लिए ऊपर दिए गए साइज़ ग्रिड में गारमेंट जोड़ें।</string>
+
+    <string name="canvas_title">पैनटोन स्टेशन और टियर हीटमैप</string>
+    <string name="canvas_subtitle">मेश/थ्रेड विनिर्देशों का निरीक्षण करने के लिए रंग स्टेशन पर टैप करें या ट्रैक पर टियर ब्रेक पिन खींचें।</string>
+    <string name="canvas_stations_header">रंग / थ्रेड स्टेशन (%1$d)</string>
+    <string name="canvas_add_station">रंग जोड़ें</string>
+    <string name="canvas_remove_station">हटाएं</string>
+    <string name="canvas_flash_cure">फ्लैश / अंडरबेस</string>
+    <string name="canvas_mesh_count">मेश %1$dT</string>
+    <string name="canvas_tier_drag_hint">ब्रेक पॉइंट समायोजित करने के लिए टियर मार्कर खींचें</string>
+    <string name="canvas_tier_table_title">टियर ब्रेक कर्व तुलना</string>
+    <string name="canvas_tier_row">%1$d+ पीस · %2$d%% ब्रेक</string>
+
+    <string name="catalog_ai_title">आर्टवर्क स्पेसिफिकेशन AI (Gemini 2.5 Flash)</string>
+    <string name="catalog_ai_subtitle">रंग स्टेशनों, स्टिच जोन और मेश/स्टेबलाइज़र के लिए मॉकअप या DST/PES स्पेसिफिकेशन छवि का विश्लेषण करें।</string>
+    <string name="action_pick_artwork">मॉकअप छवि चुनें</string>
+    <string name="action_run_sample_scan">नमूना स्पेसिफिकेशन स्कैन चलाएं</string>
+    <string name="action_apply_ai_to_quote">कोट में स्पेसिफिकेशन लागू करें</string>
+    <string name="ai_status_analyzing">आर्टवर्क सेपरेशन का निरीक्षण किया जा रहा है…</string>
+    <string name="ai_result_colors">%1$d रंग स्टेशन</string>
+    <string name="ai_result_stitches">~%1$d स्टिच</string>
+    <string name="ai_result_size">%1$.1f × %2$.1f इंच</string>
+    <string name="ai_offline_badge">लोकल ह्यूरिस्टिक पूर्वावलोकन</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash</string>
+
+    <string name="catalog_blanks_title">गारमेंट ब्लैंक कैटलॉग</string>
+    <string name="catalog_blanks_subtitle">सक्रिय मैट्रिक्स में बेस लागत लोड करने के लिए ब्लैंक पर टैप करें।</string>
+    <string name="action_add_blank">कस्टम ब्लैंक जोड़ें</string>
+    <string name="catalog_saved_quotes_title">सहेजे गए शॉप कोट्स</string>
+    <string name="catalog_saved_quotes_empty">अभी तक कोई सहेजा गया कोट नहीं है। रूपांतरणों को ट्रैक करने और रन पुनः लोड करने के लिए अपने सक्रिय मैट्रिक्स को सहेजें।</string>
+    <string name="quote_saved_snackbar">शॉप लॉग में कोट सहेजा गया</string>
+    <string name="quote_loaded_snackbar">%1$s लोड किया गया</string>
+
+    <string name="export_title">प्रोडक्शन फ्लोर और क्लाइंट निर्यात</string>
+    <string name="export_free_section">मुफ़्त प्रोडक्शन फ्लोर निर्यात</string>
+    <string name="action_export_text">जॉब टिकट कॉपी / साझा करें</string>
+    <string name="action_export_csv">साइज़ मैट्रिक्स CSV निर्यात करें</string>
+    <string name="export_pro_section">प्रो क्लाइंट प्रस्ताव और क्लाउड सिंक</string>
+    <string name="action_export_pdf">ब्रांडेड PDF प्रस्ताव जनरेट करें</string>
+    <string name="pro_locked_banner">प्रो ब्रांडेड क्लाइंट PDF प्रस्ताव, जेमिनी आर्टवर्क AI, कस्टम ब्लैंक्स और क्लाउड सिंक अनलॉक करता है।</string>
+
+    <string name="paywall_title">InkMatrix Pro</string>
+    <string name="paywall_subtitle">उच्च-उत्पादन स्क्रीन प्रिंट और कढ़ाई शॉप के लिए निर्मित</string>
+    <string name="paywall_feature_ai">Gemini 2.5 Flash मॉकअप और स्टिच-जोन विश्लेषक</string>
+    <string name="paywall_feature_pdf">क्लाइंट-तैयार ब्रांडेड PDF परिधान प्रस्ताव</string>
+    <string name="paywall_feature_sync">Google और Firestore के माध्यम से मल्टी-डिफ़ाइस शॉप टीम सिंक</string>
+    <string name="paywall_feature_blanks">असीमित कस्टम ब्लैंक कैटलॉग और कोट इतिहास</string>
+    <string name="plan_monthly_title">मासिक शॉप पास</string>
+    <string name="plan_monthly_price">$5.99 / माह</string>
+    <string name="plan_yearly_title">वार्षिक प्रो स्टूडियो</string>
+    <string name="plan_yearly_price">$39.99 / वर्ष</string>
+    <string name="plan_yearly_badge">सर्वश्रेष्ठ मूल्य</string>
+    <string name="plan_lifetime_title">आजीवन शॉप लाइसेंस</string>
+    <string name="plan_lifetime_price">$64.99 एक बार</string>
+    <string name="action_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="billing_pending_notice">Google Play से पुष्टि लंबित है।</string>
+
+    <string name="settings_title">शॉप डिफॉल्ट और क्लाउड सिंक</string>
+    <string name="settings_cloud_title">मल्टी-डिफ़ाइस शॉप सिंक</string>
+    <string name="settings_cloud_signed_out">ऑफ़लाइन-फर्स्ट लोकल मोड। वैकल्पिक Google साइन-इन कोट्स को आपके टेनेंट क्लाउड में बैकअप करता है।</string>
+    <string name="settings_cloud_signed_in">%1$s के रूप में साइन इन हैं</string>
+    <string name="action_google_sign_in">Google से साइन इन करें</string>
+    <string name="action_google_sign_out">साइन आउट करें</string>
+    <string name="action_sync_now">कोट्स अभी सिंक करें</string>
+    <string name="settings_appearance_title">प्रकटन और स्वाच थीम</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_shop_rates_title">शॉप प्रोडक्शन डिफॉल्ट्स</string>
+    <string name="settings_hourly_rate">कढ़ाई मशीन दर ($/घंटा)</string>
+    <string name="settings_pro_preview_title">QA / ऑफ़लाइन बिलिंग पूर्वावलोकन</string>
+    <string name="settings_pro_preview_desc">जब Play Store बिलिंग ऑफ़लाइन हो, तब प्रो हक पूर्वावलोकन टॉगल करें।</string>
+    <string name="settings_privacy_note">शून्य विज्ञापन · शून्य ट्रैकर्स · टेनेंट-आसकुलेटेड क्लाउड बैकअप</string>
+
+    <string name="ink_plastisol">प्लास्टिसोल</string>
+    <string name="ink_water_based">वाटर-बेस्ड</string>
+    <string name="ink_discharge">डिस्चार्ज</string>
+    <string name="ink_puff">पफ / स्पेशलिटी</string>
+    <string name="placement_left_chest">लेफ्ट चेस्ट</string>
+    <string name="placement_full_front">फुल फ्रंट</string>
+    <string name="placement_full_back">फुल बैक</string>
+    <string name="placement_sleeve">स्लीव</string>
+    <string name="placement_cap_front">कैप फ्रंट</string>
+    <string name="confirm_delete_title">सहेजा गया कोट हटाएं?</string>
+    <string name="confirm_delete_body">क्या आप अपने लोकल शॉप इतिहास से \"%1$s\" हटाना चाहते हैं?</string>
+</resources>

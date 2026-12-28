@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InkMatrix</string>
+    <string name="app_tagline">シルクスクリーン＆刺繍マトリックス</string>
+    <string name="shortcut_screen_short">シルク見積もり</string>
+    <string name="shortcut_screen_long">新規シルクスクリーング見積もり</string>
+    <string name="shortcut_embroidery_short">刺繍</string>
+    <string name="shortcut_embroidery_long">刺繍ステッチ計算ツール</string>
+    <string name="shortcut_ai_short">AIアートワーク</string>
+    <string name="shortcut_ai_long">モックアップ画像をスキャン</string>
+    <string name="tile_rush_quote_label">特急見積もり</string>
+    <string name="widget_description">InkMatrixのリアルタイムアパレル見積もりおよびプレス稼働キュー</string>
+    <string name="widget_title">InkMatrix キュー</string>
+    <string name="widget_empty_run">タップして特急見積もりを開始</string>
+    <string name="widget_pieces_unit">%1$d 着 · %2$s</string>
+    <string name="widget_tap_open">マトリックスを開く</string>
+
+    <string name="nav_matrix">マトリックス</string>
+    <string name="nav_canvas">ヒートマップ</string>
+    <string name="nav_catalog">カタログ &amp; AI</string>
+    <string name="nav_export">出力 &amp; Pro</string>
+
+    <string name="process_screen_print">シルクスクリーン</string>
+    <string name="process_embroidery">刺繍</string>
+    <string name="pricing_retail">小売</string>
+    <string name="pricing_contract">卸・契約</string>
+
+    <string name="header_unit_price">¥%1$s / 着</string>
+    <string name="header_total_pieces">%1$d 着</string>
+    <string name="header_pro_badge">PRO</string>
+    <string name="header_free_badge">無料</string>
+    <string name="action_save_quote">見積もりを保存</string>
+    <string name="action_new_quote">新規見積もり</string>
+    <string name="action_settings">設定</string>
+    <string name="action_upgrade_pro">Proにアップグレード</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_apply">適用</string>
+    <string name="action_delete">削除</string>
+    <string name="action_retry">再試行</string>
+
+    <string name="section_job_details">案件 &amp; ボディー設定</string>
+    <string name="label_job_title">案件名 / 発注書番号</string>
+    <string name="label_client_name">クライアント / ブランド</string>
+    <string name="label_garment_blank">ボディ (無地衣類)</string>
+    <string name="label_blank_cost">ボディ単価 (¥)</string>
+    <string name="label_upcharge_2xl">2XL以上追加料金 (¥)</string>
+    <string name="label_placement">プリント位置</string>
+    <string name="label_ink_type">インク種別</string>
+    <string name="label_target_margin" formatted="false">目標利益率 (%)</string>
+    <string name="label_stitch_count">ステッチ数</string>
+    <string name="label_machine_spm">ミシン速度 (SPM)</string>
+    <string name="label_hooping_min">枠張り (分/着)</string>
+    <string name="label_setup_per_screen">製版 / 版代 ($/版)</string>
+    <string name="label_reclaim_per_screen">版剥離 / 版 ($/版)</string>
+    <string name="label_digitizing_fee">パンチ代 (刺繍データ) (¥)</string>
+
+    <string name="section_size_matrix">サイズ展開マトリックス</string>
+    <string name="label_youth_group">ジュニア (Youth)</string>
+    <string name="label_standard_group">標準 (XS–XL)</string>
+    <string name="label_extended_group">大きいサイズ (2XL–5XL追加)</string>
+    <string name="quick_fill_12">+12着</string>
+    <string name="quick_fill_24">+24着</string>
+    <string name="quick_fill_48">+48着</string>
+    <string name="quick_fill_clear">すべてゼロ</string>
+    <string name="cd_increment_size">%1$s の数量を増やす</string>
+    <string name="cd_decrement_size">%1$s の数量を減らす</string>
+
+    <string name="section_cost_summary">リアルタイム原価・見積もり内訳</string>
+    <string name="metric_quote_total">見積もり合計</string>
+    <string name="metric_per_piece">単価</string>
+    <string name="metric_break_even">損益分岐点</string>
+    <string name="metric_profit">推定利益</string>
+    <string name="metric_margin">利益率</string>
+    <string name="metric_runtime">作業時間</string>
+    <string name="metric_blank_cost">ボディ + 2XL+追加料金</string>
+    <string name="metric_setup_fees">製版 / パンチ代</string>
+    <string name="metric_process_fees">インク / ステッチ稼働費</string>
+    <string name="metric_active_tier">適用割引: %1$d着以上 (%2$d%% OFF)</string>
+    <string name="metric_next_tier_nudge">あと %1$d着 追加で %2$d+ 割引適用 (%3$s/着)</string>
+    <string name="metric_empty_run_hint">上のサイズグリッドに数量を入力すると、製版代の償却、2XL+追加料金、数量割引が自動計算されます。</string>
+
+    <string name="canvas_title">パントンステーション &amp; ティアヒートマップ</string>
+    <string name="canvas_subtitle">カラーステーションをタップしてメッシュ/糸の仕様を確認するか、トラック上で数量割引ピンをドラッグします。</string>
+    <string name="canvas_stations_header">カラー / 糸ステーション (%1$d)</string>
+    <string name="canvas_add_station">色を追加</string>
+    <string name="canvas_remove_station">削除</string>
+    <string name="canvas_flash_cure">フラッシュ硬化 / 下地</string>
+    <string name="canvas_mesh_count">メッシュ %1$dT</string>
+    <string name="canvas_tier_drag_hint">マーカーをドラッグしてブレイクポイントを調整</string>
+    <string name="canvas_tier_table_title">数量別価格カーブ比較</string>
+    <string name="canvas_tier_row">%1$d着以上 · %2$d%% 割引</string>
+
+    <string name="catalog_ai_title">AIアートワーク仕様解析 (Gemini 2.5 Flash)</string>
+    <string name="catalog_ai_subtitle">モックアップ画像やDST/PESファイルから色数、刺繍範囲、メッシュ/安定紙を解析します。</string>
+    <string name="action_pick_artwork">モックアップ画像を選択</string>
+    <string name="action_run_sample_scan">サンプル仕様スキャンを実行</string>
+    <string name="action_apply_ai_to_quote">仕様を見積もりに適用</string>
+    <string name="ai_status_analyzing">アートワークの色分解を解析中…</string>
+    <string name="ai_result_colors">%1$d色ステーション</string>
+    <string name="ai_result_stitches">約 %1$d ステッチ</string>
+    <string name="ai_result_size">%1$.1f × %2$.1f インチ</string>
+    <string name="ai_offline_badge">ローカルヒューリスティックプレビュー</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash</string>
+
+    <string name="catalog_blanks_title">ボディ (無地衣類) カタログ</string>
+    <string name="catalog_blanks_subtitle">ボディをタップすると、基本原価がアクティブなマトリックスに読み込まれます。</string>
+    <string name="action_add_blank">カスタムボディを追加</string>
+    <string name="catalog_saved_quotes_title">保存済み見積もり</string>
+    <string name="catalog_saved_quotes_empty">保存された見積もりはありません。現在のマトリックスを保存して受注管理や再計算を行えます。</string>
+    <string name="quote_saved_snackbar">見積もりをショップ履歴に保存しました</string>
+    <string name="quote_loaded_snackbar">%1$s を読み込みました</string>
+
+    <string name="export_title">製造フロア &amp; クライアント出力</string>
+    <string name="export_free_section">製造フロア向けフリー出力</string>
+    <string name="action_export_text">作業指示書をコピー / 共有</string>
+    <string name="action_export_csv">サイズマトリックス CSV出力</string>
+    <string name="export_pro_section">Pro クライアント提案書 &amp; クラウド同期</string>
+    <string name="action_export_pdf">ブランド付きPDF提案書を作成</string>
+    <string name="pro_locked_banner">Pro版では、ブランド付きPDF提案書、GeminiアートワークAI、カスタムボディカタログ、クラウド同期が解放されます。</string>
+
+    <string name="paywall_title">InkMatrix Pro</string>
+    <string name="paywall_subtitle">本格的なシルクスクリーン &amp; 刺繍工房向けプロツール</string>
+    <string name="paywall_feature_ai">Gemini 2.5 Flash モックアップ &amp; 刺繍エリア分析</string>
+    <string name="paywall_feature_pdf">クライアント提出用ブランド付きPDFアパレル提案書</string>
+    <string name="paywall_feature_sync">Google &amp; Firestoreによるマルチデバイスチーム同期</string>
+    <string name="paywall_feature_blanks">無制限のカスタムボディカタログ &amp; 履歴保存</string>
+    <string name="plan_monthly_title">月額ショップパス</string>
+    <string name="plan_monthly_price">$5.99 / 月</string>
+    <string name="plan_yearly_title">年間Proスタジオ</string>
+    <string name="plan_yearly_price">$39.99 / 年</string>
+    <string name="plan_yearly_badge">一番お得</string>
+    <string name="plan_lifetime_title">永続スタジオライセンス</string>
+    <string name="plan_lifetime_price">$64.99 (買い切り)</string>
+    <string name="action_restore_purchases">購入を復元</string>
+    <string name="billing_pending_notice">Google Playからの購入確認待ちです。</string>
+
+    <string name="settings_title">ショップ設定 &amp; クラウド同期</string>
+    <string name="settings_cloud_title">マルチデバイスショップ同期</string>
+    <string name="settings_cloud_signed_out">オフライン優先ローカルモード。Googleサインインでテナントクラウドへ見積もりをバックアップ。</string>
+    <string name="settings_cloud_signed_in">%1$s としてサインイン中</string>
+    <string name="action_google_sign_in">Googleでサインイン</string>
+    <string name="action_google_sign_out">サインアウト</string>
+    <string name="action_sync_now">今すぐ見積もりを同期</string>
+    <string name="settings_appearance_title">外観 &amp; カラーテーマ</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_shop_rates_title">標準ショップ料金設定</string>
+    <string name="settings_hourly_rate">刺繍ミシン稼働レート ($/時)</string>
+    <string name="settings_pro_preview_title">QA / オフライン課金プレビュー</string>
+    <string name="settings_pro_preview_desc">Playストア課金がオフラインの場合にPro機能のプレビューを切り替えます。</string>
+    <string name="settings_privacy_note">広告なし · トラッカーなし · テナント隔離クラウドバックアップ</string>
+
+    <string name="ink_plastisol">プラスチゾル</string>
+    <string name="ink_water_based">水性インク</string>
+    <string name="ink_discharge">抜染インク</string>
+    <string name="ink_puff">発泡 / 特殊インク</string>
+    <string name="placement_left_chest">左胸</string>
+    <string name="placement_full_front">フロント中央</string>
+    <string name="placement_full_back">バック中央</string>
+    <string name="placement_sleeve">袖</string>
+    <string name="placement_cap_front">キャップ前面</string>
+    <string name="confirm_delete_title">保存済み見積もりを削除しますか？</string>
+    <string name="confirm_delete_body">「%1$s」をショップ履歴から削除しますか？</string>
+</resources>

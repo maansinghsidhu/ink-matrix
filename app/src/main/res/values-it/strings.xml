@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InkMatrix</string>
+    <string name="app_tagline">Matrice Serigrafia &amp; Ricamo</string>
+    <string name="shortcut_screen_short">Preventivo Serigrafia</string>
+    <string name="shortcut_screen_long">Nuovo Preventivo Serigrafia</string>
+    <string name="shortcut_embroidery_short">Ricamo</string>
+    <string name="shortcut_embroidery_long">Calcolatore Punti Ricamo</string>
+    <string name="shortcut_ai_short">Grafica AI</string>
+    <string name="shortcut_ai_long">Analizza Bozzetto Grafica</string>
+    <string name="tile_rush_quote_label">Preventivo Rapido</string>
+    <string name="widget_description">Preventivo abbigliamento e coda stampa attivi in tempo reale su InkMatrix</string>
+    <string name="widget_title">Coda InkMatrix</string>
+    <string name="widget_empty_run">Tocca per avviare un preventivo rapido</string>
+    <string name="widget_pieces_unit">%1$d pz · %2$s</string>
+    <string name="widget_tap_open">Apri Matrice</string>
+
+    <string name="nav_matrix">Matrice</string>
+    <string name="nav_canvas">Mappa Termica</string>
+    <string name="nav_catalog">Catalogo &amp; AI</string>
+    <string name="nav_export">Esporta &amp; Pro</string>
+
+    <string name="process_screen_print">Serigrafia</string>
+    <string name="process_embroidery">Ricamo</string>
+    <string name="pricing_retail">Al Dettaglio</string>
+    <string name="pricing_contract">Contratto</string>
+
+    <string name="header_unit_price">%1$s / pz</string>
+    <string name="header_total_pieces">%1$d pz</string>
+    <string name="header_pro_badge">PRO</string>
+    <string name="header_free_badge">GRATIS</string>
+    <string name="action_save_quote">Salva Preventivo</string>
+    <string name="action_new_quote">Nuovo Preventivo</string>
+    <string name="action_settings">Impostazioni</string>
+    <string name="action_upgrade_pro">Passa a Pro</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_apply">Applica</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_retry">Riprova</string>
+
+    <string name="section_job_details">Dettagli Lavoro &amp; Articolo</string>
+    <string name="label_job_title">Nome Lavoro / OdA</string>
+    <string name="label_client_name">Cliente / Brand</string>
+    <string name="label_garment_blank">Capo Base</string>
+    <string name="label_blank_cost">Costo Capo (€)</string>
+    <string name="label_upcharge_2xl">Sovrapprezzo 2XL+ (€)</string>
+    <string name="label_placement">Posizionamento</string>
+    <string name="label_ink_type">Chimica Inchiostro</string>
+    <string name="label_target_margin" formatted="false">Margine Obiettivo (%)</string>
+    <string name="label_stitch_count">Numero Punti</string>
+    <string name="label_machine_spm">Velocità Macchina (SPM)</string>
+    <string name="label_hooping_min">Intelaio (min/pz)</string>
+    <string name="label_setup_per_screen">Impianto / Telaio (€)</string>
+    <string name="label_reclaim_per_screen">Recupero / Telaio (€)</string>
+    <string name="label_digitizing_fee">Costo Digitalizzazione (€)</string>
+
+    <string name="section_size_matrix">Griglia Matrice Taglie</string>
+    <string name="label_youth_group">Linea Junior</string>
+    <string name="label_standard_group">Standard (XS–XL)</string>
+    <string name="label_extended_group">Estesa (Sovrappr. 2XL–5XL)</string>
+    <string name="quick_fill_12">+12 pz</string>
+    <string name="quick_fill_24">+24 pz</string>
+    <string name="quick_fill_48">+48 pz</string>
+    <string name="quick_fill_clear">Azzera Tutti</string>
+    <string name="cd_increment_size">Aumenta quantità %1$s</string>
+    <string name="cd_decrement_size">Diminuisci quantità %1$s</string>
+
+    <string name="section_cost_summary">Riepilogo Costi inTempo Reale</string>
+    <string name="metric_quote_total">Totale Preventivo</string>
+    <string name="metric_per_piece">Prezzo Unitario</string>
+    <string name="metric_break_even">Pareggio</string>
+    <string name="metric_profit">Profitto Stimato</string>
+    <string name="metric_margin">Margine</string>
+    <string name="metric_runtime">Tempo di Stampa</string>
+    <string name="metric_blank_cost">Capi + Sovrapprezzo 2XL+</string>
+    <string name="metric_setup_fees">Telai / Digitalizzazione</string>
+    <string name="metric_process_fees">Inchiostro / Tempo Punti</string>
+    <string name="metric_active_tier">Soglia Attiva: %1$d+ pz (%2$d%% sconto)</string>
+    <string name="metric_next_tier_nudge">Aggiungi %1$d pz per soglia %2$d+ (%3$s/pz)</string>
+    <string name="metric_empty_run_hint">Aggiungi capi nella griglia taglie sopra per calcolare ammortamento impianti, sovrapprezzi 2XL+ e sconti per quantità.</string>
+
+    <string name="canvas_title">Stazione Pantone &amp; Mappa Termica Soglie</string>
+    <string name="canvas_subtitle">Tocca una stazione colore per ispezionare le specifiche di telaio/filo o trascina i cursori di soglia sulla traccia.</string>
+    <string name="canvas_stations_header">Stazioni Colore / Filato (%1$d)</string>
+    <string name="canvas_add_station">Aggiungi Colore</string>
+    <string name="canvas_remove_station">Rimuovi</string>
+    <string name="canvas_flash_cure">Flash / Sottobase</string>
+    <string name="canvas_mesh_count">Tessitura %1$dT</string>
+    <string name="canvas_tier_drag_hint">Trascina il marcatore per regolare il punto di soglia</string>
+    <string name="canvas_tier_table_title">Confronto Curve di Prezzo</string>
+    <string name="canvas_tier_row">%1$d+ pz · %2$d%% sconto</string>
+
+    <string name="catalog_ai_title">AI Specifiche Grafica (Gemini 2.5 Flash)</string>
+    <string name="catalog_ai_subtitle">Analizza un bozzetto o un file DST/PES per stazioni colore, aree di ricamo e stabilizzatore.</string>
+    <string name="action_pick_artwork">Scegli Immagine Bozzetto</string>
+    <string name="action_run_sample_scan">Avvia Scansione di Esempio</string>
+    <string name="action_apply_ai_to_quote">Applica Specifiche al Preventivo</string>
+    <string name="ai_status_analyzing">Analisi separazione colori in corso…</string>
+    <string name="ai_result_colors">%1$d Stazioni Colore</string>
+    <string name="ai_result_stitches">~%1$d Punti</string>
+    <string name="ai_result_size">%1$.1f × %2$.1f pollici</string>
+    <string name="ai_offline_badge">Anteprima Euristica Locale</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash</string>
+
+    <string name="catalog_blanks_title">Catalogo Capi Base</string>
+    <string name="catalog_blanks_subtitle">Tocca un capo per caricarne il costo base nella matrice attiva.</string>
+    <string name="action_add_blank">Aggiungi Capo Personalizzato</string>
+    <string name="catalog_saved_quotes_title">Preventivi Salvati</string>
+    <string name="catalog_saved_quotes_empty">Nessun preventivo salvato. Salva la tua matrice attiva per monitorare le conversioni e ricaricare le tirature.</string>
+    <string name="quote_saved_snackbar">Preventivo salvato nello storico</string>
+    <string name="quote_loaded_snackbar">Caricato %1$s</string>
+
+    <string name="export_title">Esportazione Produzione &amp; Cliente</string>
+    <string name="export_free_section">Esportazioni Reparto Produzione (Gratis)</string>
+    <string name="action_export_text">Copia / Condividi Scheda Lavoro</string>
+    <string name="action_export_csv">Esporta Matrice Taglie CSV</string>
+    <string name="export_pro_section">Proposta Cliente Pro &amp; Sincronizzazione Cloud</string>
+    <string name="action_export_pdf">Genera Proposta PDF Firmata</string>
+    <string name="pro_locked_banner">Pro sblocca Proposte PDF per clienti, Gemini Artwork AI, Cataloghi personalizzati e Sincronizzazione Cloud.</string>
+
+    <string name="paywall_title">InkMatrix Pro</string>
+    <string name="paywall_subtitle">Progettato per laboratori di serigrafia e ricamo ad alto volume</string>
+    <string name="paywall_feature_ai">Analizzatore mockup e zone ricamo Gemini 2.5 Flash</string>
+    <string name="paywall_feature_pdf">Proposte d\'abbigliamento in PDF pronte per il cliente</string>
+    <string name="paywall_feature_sync">Sincronizzazione team cloud multi-dispositivo via Google &amp; Firestore</string>
+    <string name="paywall_feature_blanks">Cataloghi illimitati e storico preventivi</string>
+    <string name="plan_monthly_title">Abbonamento Mensile Studio</string>
+    <string name="plan_monthly_price">€5,99 / mese</string>
+    <string name="plan_yearly_title">Studio Pro Annuale</string>
+    <string name="plan_yearly_price">€39,99 / anno</string>
+    <string name="plan_yearly_badge">MAGGIOR RISPARMIO</string>
+    <string name="plan_lifetime_title">Licenza Studio a Vita</string>
+    <string name="plan_lifetime_price">€64,99 una tantum</string>
+    <string name="action_restore_purchases">Ripristina Acquisti</string>
+    <string name="billing_pending_notice">Acquisto in attesa di conferma da Google Play.</string>
+
+    <string name="settings_title">Impostazioni &amp; Sincronizzazione Cloud</string>
+    <string name="settings_cloud_title">Sincronizzazione Cloud Multi-Dispositivo</string>
+    <string name="settings_cloud_signed_out">Modalità locale offline-first. L\'accesso opzionale Google esegue il backup dei preventivi sul cloud.</string>
+    <string name="settings_cloud_signed_in">Accesso effettuato come %1$s</string>
+    <string name="action_google_sign_in">Accedi con Google</string>
+    <string name="action_google_sign_out">Esci</string>
+    <string name="action_sync_now">Sincronizza Preventivi Ora</string>
+    <string name="settings_appearance_title">Aspetto &amp; Tema Colori</string>
+    <string name="settings_dynamic_color">Colore Dinamico Material You</string>
+    <string name="settings_shop_rates_title">Tariffe Predefinite Laboratorio</string>
+    <string name="settings_hourly_rate">Tariffa Macchina Ricamo (€/ora)</string>
+    <string name="settings_pro_preview_title">Anteprima QA / Fatturazione Offline</string>
+    <string name="settings_pro_preview_desc">Attiva l\'anteprima delle funzioni Pro quando la fatturazione di Google Play è offline.</string>
+    <string name="settings_privacy_note">Zero annunci · Zero traccianti · Backup cloud isolato</string>
+
+    <string name="ink_plastisol">Plastisol</string>
+    <string name="ink_water_based">A Base Acqua</string>
+    <string name="ink_discharge">Devorè / Scarico</string>
+    <string name="ink_puff">Puff / Speciale</string>
+    <string name="placement_left_chest">Cuore Sinistro</string>
+    <string name="placement_full_front">Petto Anteriore</string>
+    <string name="placement_full_back">Schiena Intera</string>
+    <string name="placement_sleeve">Manica</string>
+    <string name="placement_cap_front">Frontale Cappello</string>
+    <string name="confirm_delete_title">Eliminare il Preventivo Salvato?</string>
+    <string name="confirm_delete_body">Rimuovere \"%1$s\" dallo storico del laboratorio?</string>
+</resources>

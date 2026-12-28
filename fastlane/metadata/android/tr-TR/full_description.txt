@@ -1,0 +1,21 @@
+Donanım bağımlılığı olmadan, zorunlu oturum açma veya reklam olmaksızın saniyeler içinde serigrafi ve nakış kıyafet üretimleri için fiyat teklifi verin.
+
+InkMatrix; matbaa tahmincileri, nakış operatörleri ve promosyon stüdyoları için tasarlanmıştır:
+
+• BEDEN-SERİ MATRİS TABLOSU (ÇOCUK & XS–5XL)
+Otomatik kademeli 2XL+ boş ürün ek ücretleri, anlık 12/24/48 adetlik seri ön ayarları ve canlı başa baş ile perakende/sözleşmeli fiyatlandırma matematiğiyle Çocuk (YS–YL), Standart (XS–XL) ve Genişletilmiş (2XL–5XL) adetlerini hesaplayın.
+
+• SERİGRAFİ & NAKIŞ MALİYET HESAPLAMA
+Kalıp kurulumunu, geri kazanımı, flaş kurutma vuruşlarını ve plastisol/su bazlı/discharge mürekkep kimyasını amortis edin ya da kasnak süresi, dikiş sayısı, SPM makine hızı, renk değişimi kırpma ve dijitalleştirme ücretleri için nakış moduna geçin.
+
+• ETKİLEŞİMLİ PANTONE ISI HARİTASI & KADEME PARKURU
+Renk/iplik istasyonlarını inceleyin, ekran örgü sayılarını (110T–305T) ve flaş geçişlerini ayarlayın, dokunsal geri bildirimle etkileşimli Kanvas parkuru üzerinde miktar fiyat kırılma pinlerini sürükleyin.
+
+• ÜCRETSİZ ÜRETİM KATI DIŞA AKTARIMLARI
+Temiz iş bilet özetlerini ve formül güvenli CSV beden dökümlerini doğrudan üretim katınızla paylaşın—%100 çevrimdışı.
+
+• İSTEĞE BAĞLI PRO STÜDYO ARAÇLARI
+Gemini 2.5 Flash desen mockup & dikiş bölgesi tahminini, markalı müşteri PDF kıyafet tekliflerini, özel boş kıyafet kataloglarını ve isteğe bağlı çoklu cihaz Google bulut yedeğini açın.
+
+• ANDROID ANA EKRAN WİDGET'I & HIZLI KUTUCUK
+Jetpack Glance widget'ından bugünün aktif seri toplamlarını izleyin veya Hızlı Ayarlar'dan doğrudan hızlı teklife atlayın.

@@ -1,0 +1,1 @@
+Rilasci iniziale di InkMatrix con griglia matrice taglie, motori di costo serigrafia e ricamo, mappa termica Pantone, esportazioni CSV ed estimatore IA Gemini 2.5 Flash.
