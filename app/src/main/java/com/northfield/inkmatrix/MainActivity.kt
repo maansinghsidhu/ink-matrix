@@ -16,7 +16,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        viewModel.handleIntentAction(intent?.action)
+        if (savedInstanceState == null) {
+            viewModel.handleIntentAction(intent?.action)
+        }
         setContent {
             InkMatrixApp(
                 viewModel = viewModel,

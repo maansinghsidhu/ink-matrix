@@ -13,6 +13,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.northfield.inkmatrix.BuildConfig
 import com.northfield.inkmatrix.data.local.PreferencesRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -111,7 +112,14 @@ class BillingEntitlementRepository(
             _state.update { current ->
                 current.copy(
                     hasLivePurchase = current.hasLivePurchase || prefs.cachedBillingPro,
-                    isProPreview = if (proPreviewTouched) current.isProPreview else prefs.proPreviewEnabled,
+                    isProPreview =
+                        if (!BuildConfig.DEBUG) {
+                            false
+                        } else if (proPreviewTouched) {
+                            current.isProPreview
+                        } else {
+                            prefs.proPreviewEnabled
+                        },
                 )
             }
             connectClient()
@@ -147,8 +155,7 @@ class BillingEntitlementRepository(
         if (client == null || !client.isReady || details == null) {
             _state.update {
                 it.copy(
-                    statusMessage =
-                        "Google Play product details unavailable offline. Use Settings QA Preview to test Pro.",
+                    statusMessage = "Google Play product details unavailable offline.",
                 )
             }
             return
@@ -175,6 +182,7 @@ class BillingEntitlementRepository(
     }
 
     override fun setProPreview(enabled: Boolean) {
+        if (!BuildConfig.DEBUG) return
         proPreviewTouched = true
         _state.update { it.copy(isProPreview = enabled) }
         scope.launch {
@@ -349,16 +357,25 @@ class BillingEntitlementRepository(
                 .setProductType(BillingClient.ProductType.INAPP)
                 .build()
 
-        val collected = mutableListOf<Purchase>()
         client.queryPurchasesAsync(subsParams) { subRes, subPurchases ->
-            if (subRes.responseCode == BillingClient.BillingResponseCode.OK) {
-                collected.addAll(subPurchases)
-            }
             client.queryPurchasesAsync(inappParams) { inappRes, inappPurchases ->
-                if (inappRes.responseCode == BillingClient.BillingResponseCode.OK) {
-                    collected.addAll(inappPurchases)
+                val subsOk = subRes.responseCode == BillingClient.BillingResponseCode.OK
+                val inappOk = inappRes.responseCode == BillingClient.BillingResponseCode.OK
+                if (subsOk && inappOk) {
+                    handlePurchaseList(subPurchases + inappPurchases, explicitRestore)
+                } else {
+                    _state.update {
+                        it.copy(
+                            isBusy = false,
+                            statusMessage =
+                                if (explicitRestore) {
+                                    "Google Play unavailable (${inappRes.responseCode})."
+                                } else {
+                                    null
+                                },
+                        )
+                    }
                 }
-                handlePurchaseList(collected, explicitRestore)
             }
         }
     }

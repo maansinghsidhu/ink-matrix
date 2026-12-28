@@ -1,5 +1,5 @@
 # Keep Kotlinx Serialization models
--keepattributes *Annotation*, InnerClasses
+-keepattributes *Annotation*, InnerClasses, Signature, EnclosingMethod
 -dontnote kotlinx.serialization.AnnotationsKt
 -keepclassmembers class kotlinx.serialization.json.** { *** Companion; }
 -keepclasseswithmembers class kotlinx.serialization.json.** { kotlinx.serialization.KSerializer serializer(...); }
@@ -8,7 +8,7 @@
 -keepclasseswithmembers class com.northfield.inkmatrix.** { kotlinx.serialization.KSerializer serializer(...); }
 
 # Keep Room entities & database
--keep class * extends androidx.room.RoomDatabase
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
 -keep @androidx.room.Entity class *
 -dontwarn androidx.room.paging.**
 

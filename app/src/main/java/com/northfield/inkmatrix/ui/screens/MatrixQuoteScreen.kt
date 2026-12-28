@@ -386,6 +386,7 @@ private fun MetricPill(
             color = colors.onSurface,
             modifier = Modifier.testTag(tag),
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
@@ -399,7 +400,12 @@ private fun CostDetailRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f).padding(end = 8.dp),
+        )
         Text(
             text = value,
             style = TabularNumericStyle.copy(fontSize = MaterialTheme.typography.bodySmall.fontSize),
@@ -540,7 +546,7 @@ private fun SizeStepperCell(
             onClick = { onAdjustSize(line.size, -1) },
             modifier =
                 Modifier
-                    .size(48.dp)
+                    .size(width = 40.dp, height = 48.dp)
                     .testTag("tag_dec_${line.size.shortCode}"),
         ) {
             Icon(
@@ -549,16 +555,23 @@ private fun SizeStepperCell(
             )
         }
 
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            modifier = Modifier.weight(1f),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             Text(
                 text = line.size.shortCode,
                 style = MaterialTheme.typography.labelLarge,
                 color = if (line.size.isExtendedSize) colors.secondary else colors.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = line.quantity.toString(),
                 style = TabularNumericStyle.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize),
                 color = colors.primary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.testTag("tag_qty_${line.size.shortCode}"),
             )
         }
@@ -567,7 +580,7 @@ private fun SizeStepperCell(
             onClick = { onAdjustSize(line.size, 1) },
             modifier =
                 Modifier
-                    .size(48.dp)
+                    .size(width = 40.dp, height = 48.dp)
                     .testTag("tag_inc_${line.size.shortCode}"),
         ) {
             Icon(
